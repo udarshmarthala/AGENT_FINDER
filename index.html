@@ -705,6 +705,100 @@ body { font-family: 'Inter', sans-serif; color: #1c1c1e; background: #f5f5f7; -w
       </div>
     </div>
   </section>
+
+  <!-- STAGE 3: Rank -->
+  <section class="ps-stage ps-stage--3">
+    <div class="ps-container">
+      <div class="ps-stage__grid">
+        <div class="ps-stage__copy">
+          <div class="ps-stage__numeral-row">
+            <span class="ps-stage__numeral">03</span>
+            <span class="ps-stage__layer-tag">Rank</span>
+          </div>
+          <h3 class="ps-stage__headline">Ranked by fit,<br><em class="ps-accent">not just recency.</em></h3>
+          <p class="ps-stage__lede">JobRank scores every listing against your resume using TF-IDF cosine similarity, skill overlap, and seniority alignment — with three transparent sub-scores you can act on.</p>
+          <ul class="ps-stage__bullets" role="list">
+            <li><span class="ps-stage__bullet-mark" aria-hidden="true"></span><span>Skill overlap weighted highest in scoring.</span></li>
+            <li><span class="ps-stage__bullet-mark" aria-hidden="true"></span><span>TF-IDF cosine: resume vs job description.</span></li>
+            <li><span class="ps-stage__bullet-mark" aria-hidden="true"></span><span>Seniority check prevents rank inflation.</span></li>
+          </ul>
+        </div>
+        <div class="ps-stage__art">
+          <div class="ps-stage__art-frame">
+            <svg viewBox="0 0 320 200" class="ps-illustration">
+              <defs>
+                <radialGradient id="rankGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="rgba(47,84,235,0.16)"/>
+                  <stop offset="60%" stop-color="rgba(47,84,235,0.04)"/>
+                  <stop offset="100%" stop-color="rgba(47,84,235,0)"/>
+                </radialGradient>
+                <linearGradient id="rankCore" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="rgba(255,255,255,0.97)"/>
+                  <stop offset="100%" stop-color="rgba(248,251,255,0.97)"/>
+                </linearGradient>
+                <filter id="elev3" x="-20%" y="-20%" width="140%" height="160%">
+                  <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#1c1c1e" flood-opacity="0.08"/>
+                  <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1c1c1e" flood-opacity="0.04"/>
+                </filter>
+              </defs>
+              <ellipse cx="160" cy="100" rx="120" ry="80" fill="url(#rankGlow)"/>
+              <ellipse cx="160" cy="100" rx="98" ry="68" fill="none" stroke="rgba(47,84,235,0.16)" stroke-width="1" stroke-dasharray="2 5"/>
+              <path d="M57 35 Q 108.5 67.5 160 100" stroke="rgba(47,84,235,0.4)" stroke-width="1" stroke-dasharray="2 3" fill="none"/>
+              <path d="M263 35 Q 211.5 67.5 160 100" stroke="rgba(47,84,235,0.4)" stroke-width="1" stroke-dasharray="2 3" fill="none"/>
+              <path d="M47 99 Q 103.5 99.5 160 100" stroke="rgba(47,84,235,0.4)" stroke-width="1" stroke-dasharray="2 3" fill="none"/>
+              <path d="M273 99 Q 216.5 99.5 160 100" stroke="rgba(47,84,235,0.4)" stroke-width="1" stroke-dasharray="2 3" fill="none"/>
+              <path d="M57 163 Q 108.5 131.5 160 100" stroke="rgba(47,84,235,0.4)" stroke-width="1" stroke-dasharray="2 3" fill="none"/>
+              <path d="M263 163 Q 211.5 131.5 160 100" stroke="rgba(47,84,235,0.4)" stroke-width="1" stroke-dasharray="2 3" fill="none"/>
+              <g transform="translate(110 70)" filter="url(#elev3)">
+                <rect width="100" height="60" rx="4" fill="url(#rankCore)" stroke="#2f54eb" stroke-width="1.6"/>
+                <rect width="100" height="14" rx="4" fill="rgba(47,84,235,0.08)"/>
+                <rect y="8" width="100" height="6" fill="rgba(47,84,235,0.06)"/>
+                <circle cx="6" cy="7" r="1.6" fill="rgba(47,84,235,0.6)"/>
+                <circle cx="11" cy="7" r="1.6" fill="rgba(47,84,235,0.4)"/>
+                <circle cx="16" cy="7" r="1.6" fill="rgba(47,84,235,0.25)"/>
+                <rect x="8" y="20" width="84" height="5" rx="2.5" fill="#e7eeff"/>
+                <rect x="8" y="20" width="72" height="5" rx="2.5" fill="#2f54eb"/>
+                <rect x="8" y="30" width="84" height="5" rx="2.5" fill="#e7eeff"/>
+                <rect x="8" y="30" width="54" height="5" rx="2.5" fill="#2f54eb" opacity="0.7"/>
+                <rect x="8" y="40" width="84" height="5" rx="2.5" fill="#e7eeff"/>
+                <rect x="8" y="40" width="40" height="5" rx="2.5" fill="#2f54eb" opacity="0.5"/>
+                <text x="50" y="56" font-size="5.5" font-family="JetBrains Mono" font-weight="700" fill="rgba(28,28,30,0.65)" text-anchor="middle" letter-spacing="0.1em">SCORER · LIVE</text>
+              </g>
+              <text x="160" y="194" font-size="8.5" font-family="JetBrains Mono" font-weight="700" fill="rgba(28,28,30,0.82)" text-anchor="middle" letter-spacing="0.18em">SKILL · ROLE · SENIORITY</text>
+              <g transform="translate(14 24)" filter="url(#elev3)"><rect width="86" height="22" rx="3" fill="white" stroke="rgba(47,84,235,0.4)" stroke-width="1"/><rect width="86" height="3" rx="3" fill="#2f54eb" opacity="0.8"/><text x="43" y="15" font-size="8" font-family="JetBrains Mono" font-weight="800" fill="rgba(28,28,30,0.88)" letter-spacing="0.08em" text-anchor="middle">SKILLS</text></g>
+              <g transform="translate(220 24)" filter="url(#elev3)"><rect width="86" height="22" rx="3" fill="white" stroke="rgba(47,84,235,0.4)" stroke-width="1"/><rect width="86" height="3" rx="3" fill="#2f54eb" opacity="0.8"/><text x="43" y="15" font-size="8" font-family="JetBrains Mono" font-weight="800" fill="rgba(28,28,30,0.88)" letter-spacing="0.08em" text-anchor="middle">TF-IDF</text></g>
+              <g transform="translate(4 88)" filter="url(#elev3)"><rect width="86" height="22" rx="3" fill="white" stroke="rgba(47,84,235,0.4)" stroke-width="1"/><rect width="86" height="3" rx="3" fill="#2f54eb" opacity="0.8"/><text x="43" y="15" font-size="8" font-family="JetBrains Mono" font-weight="800" fill="rgba(28,28,30,0.88)" letter-spacing="0.08em" text-anchor="middle">SENIORITY</text></g>
+              <g transform="translate(230 88)" filter="url(#elev3)"><rect width="86" height="22" rx="3" fill="white" stroke="rgba(47,84,235,0.4)" stroke-width="1"/><rect width="86" height="3" rx="3" fill="#2f54eb" opacity="0.8"/><text x="43" y="15" font-size="8" font-family="JetBrains Mono" font-weight="800" fill="rgba(28,28,30,0.88)" letter-spacing="0.08em" text-anchor="middle">COSINE</text></g>
+              <g transform="translate(14 152)" filter="url(#elev3)"><rect width="86" height="22" rx="3" fill="white" stroke="rgba(47,84,235,0.4)" stroke-width="1"/><rect width="86" height="3" rx="3" fill="#2f54eb" opacity="0.8"/><text x="43" y="15" font-size="8" font-family="JetBrains Mono" font-weight="800" fill="rgba(28,28,30,0.88)" letter-spacing="0.08em" text-anchor="middle">LOCATION</text></g>
+              <g transform="translate(220 152)" filter="url(#elev3)"><rect width="86" height="22" rx="3" fill="white" stroke="rgba(47,84,235,0.4)" stroke-width="1"/><rect width="86" height="3" rx="3" fill="#2f54eb" opacity="0.8"/><text x="43" y="15" font-size="8" font-family="JetBrains Mono" font-weight="800" fill="rgba(28,28,30,0.88)" letter-spacing="0.08em" text-anchor="middle">RANK</text></g>
+            </svg>
+          </div>
+          <span class="ps-stage__art-label">matcher.py · rank.py</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Foundation strip -->
+  <section class="ps-foundation">
+    <div class="ps-container">
+      <div class="ps-foundation__inner">
+        <span class="ps-foundation__wordmark">JobMatch Pipeline</span>
+        <div class="ps-foundation__pulse">
+          <span class="ps-foundation__pulse-dot"></span>
+          <span class="ps-foundation__pulse-line"></span>
+        </div>
+        <span class="ps-foundation__features">
+          <span>Resume parsing</span>
+          <span class="ps-foundation__sep">·</span>
+          <span>Multi-source fetching</span>
+          <span class="ps-foundation__sep">·</span>
+          <span>Match scoring</span>
+        </span>
+      </div>
+      <p class="ps-foundation__caption">Upload a PDF. Get ranked jobs back. Three inspectable sub-scores, no black box.</p>
+    </div>
+  </section>
 </div>
 </main>
 
