@@ -386,6 +386,139 @@ body { font-family: 'Inter', sans-serif; color: #1c1c1e; background: #f5f5f7; -w
     </a>
   </div>
 </section>
+
+<!-- PIPELINE INTRO -->
+<div class="primitives-showcase" id="pipeline">
+  <section class="ps-intro">
+    <div class="ps-container ps-container--intro">
+      <div class="ps-intro__grid">
+        <div class="ps-intro__copy">
+          <p class="ps-eyebrow">
+            <span class="ps-eyebrow-dot"></span>
+            <span style="margin-left:4px;">Three-step pipeline</span>
+          </p>
+          <h2 class="ps-intro__title">The matching layer <em class="ps-accent">between your resume and the right job.</em></h2>
+          <p class="ps-intro__lede">Parse, fetch, and rank — automated end-to-end so the highest-probability jobs surface first, with transparent sub-scores you can actually act on.</p>
+        </div>
+        <div class="ps-intro__diagram">
+          <svg viewBox="70 0 850 520" style="width:100%;height:auto;display:block;" fill="none">
+            <defs>
+              <linearGradient id="layerDark" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="rgba(28,28,30,0.92)"/><stop offset="100%" stop-color="rgba(28,28,30,0.58)"/>
+              </linearGradient>
+              <linearGradient id="layerWhite" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="rgba(255,255,255,0.97)"/><stop offset="100%" stop-color="rgba(255,255,255,0.88)"/>
+              </linearGradient>
+              <linearGradient id="layerBlue" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="rgba(47,84,235,0.92)"/><stop offset="100%" stop-color="rgba(47,84,235,0.46)"/>
+              </linearGradient>
+              <filter id="stackShadow" x="-20%" y="-20%" width="150%" height="180%">
+                <feGaussianBlur in="SourceAlpha" stdDeviation="10" result="blur"/>
+                <feOffset dx="0" dy="20" result="offsetBlur"/>
+                <feFlood flood-color="rgba(28,28,30,0.22)" result="color"/>
+                <feComposite in="color" in2="offsetBlur" operator="in" result="shadow"/>
+                <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <filter id="blueGlow" x="-20%" y="-20%" width="150%" height="180%">
+                <feGaussianBlur in="SourceAlpha" stdDeviation="14" result="blur"/>
+                <feOffset dx="0" dy="14" result="offsetBlur"/>
+                <feFlood flood-color="rgba(47,84,235,0.3)" result="color"/>
+                <feComposite in="color" in2="offsetBlur" operator="in" result="shadow"/>
+                <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <g filter="url(#stackShadow)">
+              <path d="M 202 340 L 505 398 L 632 314 L 330 258 Z" fill="url(#layerDark)"/>
+              <path d="M 202 340 L 330 258" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+              <path d="M 632 314 L 330 258" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+            </g>
+            <g>
+              <path d="M 184 302 L 498 364 L 662 256 L 350 196 Z" fill="rgba(255,255,255,0.75)" stroke="rgba(107,114,128,0.2)" stroke-width="1"/>
+              <path d="M 184 302 L 350 196" stroke="rgba(255,255,255,0.9)" stroke-width="1.5"/>
+              <path d="M 662 256 L 350 196" stroke="rgba(209,209,214,0.6)" stroke-width="1"/>
+            </g>
+            <g filter="url(#blueGlow)">
+              <path d="M 150 222 L 508 290 L 660 190 L 302 124 Z" fill="url(#layerBlue)"/>
+              <path d="M 302 124 L 660 190" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+              <path d="M 302 124 L 150 222" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+            </g>
+            <g>
+              <path d="M 236 126 L 510 178 L 622 104 L 348 54 Z" fill="url(#layerWhite)" stroke="rgba(107,114,128,0.2)" stroke-width="1"/>
+              <path d="M 348 54 L 622 104" stroke="rgba(255,255,255,0.95)" stroke-width="2"/>
+              <path d="M 348 54 L 236 126" stroke="rgba(209,209,214,0.5)" stroke-width="1"/>
+            </g>
+            <g transform="translate(326 74) rotate(9)">
+              <rect x="-72" y="-24" width="144" height="48" rx="4" fill="rgba(255,255,255,0.9)" stroke="rgba(47,84,235,0.22)"/>
+              <circle cx="-44" cy="0" r="8" fill="#2f54eb" opacity="0.9"/>
+              <text x="16" y="5" text-anchor="middle" font-size="13" font-family="JetBrains Mono,monospace" font-weight="600" letter-spacing="0.14em" fill="#1f3fbb">Ranked Jobs</text>
+            </g>
+            <g transform="translate(250 136) rotate(9)">
+              <rect x="-90" y="-52" width="180" height="104" rx="4" fill="rgba(255,255,255,0.86)" stroke="rgba(107,114,128,0.16)"/>
+              <rect x="-64" y="-28" width="128" height="13" rx="6.5" fill="#e7eeff"/>
+              <rect x="-64" y="-28" width="96" height="13" rx="6.5" fill="#2f54eb" opacity="0.7"/>
+              <rect x="-64" y="-4" width="128" height="13" rx="6.5" fill="rgba(107,114,128,0.1)"/>
+              <rect x="-64" y="-4" width="72" height="13" rx="6.5" fill="#2f54eb" opacity="0.45"/>
+              <rect x="-64" y="22" width="72" height="18" rx="2" fill="#2f54eb" opacity="0.88"/>
+              <text x="-28" y="35" font-size="8" font-family="JetBrains Mono,monospace" fill="white" font-weight="700">VIEW MATCHES</text>
+              <circle cx="48" cy="31" r="5" fill="rgba(47,84,235,0.22)"/>
+            </g>
+            <g transform="translate(394 218) rotate(9)">
+              <g transform="translate(-110 0)">
+                <rect x="-42" y="-14" width="84" height="28" rx="4" fill="rgba(255,255,255,0.28)" stroke="rgba(255,255,255,0.45)"/>
+                <circle cx="-27" cy="0" r="3.5" fill="rgba(255,255,255,0.85)"/>
+                <text x="9" y="4" text-anchor="middle" font-size="8.5" font-family="JetBrains Mono,monospace" font-weight="600" fill="rgba(255,255,255,0.92)">Parse</text>
+              </g>
+              <g transform="translate(-8 0)">
+                <rect x="-39" y="-14" width="78" height="28" rx="4" fill="rgba(255,255,255,0.28)" stroke="rgba(255,255,255,0.45)"/>
+                <circle cx="-24" cy="0" r="3.5" fill="rgba(255,255,255,0.85)"/>
+                <text x="9" y="4" text-anchor="middle" font-size="8.5" font-family="JetBrains Mono,monospace" font-weight="600" fill="rgba(255,255,255,0.92)">Fetch</text>
+              </g>
+              <g transform="translate(100 0)">
+                <rect x="-49" y="-14" width="98" height="28" rx="4" fill="rgba(255,255,255,0.28)" stroke="rgba(255,255,255,0.45)"/>
+                <circle cx="-34" cy="0" r="3.5" fill="rgba(255,255,255,0.85)"/>
+                <text x="9" y="4" text-anchor="middle" font-size="8.5" font-family="JetBrains Mono,monospace" font-weight="600" fill="rgba(255,255,255,0.92)">Rank</text>
+              </g>
+            </g>
+            <g transform="translate(430 312) rotate(9)">
+              <polyline points="-86,-20 -48,-8 -12,-18 28,-4 70,-16" fill="none" stroke="rgba(107,114,128,0.3)" stroke-width="1.4" stroke-linecap="round"/>
+              <polyline points="-76,20 -34,8 4,22 42,12 78,24" fill="none" stroke="rgba(107,114,128,0.25)" stroke-width="1.4" stroke-linecap="round"/>
+              <g transform="translate(-86 -20)"><circle r="7" fill="rgba(255,255,255,0.9)" stroke="rgba(47,84,235,0.3)" stroke-width="1.2"/><text x="0" y="3" text-anchor="middle" font-size="7" font-family="JetBrains Mono" font-weight="600" fill="#2f54eb">AZ</text></g>
+              <g transform="translate(-48 -8)"><circle r="5" fill="rgba(255,255,255,0.9)" stroke="rgba(47,84,235,0.3)" stroke-width="1.2"/></g>
+              <g transform="translate(-12 -18)"><circle r="5" fill="rgba(255,255,255,0.9)" stroke="rgba(107,114,128,0.25)" stroke-width="1.2"/></g>
+              <g transform="translate(28 -4)"><circle r="7" fill="rgba(255,255,255,0.9)" stroke="rgba(47,84,235,0.3)" stroke-width="1.2"/><text x="0" y="3" text-anchor="middle" font-size="7" font-family="JetBrains Mono" font-weight="600" fill="#2f54eb">RM</text></g>
+              <g transform="translate(70 -16)"><circle r="5" fill="rgba(255,255,255,0.9)" stroke="rgba(107,114,128,0.25)" stroke-width="1.2"/></g>
+              <g transform="translate(-76 20)"><circle r="5" fill="rgba(255,255,255,0.9)" stroke="rgba(107,114,128,0.25)" stroke-width="1.2"/></g>
+              <g transform="translate(-34 8)"><circle r="7" fill="rgba(255,255,255,0.9)" stroke="rgba(47,84,235,0.3)" stroke-width="1.2"/><text x="0" y="3" text-anchor="middle" font-size="7" font-family="JetBrains Mono" font-weight="600" fill="#2f54eb">OK</text></g>
+              <g transform="translate(4 22)"><circle r="5" fill="rgba(255,255,255,0.9)" stroke="rgba(107,114,128,0.25)" stroke-width="1.2"/></g>
+              <g transform="translate(42 12)"><circle r="5" fill="rgba(255,255,255,0.9)" stroke="rgba(107,114,128,0.25)" stroke-width="1.2"/></g>
+              <g transform="translate(78 24)"><circle r="7" fill="rgba(255,255,255,0.9)" stroke="rgba(47,84,235,0.3)" stroke-width="1.2"/><text x="0" y="3" text-anchor="middle" font-size="7" font-family="JetBrains Mono" font-weight="600" fill="#2f54eb">US</text></g>
+            </g>
+            <g>
+              <circle cx="544" cy="118" r="4.5" fill="#2f54eb"/>
+              <line x1="544" y1="118" x2="704" y2="118" stroke="#2f54eb" stroke-width="1.4"/>
+              <text x="718" y="123" font-size="18" font-weight="600" font-family="Inter,sans-serif" fill="#1c1c1e" letter-spacing="-0.02em">Ranked Results</text>
+            </g>
+            <g>
+              <circle cx="544" cy="226" r="4.5" fill="#2f54eb" style="filter:drop-shadow(0 0 8px rgba(47,84,235,0.4))"/>
+              <line x1="544" y1="226" x2="704" y2="226" stroke="#2f54eb" stroke-width="1.4"/>
+              <text x="718" y="231" font-size="18" font-weight="600" font-family="Inter,sans-serif" fill="#2f54eb" letter-spacing="-0.02em">JobMatch Pipeline</text>
+            </g>
+            <g>
+              <circle cx="548" cy="312" r="4.5" fill="#2f54eb"/>
+              <line x1="548" y1="312" x2="704" y2="312" stroke="#2f54eb" stroke-width="1.4"/>
+              <text x="718" y="317" font-size="18" font-weight="600" font-family="Inter,sans-serif" fill="#1c1c1e" letter-spacing="-0.02em">Job Board APIs</text>
+            </g>
+            <g>
+              <circle cx="546" cy="386" r="4.5" fill="#2f54eb"/>
+              <line x1="546" y1="386" x2="704" y2="386" stroke="#2f54eb" stroke-width="1.4"/>
+              <text x="718" y="391" font-size="18" font-weight="600" font-family="Inter,sans-serif" fill="#1c1c1e" letter-spacing="-0.02em">Resume + NLP</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
 </main>
 
 </body>
