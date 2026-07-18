@@ -518,6 +518,113 @@ body { font-family: 'Inter', sans-serif; color: #1c1c1e; background: #f5f5f7; -w
       </div>
     </div>
   </section>
+
+  <!-- STAGE 1: Parse -->
+  <section class="ps-stage ps-stage--1">
+    <div class="ps-container">
+      <div class="ps-stage__grid">
+        <div class="ps-stage__copy">
+          <div class="ps-stage__numeral-row">
+            <span class="ps-stage__numeral">01</span>
+            <span class="ps-stage__layer-tag">Parse</span>
+          </div>
+          <h3 class="ps-stage__headline">Parse your resume,<br>extract your edge</h3>
+          <p class="ps-stage__lede">ResumeParser reads your PDF using pdfplumber + spaCy NER — extracting skills, seniority level, and role context with no manual tagging required.</p>
+          <ul class="ps-stage__bullets" role="list">
+            <li><span class="ps-stage__bullet-mark" aria-hidden="true"></span><span>NLP skill extraction — no manual tagging</span></li>
+            <li><span class="ps-stage__bullet-mark" aria-hidden="true"></span><span>Seniority level auto-detected</span></li>
+            <li><span class="ps-stage__bullet-mark" aria-hidden="true"></span><span>Degrades gracefully to keyword matching</span></li>
+          </ul>
+        </div>
+        <div class="ps-stage__art">
+          <div class="ps-stage__art-frame">
+            <svg viewBox="0 0 540 260" class="ps-illustration">
+              <defs>
+                <marker id="arr" markerWidth="5" markerHeight="5" refX="4.5" refY="2.5" orient="auto">
+                  <path d="M 0 0 L 5 2.5 L 0 5 Z" fill="#2f54eb"/>
+                </marker>
+                <radialGradient id="hubGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="rgba(47,84,235,0.18)"/>
+                  <stop offset="70%" stop-color="rgba(47,84,235,0.04)"/>
+                  <stop offset="100%" stop-color="rgba(47,84,235,0)"/>
+                </radialGradient>
+                <filter id="elev1" x="-20%" y="-20%" width="140%" height="160%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#1c1c1e" flood-opacity="0.09"/>
+                  <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1c1c1e" flood-opacity="0.05"/>
+                </filter>
+              </defs>
+              <g transform="translate(20 126)" filter="url(#elev1)">
+                <rect x="-32" y="-52" width="64" height="80" rx="6" fill="white" stroke="rgba(47,84,235,0.25)" stroke-width="1.5"/>
+                <rect x="-32" y="-52" width="64" height="4" rx="6" fill="#2f54eb"/>
+                <path d="M 10 -52 l22 22 v-22Z" fill="#e7eeff"/>
+                <path d="M 10 -52 l22 22 h-22Z" fill="#2f54eb" opacity="0.2"/>
+                <rect x="-20" y="-14" width="40" height="5" rx="2.5" fill="#e7eeff"/>
+                <rect x="-20" y="-4" width="30" height="5" rx="2.5" fill="#e7eeff"/>
+                <rect x="-20" y="6" width="36" height="5" rx="2.5" fill="#e7eeff"/>
+                <text x="0" y="40" text-anchor="middle" font-size="9" font-family="JetBrains Mono,monospace" font-weight="800" fill="rgba(28,28,30,0.7)" letter-spacing="0.1em">RESUME.PDF</text>
+              </g>
+              <path d="M 56 126 L 98 126" fill="none" stroke="#2f54eb" stroke-width="1.5" marker-end="url(#arr)"/>
+              <g transform="translate(178 126)" filter="url(#elev1)">
+                <rect x="-78" y="-66" width="156" height="132" rx="6" fill="rgba(255,255,255,0.9)" stroke="rgba(47,84,235,0.3)" stroke-width="1.4"/>
+                <rect x="-78" y="-66" width="156" height="4" rx="6" fill="#2f54eb"/>
+                <text x="0" y="-42" text-anchor="middle" font-size="11" font-family="JetBrains Mono,monospace" font-weight="800" fill="#2f54eb" letter-spacing="0.1em">RESUME PARSER</text>
+                <text x="0" y="-22" text-anchor="middle" font-size="9.5" font-family="JetBrains Mono,monospace" fill="rgba(28,28,30,0.6)" letter-spacing="0.06em">spaCy · pdfplumber</text>
+                <g transform="translate(-52 2)">
+                  <rect width="52" height="16" rx="8" fill="#e7eeff"/><text x="26" y="11" text-anchor="middle" font-size="8" font-family="JetBrains Mono" font-weight="700" fill="#1f3fbb">Python</text>
+                </g>
+                <g transform="translate(4 2)">
+                  <rect width="44" height="16" rx="8" fill="#e7eeff"/><text x="22" y="11" text-anchor="middle" font-size="8" font-family="JetBrains Mono" font-weight="700" fill="#1f3fbb">React</text>
+                </g>
+                <g transform="translate(-52 24)">
+                  <rect width="60" height="16" rx="8" fill="#e7eeff"/><text x="30" y="11" text-anchor="middle" font-size="8" font-family="JetBrains Mono" font-weight="700" fill="#1f3fbb">Postgres</text>
+                </g>
+                <g transform="translate(12 24)">
+                  <rect width="36" height="16" rx="8" fill="#e7eeff"/><text x="18" y="11" text-anchor="middle" font-size="8" font-family="JetBrains Mono" font-weight="700" fill="#1f3fbb">AWS</text>
+                </g>
+                <g transform="translate(0 52)">
+                  <rect x="-48" y="-10" width="96" height="22" rx="4" fill="rgba(47,84,235,0.08)" stroke="rgba(47,84,235,0.2)" stroke-width="1"/>
+                  <text x="0" y="5" text-anchor="middle" font-size="9" font-family="JetBrains Mono" font-weight="800" fill="#1f3fbb" letter-spacing="0.06em">SENIOR · 5 YRS EXP</text>
+                </g>
+              </g>
+              <path d="M 256 126 L 298 126" fill="none" stroke="#2f54eb" stroke-width="1.5" marker-end="url(#arr)"/>
+              <g transform="translate(360 126)">
+                <ellipse cx="0" cy="0" rx="80" ry="72" fill="url(#hubGlow)"/>
+                <circle cx="0" cy="0" r="64" fill="rgba(255,255,255,0.92)" stroke="#2f54eb" stroke-width="2.2"/>
+                <circle cx="0" cy="0" r="40" fill="none" stroke="rgba(47,84,235,0.24)" stroke-dasharray="4 8" stroke-width="1.4"/>
+                <text x="0" y="-8" text-anchor="middle" font-size="10" font-family="JetBrains Mono" font-weight="850" fill="#1f3fbb" letter-spacing="0.06em">SKILL</text>
+                <text x="0" y="8" text-anchor="middle" font-size="10" font-family="JetBrains Mono" font-weight="850" fill="#1f3fbb" letter-spacing="0.06em">VECTOR</text>
+                <text x="0" y="-74" text-anchor="middle" font-size="9.5" font-family="JetBrains Mono" font-weight="750" fill="rgba(28,28,30,0.6)" letter-spacing="0.12em">spaCy NER</text>
+              </g>
+              <line x1="424" y1="126" x2="464" y2="82" stroke="#2f54eb" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arr)" opacity="0.9"/>
+              <g transform="translate(510 58)" filter="url(#elev1)">
+                <rect x="-46" y="-20" width="92" height="40" rx="4" fill="rgba(255,255,255,0.88)" stroke="rgba(47,84,235,0.28)" stroke-width="1.3"/>
+                <text x="0" y="-4" text-anchor="middle" font-size="9" font-family="JetBrains Mono" font-weight="800" fill="#1c1c1e">Skills</text>
+                <text x="0" y="12" text-anchor="middle" font-size="7.5" font-family="JetBrains Mono" font-weight="700" fill="#1f3fbb" letter-spacing="0.04em">Python · React · AWS</text>
+              </g>
+              <line x1="424" y1="126" x2="460" y2="125" stroke="#2f54eb" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arr)" opacity="0.9"/>
+              <g transform="translate(510 118)" filter="url(#elev1)">
+                <rect x="-46" y="-20" width="92" height="40" rx="4" fill="rgba(255,255,255,0.88)" stroke="rgba(47,84,235,0.28)" stroke-width="1.3"/>
+                <text x="0" y="-4" text-anchor="middle" font-size="9" font-family="JetBrains Mono" font-weight="800" fill="#1c1c1e">Seniority</text>
+                <text x="0" y="12" text-anchor="middle" font-size="7.5" font-family="JetBrains Mono" font-weight="700" fill="#1f3fbb" letter-spacing="0.04em">Senior · 5 yrs</text>
+              </g>
+              <line x1="424" y1="126" x2="464" y2="170" stroke="#2f54eb" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arr)" opacity="0.9"/>
+              <g transform="translate(510 184)" filter="url(#elev1)">
+                <rect x="-46" y="-20" width="92" height="40" rx="4" fill="rgba(255,255,255,0.88)" stroke="rgba(47,84,235,0.28)" stroke-width="1.3"/>
+                <text x="0" y="-4" text-anchor="middle" font-size="9" font-family="JetBrains Mono" font-weight="800" fill="#1c1c1e">Role</text>
+                <text x="0" y="12" text-anchor="middle" font-size="7.5" font-family="JetBrains Mono" font-weight="700" fill="#1f3fbb" letter-spacing="0.04em">backend engineer</text>
+              </g>
+              <g transform="translate(224 232)" filter="url(#elev1)">
+                <rect x="-110" y="-14" width="220" height="28" rx="4" fill="rgba(255,255,255,0.88)" stroke="rgba(47,84,235,0.3)" stroke-width="1.3"/>
+                <circle cx="-86" cy="0" r="5" fill="#2f54eb"/>
+                <text x="20" y="4" text-anchor="middle" font-size="10" font-family="JetBrains Mono" font-weight="800" fill="rgba(28,28,30,0.72)" letter-spacing="0.08em">PDF → SKILLS → VECTOR</text>
+              </g>
+            </svg>
+          </div>
+          <span class="ps-stage__art-label">resume_parser.py</span>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
 </main>
 
