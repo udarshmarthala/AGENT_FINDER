@@ -1,0 +1,1067 @@
+<body><div hidden=""><!--$--><!--/$--></div><script>(function(){
+              function isWaitlistAnchor(a){
+                if(!a||a.tagName!=='A')return false;
+                var h=a.getAttribute('href');
+                return !!h&&(h==='#waitlist'||h.indexOf('#waitlist')===h.length-9);
+              }
+              document.addEventListener('click',function(e){
+                if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+                var a=e.target&&e.target.closest&&e.target.closest('a[href*="#waitlist"]');
+                if(!isWaitlistAnchor(a))return;
+                e.preventDefault();
+                try{history.replaceState(null,'',location.pathname+location.search+'#waitlist');}catch(_){}
+                window.__eakPendingWaitlist=true;
+                try{window.dispatchEvent(new Event('eak:waitlist:open'));}catch(_){}
+              },true);
+            })();</script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;display=swap"><style>@font-face {
+  font-family: "EAK Geist";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://cdn.eazo.ai/eak/website/0.1.51/fonts/eak/eak-inter-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "EAK Geist";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("https://cdn.eazo.ai/eak/website/0.1.51/fonts/eak/eak-inter-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "EAK Geist";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("https://cdn.eazo.ai/eak/website/0.1.51/fonts/eak/eak-inter-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "EAK Geist";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("https://cdn.eazo.ai/eak/website/0.1.51/fonts/eak/eak-inter-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "EAK Geist";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("https://cdn.eazo.ai/eak/website/0.1.51/fonts/eak/eak-inter-800.woff2") format("woff2");
+}
+@font-face {
+  font-family: "EAK Display";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("https://cdn.eazo.ai/eak/website/0.1.51/fonts/eak/eak-manrope-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "EAK Display";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("https://cdn.eazo.ai/eak/website/0.1.51/fonts/eak/eak-manrope-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "EAK Display";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("https://cdn.eazo.ai/eak/website/0.1.51/fonts/eak/eak-manrope-800.woff2") format("woff2");
+}
+@font-face {
+  font-family: "EAK Noto Sans SC";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://cdn.eazo.ai/eak/website/0.1.51/fonts/eak/eak-noto-sc-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "EAK Noto Sans SC";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("https://cdn.eazo.ai/eak/website/0.1.51/fonts/eak/eak-noto-sc-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "EAK Noto Sans SC";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("https://cdn.eazo.ai/eak/website/0.1.51/fonts/eak/eak-noto-sc-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "EAK Noto Sans SC";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("https://cdn.eazo.ai/eak/website/0.1.51/fonts/eak/eak-noto-sc-700.woff2") format("woff2");
+}</style><header class="top-nav" data-nav="true"><div class="top-nav__container"><a class="brand" aria-label="Eazo Agent Kit — managed agent infrastructure for AI agents in production" href="/"><span class="brand-mark brand-mark--logo brand-lockup" aria-hidden="true"><img class="brand-lockup__icon" src="https://cdn.eazo.ai/eak/website/0.1.51/images/brand/eazo-agent-kit-icon-transparent/logo-512x512.png" alt=""><img class="brand-lockup__wordmark" src="https://cdn.eazo.ai/eak/website/0.1.51/images/brand/eazo-agent-kit-logo-transparent/eazo-agent-kit-logo-transparent-w1024.png" alt=""></span><span class="brand-text">Eazo Agent Kit</span></a><nav class="nav-tabs" aria-label="Main navigation"><a class="nav-tab is-active" href="/">Home</a></nav><div class="nav-actions"><button class="waitlist-cta-button nav-action nav-action--primary" type="button"><span class="nav-action__text-full">Join the waitlist</span><span class="nav-action__text-short">Waitlist</span></button><button class="nav-hamburger" type="button" aria-label="Open menu" aria-expanded="false"><span aria-hidden="true"></span></button></div></div></header><main id="top"><section class="hero-v2"><div class="hero-v2__background" aria-hidden="true"><svg class="hero-v2__bg-svg" viewBox="0 0 1120 720" fill="none" role="img" aria-label="EAK managed agent infrastructure: Identity, Memory, and Action layers flowing into an EAK agent runtime with governed execution"><defs><radialGradient id="heroGlow" cx="50%" cy="45%" r="50%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"></stop><stop offset="42%" stop-color="#e7eeff" stop-opacity="0.62"></stop><stop offset="100%" stop-color="#f5f5f7" stop-opacity="0"></stop></radialGradient><radialGradient id="agentFace" cx="48%" cy="38%" r="65%"><stop offset="0%" stop-color="#ffffff"></stop><stop offset="52%" stop-color="#7b94f5"></stop><stop offset="100%" stop-color="#1f3fbb"></stop></radialGradient><linearGradient id="orangeLine" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#e7eeff" stop-opacity="0"></stop><stop offset="0.42" stop-color="#7b94f5"></stop><stop offset="1" stop-color="#2f54eb"></stop></linearGradient><linearGradient id="purpleLine" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#ebebed" stop-opacity="0"></stop><stop offset="0.5" stop-color="#6b7280"></stop><stop offset="1" stop-color="#1c1c1e"></stop></linearGradient><filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="14" stdDeviation="22" flood-color="#1c1c1e" flood-opacity="0.1"></feDropShadow></filter><filter id="glowOrange" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5" result="blur"></feGaussianBlur><feMerge><feMergeNode in="blur"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter><clipPath id="miniIdentityIconClip"><circle cx="433" cy="398" r="15"></circle></clipPath></defs><ellipse class="hero-art__ambient" cx="616" cy="360" rx="370" ry="300" fill="url(#heroGlow)"></ellipse><g class="hero-art__floor" opacity="0.92"><ellipse cx="645" cy="612" rx="332" ry="58" fill="#d1d1d6" opacity="0.32"></ellipse><path d="M345 614H928" stroke="#d1d1d6" stroke-opacity="0.5"></path><path d="M416 624v42m70-43v26h-34v22m92-47v48m86-49v27h-36v22m96-48v42m83-43v31h36v18" stroke="#9ca3af" stroke-opacity="0.34"></path><g fill="#2f54eb" opacity="0.62"><circle cx="416" cy="666" r="3"></circle><circle cx="452" cy="671" r="3"></circle><circle cx="544" cy="672" r="3"></circle><circle cx="694" cy="672" r="3"></circle><circle cx="809" cy="680" r="3"></circle></g></g><g class="hero-art__platform" filter="url(#softShadow)"><ellipse cx="652" cy="542" rx="228" ry="52" fill="#ffffff" opacity="0.92"></ellipse><ellipse cx="652" cy="522" rx="226" ry="54" fill="#ffffff"></ellipse><ellipse cx="652" cy="511" rx="190" ry="38" fill="#e7eeff" opacity="0.66"></ellipse><ellipse cx="652" cy="492" rx="154" ry="31" fill="#7b94f5" opacity="0.34"></ellipse><path d="M459 527c60 42 317 42 385 0" stroke="#ffffff" stroke-width="16" stroke-linecap="round" opacity="0.82"></path><path d="M527 560c77 20 177 20 251 0" stroke="#2f54eb" stroke-width="3" stroke-linecap="round" opacity="0.42"></path><text x="585" y="565" fill="#2f54eb" font-size="18" font-weight="800" letter-spacing="8">EAZO AGENT KIT</text></g><g class="hero-art__flows" stroke-linecap="round" stroke-linejoin="round"><path class="hero-art__flow hero-art__flow--orange" d="M315 262C390 252 426 338 500 339S560 300 612 318" stroke="url(#orangeLine)" stroke-width="10"></path><path class="hero-art__flow hero-art__flow--orange is-slow" d="M300 493C398 520 449 490 511 438C555 402 587 413 580 406" stroke="url(#orangeLine)" stroke-width="8"></path><path class="hero-art__flow hero-art__flow--purple" d="M934 268C860 260 839 344 780 352S727 341 688 358" stroke="url(#purpleLine)" stroke-width="7"></path><path class="hero-art__flow hero-art__flow--purple is-slow" d="M948 470C865 437 826 482 770 432C729 397 704 409 680 402" stroke="url(#purpleLine)" stroke-width="7"></path></g><g class="hero-art__card hero-art__card--orange" filter="url(#softShadow)"><rect x="230" y="70" width="300" height="168" rx="4" fill="#ffffff" stroke="#d1d1d6" stroke-width="1" opacity="0.96"></rect><circle cx="262" cy="108" r="22" fill="#2f54eb" opacity="0.92"></circle><clipPath id="heroCardIconClip-identity"><circle cx="262" cy="108" r="19"></circle></clipPath><g clip-path="url(#heroCardIconClip-identity)"><g fill="#ffffff"><circle cx="262" cy="100" r="7"></circle><path d="M245 128c2-11 10-18 17-18s15 7 17 18H245Z"></path></g></g><text x="294" y="108" fill="#1c1c1e" font-size="19" font-weight="800">Identity</text><text x="294" y="133" fill="#6b7280" font-size="11.5">Define who your agent is.</text><g fill="#6b7280" font-size="11"><text x="278" y="168">Profiles &amp; Attributes</text><text x="278" y="193">Roles &amp; Permissions</text><text x="278" y="218">Secure by Design</text></g><g stroke="#2f54eb" stroke-width="1.7" stroke-linecap="round" opacity="0.92"><path d="M253 164h8m-4-4v8"></path><path d="M253 189h8m-4-4v8"></path><path d="M253 214h8m-4-4v8"></path></g></g><g class="hero-art__card hero-art__card--purple" filter="url(#softShadow)"><rect x="720" y="154" width="300" height="168" rx="4" fill="#ffffff" stroke="#d1d1d6" stroke-width="1" opacity="0.96"></rect><circle cx="752" cy="192" r="22" fill="#1c1c1e" opacity="0.92"></circle><clipPath id="heroCardIconClip-memory"><circle cx="752" cy="192" r="19"></circle></clipPath><g clip-path="url(#heroCardIconClip-memory)"><g stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M752 177l14 8-14 8-14-8 14-8Z"></path><path d="M740 195l12 7 12-7"></path><path d="M740 204l12 7 12-7"></path></g></g><text x="784" y="192" fill="#1c1c1e" font-size="19" font-weight="800">Memory</text><text x="784" y="217" fill="#6b7280" font-size="11.5">Give your agent long-term memory.</text><g fill="#6b7280" font-size="11"><text x="768" y="252">Knowledge Graph</text><text x="768" y="277">History &amp; Context</text><text x="768" y="302">Vector &amp; Semantic</text></g><g stroke="#1c1c1e" stroke-width="1.7" stroke-linecap="round" opacity="0.92"><path d="M743 248h8m-4-4v8"></path><path d="M743 273h8m-4-4v8"></path><path d="M743 298h8m-4-4v8"></path></g></g><g class="hero-art__card hero-art__card--orange" filter="url(#softShadow)"><rect x="120" y="520" width="300" height="168" rx="4" fill="#ffffff" stroke="#d1d1d6" stroke-width="1" opacity="0.96"></rect><circle cx="152" cy="558" r="22" fill="#2f54eb" opacity="0.92"></circle><clipPath id="heroCardIconClip-action"><circle cx="152" cy="558" r="19"></circle></clipPath><g clip-path="url(#heroCardIconClip-action)"><g fill="#ffffff"><circle cx="152" cy="550" r="7"></circle><path d="M135 578c2-11 10-18 17-18s15 7 17 18H135Z"></path></g></g><text x="184" y="558" fill="#1c1c1e" font-size="19" font-weight="800">Action</text><text x="184" y="583" fill="#6b7280" font-size="11.5">Let your agent act in the real world.</text><g fill="#6b7280" font-size="11"><text x="168" y="618">Tools &amp; Integrations</text><text x="168" y="643">Web &amp; API Access</text><text x="168" y="668">Tasks &amp; Workflows</text></g><g stroke="#2f54eb" stroke-width="1.7" stroke-linecap="round" opacity="0.92"><path d="M143 614h8m-4-4v8"></path><path d="M143 639h8m-4-4v8"></path><path d="M143 664h8m-4-4v8"></path></g></g><g class="hero-art__mini-card" filter="url(#softShadow)"><rect x="405" y="366" width="92" height="70" rx="4" fill="#ffffff" stroke="#d1d1d6" stroke-width="1"></rect><circle cx="433" cy="398" r="17" fill="#2f54eb" opacity="0.92"></circle><g clip-path="url(#miniIdentityIconClip)"><path d="M428 398c9 0 14 5 14 11v3h-28v-3c0-6 5-11 14-11Zm0-4a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z" fill="#ffffff"></path></g><path d="M457 390h50M457 407h38M418 423h64" stroke="#d1d1d6" stroke-width="5" stroke-linecap="round"></path><circle cx="491" cy="418" r="12" fill="#e7eeff" stroke="#2f54eb" stroke-width="2"></circle><path d="M485 418l4 5 8-11" stroke="#2f54eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></g><g class="hero-art__task-card" filter="url(#softShadow)"><rect x="780" y="474" width="220" height="148" rx="4" fill="#ffffff" stroke="#d1d1d6" stroke-width="1"></rect><rect x="802" y="500" width="34" height="34" rx="2" fill="#1c1c1e"></rect><path d="M812 510l8 8-8 8M824 526h7" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><text x="852" y="519" fill="#1c1c1e" font-size="14" font-weight="700">Running task...</text><path d="M814 552l4 4 7-9M814 575l4 4 7-9M814 598l4 4 7-9" stroke="#2f54eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><text x="838" y="558" fill="#6b7280" font-size="11.5">Browse website</text><text x="838" y="581" fill="#6b7280" font-size="11.5">Extract data</text><text x="838" y="604" fill="#6b7280" font-size="11.5">Create report</text></g><g class="hero-art__orb"><circle cx="652" cy="348" r="138" fill="#ffffff" opacity="0.38"></circle><circle cx="652" cy="348" r="124" stroke="#ffffff" stroke-width="14" opacity="0.9"></circle><circle cx="652" cy="348" r="150" stroke="#ffffff" stroke-width="2" opacity="0.62"></circle><circle cx="652" cy="348" r="164" stroke="#2f54eb" stroke-width="2" opacity="0.32" stroke-dasharray="16 18"></circle><g class="hero-art__sparkles" fill="#ffffff"><circle cx="555" cy="280" r="3"></circle><circle cx="746" cy="262" r="2.5"></circle><circle cx="742" cy="430" r="3"></circle><circle cx="568" cy="418" r="2"></circle><path d="M520 338h18M529 329v18" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path><path d="M774 348h16M782 340v16" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path></g><g filter="url(#softShadow)"><rect x="574" y="286" width="156" height="112" rx="4" fill="url(#agentFace)"></rect><path d="M583 288c12-34 126-34 138 0" stroke="#ffffff" stroke-width="12" stroke-linecap="round"></path><rect x="604" y="333" width="18" height="42" rx="4" fill="#ffffff"></rect><rect x="682" y="333" width="18" height="42" rx="4" fill="#ffffff"></rect></g></g></svg></div><div class="hero-v2__container"><p class="hero-v2__eyebrow revealed" data-reveal="true"><span class="hero-v2__eyebrow-dot" aria-hidden="true"></span>Eazo Agent Kit</p><div class="hero-v2__stage"><h1 class="hero-v2__h1 revealed" data-reveal="true" data-reveal-delay="1"><span class="hero-v2__h1-line hero-v2__h1-line--1">Managed infrastructure</span><span class="hero-v2__h1-line hero-v2__h1-line--2">for <span class="hero-v2__h1-accent">AI agents in production.</span></span></h1><p class="hero-v2__manifesto revealed" data-reveal="true" data-reveal-delay="2">Give agents identity, memory, browser execution, email, and audit trails — so they can remember users, act across the open web, and stay governed.</p></div><div class="hero-v2__foot"><div class="hero-v2__actions revealed" data-reveal="true" data-reveal-delay="3"><button class="waitlist-cta-button hero-v2__cta hero-v2__cta--primary" type="button">Join the waitlist</button></div></div><a href="#primitives" class="hero-v2__scroll-hint" aria-label="Scroll down to explore EAK's three primitives: Identity, Memory, and Action managed infrastructure layers"><span class="hero-v2__scroll-track" aria-hidden="true"><span class="hero-v2__scroll-pulse"></span></span><span class="hero-v2__scroll-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" width="14" height="14" fill="none"><path d="M3 6 L7 10 L11 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="hero-v2__scroll-text">Scroll</span></a></div></section><div class="primitives-showcase"><style>
+.primitives-showcase {
+  position: relative;
+  background: transparent;
+}
+
+.ps-container {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.ps-container--narrow {
+  max-width: 880px;
+}
+
+.ps-container--intro {
+  max-width: 1320px;
+  padding-left: clamp(36px, 5vw, 84px);
+  padding-right: clamp(32px, 4vw, 72px);
+}
+
+/* ============================
+   Intro 屏
+   ============================ */
+
+.ps-intro {
+  position: relative;
+  padding: clamp(56px, 8vh, 130px) 0 clamp(36px, 5vh, 80px);
+  text-align: left;
+}
+
+.ps-intro__grid {
+  display: grid;
+  grid-template-columns: minmax(540px, 1.28fr) minmax(380px, 0.72fr);
+  gap: clamp(36px, 5vw, 76px);
+  align-items: center;
+}
+
+.ps-intro__copy {
+  order: 2;
+  min-width: 0;
+  max-width: 560px;
+  justify-self: end;
+}
+
+.ps-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 24px;
+  padding: 6px 14px 6px 12px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(47, 84, 235, 0.18);
+  border-radius: 999px;
+  font-family: var(--eak-font-mono, monospace);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(28, 28, 30, 0.82);
+}
+
+.ps-eyebrow-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--eak-primary, #2f54eb);
+  box-shadow: 0 0 0 3px rgba(47, 84, 235, 0.18);
+}
+.ps-eyebrow-text{
+  display: inline-flex;
+  align-items: center;
+}
+
+.ps-accent {
+  font-style: italic;
+  color: var(--eak-primary, #2f54eb);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.ps-intro__title {
+  margin: 0 0 18px;
+  font-size: clamp(36px, 3.8vw, 56px);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  font-weight: 650;
+  color: var(--eak-text);
+}
+
+.ps-intro__lede {
+  margin: 0;
+  max-width: 480px;
+  font-size: clamp(15px, 1.6vw, 18px);
+  line-height: 1.65;
+  color: var(--eak-text-secondary);
+}
+
+.ps-intro__diagram {
+  order: 1;
+  width: min(100%, 740px);
+  margin: 0;
+  min-width: 0;
+}
+
+@media (max-width: 980px) {
+  .ps-container--intro {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .ps-intro {
+    text-align: center;
+  }
+
+  .ps-intro__grid {
+    grid-template-columns: 1fr;
+    gap: clamp(30px, 5vh, 56px);
+  }
+
+  .ps-intro__copy {
+    order: 1;
+    justify-self: center;
+  }
+
+  .ps-intro__lede {
+    margin: 0 auto;
+  }
+
+  .ps-intro__diagram {
+    order: 2;
+    width: min(100%, 760px);
+    margin: 0 auto;
+  }
+}
+
+.ps-agentic-diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.ps-agentic-diagram text {
+  font-family: var(--eak-font-sans, sans-serif);
+  fill: rgba(28, 28, 30, 0.78);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.ps-agentic-model-card text {
+  font-family: var(--eak-font-mono, monospace);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  fill: #1f3fbb;
+}
+
+.ps-agentic-tokens polyline {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.34);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ps-agentic-tokens circle {
+  fill: rgba(255, 255, 255, 0.82);
+  stroke: rgba(47, 84, 235, 0.32);
+  stroke-width: 1.2;
+}
+
+.ps-agentic-tokens text {
+  font-family: var(--eak-font-mono, monospace);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  fill: rgba(255, 255, 255, 0.66);
+}
+
+.ps-agentic-runtime-chips rect {
+  fill: rgba(255, 255, 255, 0.34);
+  stroke: rgba(255, 255, 255, 0.42);
+  stroke-width: 1;
+}
+
+.ps-agentic-runtime-chips circle {
+  fill: rgba(255, 255, 255, 0.82);
+}
+
+.ps-agentic-runtime-chips text {
+  font-family: var(--eak-font-mono, monospace);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  fill: rgba(255, 255, 255, 0.9);
+}
+
+.ps-agentic-callout circle {
+  fill: var(--eak-primary, #2f54eb);
+  filter: drop-shadow(0 0 8px rgba(47, 84, 235, 0.34));
+}
+
+.ps-agentic-callout line {
+  stroke: var(--eak-primary, #2f54eb);
+  stroke-width: 1.4;
+}
+
+.ps-agentic-callout text {
+  font-size: 18px;
+  font-weight: 600;
+  fill: var(--eak-text);
+  letter-spacing: -0.02em;
+}
+
+.ps-agentic-callout--accent text {
+  fill: var(--eak-primary, #2f54eb);
+}
+
+.ps-agentic-stack__runtime {
+  animation: ps-agentic-float 4.8s var(--eak-ease, ease) infinite;
+}
+
+@keyframes ps-agentic-float {
+  0%, 100% { transform: translateY(0); opacity: 0.9; }
+  50% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* ============================
+   Stage（每屏一个 primitive）
+   ============================ */
+
+.ps-stage {
+  position: relative;
+  /* 回到 v4 节奏：min-height max(540px, 90svh) 保证文 + 图都不被压扁。 */
+  min-height: max(540px, 90svh);
+  padding: clamp(40px, 6vh, 96px) 0;
+  display: flex;
+  align-items: center;
+}
+
+.ps-stage__grid {
+  display: grid;
+  /* v6：列宽改成 0.88 : 1.12 —— 文字列稍窄，art 列拿到 ~56% 宽（多 ~70px
+     横向空间），SVG 不再被半栏挤压。 */
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: center;
+  width: 100%;
+}
+
+/* 第二屏镜像：copy 和 art 交换 order，break 对称节奏 */
+.ps-stage--reverse .ps-stage__copy {
+  order: 2;
+}
+
+.ps-stage--reverse .ps-stage__art {
+  order: 1;
+}
+
+/* ============================
+   Stage · 文案区
+   ============================ */
+
+.ps-stage__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 540px;
+}
+
+.ps-stage__numeral-row {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+/* numeral-row 整体重写：从"巨型水印 + 橙色 pill"改成
+   一条单色的 label band —— 编辑杂志风：
+     ┌ 01 ── IDENTITY ─────────────────
+   小号 mono 数字 + 短 hairline + uppercase layer 名 + 长 hairline。
+   不再喧宾夺主，气场让给 headline。 */
+.ps-stage__numeral-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 4px;
+}
+
+.ps-stage__numeral {
+  font-family: var(--eak-font-mono, monospace);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--eak-primary, #2f54eb);
+  line-height: 1;
+  font-style: normal;
+}
+
+.ps-stage__layer-tag {
+  position: relative;
+  font-family: var(--eak-font-mono, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--eak-text-secondary);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+/* numeral 和 layer 之间、layer 之后的两条 hairline */
+.ps-stage__numeral::after {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 1px;
+  margin-left: 12px;
+  vertical-align: middle;
+  background: rgba(107, 114, 128, 0.32);
+}
+
+.ps-stage__numeral-row::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(107, 114, 128, 0.32) 0%,
+    rgba(107, 114, 128, 0) 100%
+  );
+}
+
+.ps-stage__headline {
+  margin: 0;
+  /* 字号微提一档，weight 提到 700，整段视觉重心彻底归于 headline */
+  font-size: clamp(34px, 4.8vw, 54px);
+  line-height: 1.06;
+  letter-spacing: -0.034em;
+  font-weight: 700;
+  color: var(--eak-text);
+}
+
+.ps-stage__lede {
+  margin: 0;
+  font-size: clamp(15px, 1.4vw, 17px);
+  line-height: 1.7;
+  color: var(--eak-text-secondary);
+}
+
+/* ============================
+   Stage · bullets + 行动（嵌在 copy 列里）
+   ----------------------------
+   bullets 重写：从"小橙点 + 文本"改成
+     ✓ 圆 chip（暖白底 + 极轻边）+ 文本
+   每条 bullet 自带视觉重量，跟 headline 形成节奏；
+   同时不抢戏，仍然让位给右侧的图。
+   ============================ */
+
+.ps-stage__bullets {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--eak-text);
+}
+
+.ps-stage__bullets li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 10px 4px;
+  /* 用底部一条极淡灰线分隔，比 chip 卡片更克制、editorial 一点 */
+  border-bottom: 1px solid rgba(107, 114, 128, 0.14);
+}
+
+.ps-stage__bullets li:last-child {
+  border-bottom: 0;
+}
+
+.ps-stage__bullet-mark {
+  position: relative;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  border-radius: 999px;
+  background: var(--eak-primary-soft, #e7eeff);
+  border: 1px solid rgba(47, 84, 235, 0.28);
+  box-shadow: none;
+}
+
+/* 用 CSS 画 ✓ 勾，不用 SVG —— 减少 dom 节点 */
+.ps-stage__bullet-mark::after {
+  content: "";
+  width: 8px;
+  height: 4px;
+  margin-top: -2px;
+  border-left: 1.7px solid var(--eak-primary, #2f54eb);
+  border-bottom: 1.7px solid var(--eak-primary, #2f54eb);
+  transform: rotate(-45deg);
+}
+
+/* proof badge 重写：sentence case，更小，更克制。
+   作为静态证明标签展示，不承担跳转行为。 */
+.ps-stage__proof-link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 6px;
+  padding: 6px 10px;
+  font-family: var(--eak-font-family);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  text-transform: none;
+  color: var(--eak-primary-active, #1f3fbb);
+  background: var(--eak-primary-soft, #e7eeff);
+  border: 1px solid rgba(47, 84, 235, 0.18);
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+/* CTA 接入站点统一 primary button token —— 不再 mono caps 白底橙边，
+   sentence-case 的实心橙按钮，跟 Header / Hero / FinalCTA 同一种语言。 */
+.ps-stage__cta {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 12px;
+  padding: 0 22px;
+  height: 46px;
+  font-family: var(--eak-font-family);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  text-transform: none;
+  color: var(--eak-button-primary-text, #ffffff) !important;
+  background-color: var(--eak-button-primary-bg, #2f54eb);
+  background-image: none;
+  border: 0;
+  border-radius: 2px;
+  text-decoration: none;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.24) inset,
+    0 8px 22px -10px rgba(47, 84, 235, 0.55);
+  transition:
+    background-image 180ms var(--eak-ease, ease),
+    transform 120ms var(--eak-ease, ease),
+    box-shadow 180ms var(--eak-ease, ease);
+}
+
+.ps-stage__cta:hover {
+  color: var(--eak-button-primary-text, #ffffff) !important;
+  background-color: var(--eak-button-primary-bg, #2f54eb);
+  background-image: linear-gradient(
+    var(--eak-button-primary-overlay-hover),
+    var(--eak-button-primary-overlay-hover)
+  );
+  transform: translateY(-1px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.24) inset,
+    0 12px 28px -10px rgba(47, 84, 235, 0.65);
+}
+
+.ps-stage__cta:active {
+  color: var(--eak-button-primary-text, #ffffff) !important;
+  background-color: var(--eak-button-primary-bg, #2f54eb);
+  background-image: linear-gradient(
+    var(--eak-button-primary-overlay-active),
+    var(--eak-button-primary-overlay-active)
+  );
+  transform: scale(0.99);
+}
+
+.ps-stage__cta svg {
+  margin-left: 4px;
+  color: inherit;
+  transition: transform 220ms var(--eak-ease, ease);
+}
+
+.ps-stage__cta:hover svg {
+  transform: translateX(4px);
+}
+
+.ps-stage__cta svg {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ps-stage__cta:hover svg {
+  transform: translateX(4px);
+}
+
+/* ============================
+   Stage · 主视觉
+   ============================ */
+
+.ps-stage__art {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.ps-stage__art-frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(20px, 3vw, 36px);
+  min-height: clamp(320px, 50vh, 480px);
+  /* 暖白玻璃（eak §3.4 standard panel）—— 跟整站 console-preview /
+     spec-card / module-card-v3 同一种 surface 语言，不再是冷感 #fff。
+     上沿一条极淡的橙色 hairline 跟 brand 呼应。 */
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.86) 100%);
+  border: 1px solid rgba(209, 209, 214, 0.42);
+  border-radius: 18px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 20px 48px -28px rgba(47, 84, 235, 0.18);
+  overflow: hidden;
+}
+
+/* 顶部一条 1px 橙色发光线 —— 跟 console-preview 同一笔，
+   把三个 stage 的 frame 钉在 brand 上。 */
+.ps-stage__art-frame::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 16%;
+  left: 16%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(47, 84, 235, 0.5) 50%,
+    transparent 100%
+  );
+  filter: drop-shadow(0 0 6px rgba(47, 84, 235, 0.38));
+  pointer-events: none;
+}
+
+/* 旧版 stage-1 override（透明无边框）已移除 —— 三个 stage 共享同一个
+   warm-glass frame，section 不再像三个不同的设计。 */
+
+.ps-illustration {
+  position: relative;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+.ps-illustration--gumem {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.ps-stage__art-label {
+  align-self: flex-end;
+  font-family: var(--eak-font-mono, monospace);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(28, 28, 30, 0.62);
+}
+
+/* ============================
+   Foundation strip
+   ============================ */
+
+.ps-foundation {
+  position: relative;
+  padding: clamp(30px, 5vh, 56px) 0 clamp(56px, 10vh, 110px);
+  background: transparent;
+  border: 0;
+}
+
+.ps-foundation__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 28px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.ps-foundation__inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  pointer-events: none;
+}
+
+.ps-foundation__wordmark {
+  position: relative;
+  font-family: var(--eak-font-mono, monospace);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--eak-primary, #2f54eb);
+  letter-spacing: 0.04em;
+  padding: 6px 12px;
+  background: white;
+  border: 1px solid rgba(47, 84, 235, 0.32);
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.ps-foundation__pulse {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 80px;
+}
+
+.ps-foundation__pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--eak-primary, #2f54eb);
+  box-shadow: 0 0 0 3px rgba(47, 84, 235, 0.18);
+  animation: ps-foundation-pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  flex-shrink: 0;
+}
+
+.ps-foundation__pulse-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(47, 84, 235, 0.5) 0%, rgba(47, 84, 235, 0.16) 50%, rgba(47, 84, 235, 0.5) 100%);
+  background-size: 200% 100%;
+  animation: ps-foundation-flow 4s linear infinite;
+}
+
+@keyframes ps-foundation-pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 3px rgba(47, 84, 235, 0.18); }
+  50% { transform: scale(1.2); box-shadow: 0 0 0 6px rgba(47, 84, 235, 0.06); }
+}
+
+@keyframes ps-foundation-flow {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.ps-foundation__features {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--eak-font-mono, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(28, 28, 30, 0.82);
+  white-space: nowrap;
+}
+
+.ps-foundation__sep {
+  color: rgba(47, 84, 235, 0.65);
+  font-weight: 600;
+}
+
+.ps-foundation__caption {
+  margin: 16px auto 0;
+  max-width: 720px;
+  text-align: center;
+  font-size: 13px;
+  font-style: italic;
+  color: rgba(107, 114, 128, 0.85);
+}
+
+/* ============================
+   Responsive
+   ============================ */
+
+@media (max-width: 920px) {
+  .ps-stage {
+    min-height: auto;
+    padding: 48px 0;
+  }
+  .ps-stage__grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  /* 镜像在窄屏失效：copy 永远在上，art 永远在下 */
+  .ps-stage--reverse .ps-stage__copy { order: 1; }
+  .ps-stage--reverse .ps-stage__art { order: 2; }
+  .ps-stage__art-frame {
+    min-height: 280px;
+    padding: 18px;
+  }
+  .ps-foundation__inner {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+  .ps-foundation__features {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-foundation__pulse-dot,
+  .ps-foundation__pulse-line {
+    animation: none !important;
+  }
+}
+</style><section id="primitives" class="ps-intro" aria-labelledby="ps-intro-title"><div class="ps-container ps-container--intro"><div class="ps-intro__grid"><div class="ps-intro__copy"><p class="ps-eyebrow revealed" data-reveal="true"><span class="ps-eyebrow-dot" aria-hidden="true"></span><span class="ps-eyebrow-text"> Managed agent infrastructure</span></p><h2 id="ps-intro-title" class="ps-intro__title revealed" data-reveal="true" data-reveal-delay="1">The infrastructure layer<!-- --> <em class="ps-accent">between models and the real world.</em></h2><p class="ps-intro__lede revealed" data-reveal="true" data-reveal-delay="2">Identity, memory, and web action — hosted, governed, and replayable as one managed runtime.</p></div><div class="ps-intro__diagram revealed" data-reveal="true" data-reveal-delay="3"><svg class="ps-agentic-diagram" viewBox="70 0 850 520" role="img" aria-label="EAK managed agent infrastructure stack: AI Models at the base, web and computer interfaces above, EAK Runtime layer (Identity, Memory, Action) in the middle, and Applications on top"><defs><linearGradient id="agenticBase" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="rgba(28, 28, 30,0.9)"></stop><stop offset="100%" stop-color="rgba(28, 28, 30,0.55)"></stop></linearGradient><linearGradient id="agenticApp" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="rgba(255,255,255,0.96)"></stop><stop offset="100%" stop-color="rgba(255, 255, 255,0.86)"></stop></linearGradient><linearGradient id="agenticRuntime" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="rgba(47, 84, 235,0.9)"></stop><stop offset="100%" stop-color="rgba(47, 84, 235,0.42)"></stop></linearGradient><linearGradient id="agenticModel" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="rgba(231, 238, 255,0.9)"></stop><stop offset="100%" stop-color="rgba(255,255,255,0.52)"></stop></linearGradient><filter id="agenticCardShadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="28" stdDeviation="24" flood-color="rgba(28, 28, 30,0.18)"></feDropShadow></filter><filter id="agenticOrangeGlow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="rgba(47, 84, 235,0.24)"></feDropShadow></filter></defs><g class="ps-agentic-stack" filter="url(#agenticCardShadow)"><path class="ps-agentic-stack__model" d="M 202 340 L 505 398 L 632 314 L 330 258 Z" fill="url(#agenticBase)"></path><path class="ps-agentic-stack__web" d="M 184 302 L 498 364 L 662 256 L 350 196 Z" fill="rgba(255,255,255,0.72)" stroke="rgba(107, 114, 128,0.16)"></path><path class="ps-agentic-stack__runtime" d="M 150 222 L 508 290 L 660 190 L 302 124 Z" fill="url(#agenticRuntime)" filter="url(#agenticOrangeGlow)"></path><path class="ps-agentic-stack__app" d="M 236 126 L 510 178 L 622 104 L 348 54 Z" fill="url(#agenticApp)" stroke="rgba(107, 114, 128,0.18)"></path></g><g class="ps-agentic-model-card" transform="translate(326 74) rotate(9)"><rect x="-72" y="-24" width="144" height="48" rx="4" fill="rgba(255,255,255,0.86)" stroke="rgba(47, 84, 235,0.2)"></rect><circle cx="-44" cy="0" r="8" fill="#2f54eb" opacity="0.9"></circle><text x="16" y="5" text-anchor="middle">Applications</text></g><g class="ps-agentic-app-ui" transform="translate(250 136) rotate(9)"><rect x="-90" y="-52" width="180" height="104" rx="4" fill="rgba(255,255,255,0.84)" stroke="rgba(107, 114, 128,0.14)"></rect><rect x="-64" y="-28" width="128" height="13" rx="6.5" fill="rgba(107, 114, 128,0.14)"></rect><rect x="-64" y="-4" width="128" height="13" rx="6.5" fill="rgba(107, 114, 128,0.1)"></rect><rect x="-64" y="22" width="72" height="18" rx="2" fill="#2f54eb" opacity="0.88"></rect><circle cx="48" cy="31" r="5" fill="rgba(47, 84, 235,0.22)"></circle></g><g class="ps-agentic-runtime-chips" transform="translate(394 218) rotate(9)"><g transform="translate(-110 0)"><rect x="-42" y="-14" width="84" height="28" rx="4"></rect><circle cx="-27" cy="0" r="3.5"></circle><text x="9" y="4" text-anchor="middle">Identity</text></g><g transform="translate(-8 0)"><rect x="-39" y="-14" width="78" height="28" rx="4"></rect><circle cx="-24" cy="0" r="3.5"></circle><text x="9" y="4" text-anchor="middle">Memory</text></g><g transform="translate(100 0)"><rect x="-49" y="-14" width="98" height="28" rx="4"></rect><circle cx="-34" cy="0" r="3.5"></circle><text x="9" y="4" text-anchor="middle">Web Agent</text></g></g><g class="ps-agentic-tokens" transform="translate(430 312) rotate(9)"><polyline points="-86,-20 -48,-8 -12,-18 28,-4 70,-16"></polyline><polyline points="-76,20 -34,8 4,22 42,12 78,24"></polyline><g transform="translate(-86 -20)"><circle r="7"></circle><text x="0" y="17" text-anchor="middle">01</text></g><g transform="translate(-48 -8)"><circle r="5"></circle><text x="0" y="17" text-anchor="middle">02</text></g><g transform="translate(-12 -18)"><circle r="5"></circle><text x="0" y="17" text-anchor="middle">03</text></g><g transform="translate(28 -4)"><circle r="7"></circle><text x="0" y="17" text-anchor="middle">04</text></g><g transform="translate(70 -16)"><circle r="5"></circle><text x="0" y="17" text-anchor="middle">05</text></g><g transform="translate(-76 20)"><circle r="5"></circle><text x="0" y="17" text-anchor="middle">06</text></g><g transform="translate(-34 8)"><circle r="7"></circle><text x="0" y="17" text-anchor="middle">07</text></g><g transform="translate(4 22)"><circle r="5"></circle><text x="0" y="17" text-anchor="middle">08</text></g><g transform="translate(42 12)"><circle r="5"></circle><text x="0" y="17" text-anchor="middle">09</text></g><g transform="translate(78 24)"><circle r="7"></circle><text x="0" y="17" text-anchor="middle">10</text></g><g transform="translate(-18 12)"><circle r="5"></circle><text x="0" y="17" text-anchor="middle">11</text></g><g transform="translate(34 -24)"><circle r="5"></circle><text x="0" y="17" text-anchor="middle">12</text></g></g><g class="ps-agentic-callout"><circle cx="544" cy="118" r="4.5"></circle><line x1="544" y1="118" x2="704" y2="118"></line><text x="718" y="123">Applications</text></g><g class="ps-agentic-callout ps-agentic-callout--accent"><circle cx="544" cy="226" r="4.5"></circle><line x1="544" y1="226" x2="704" y2="226"></line><text x="718" y="231">EAK Runtime</text></g><g class="ps-agentic-callout"><circle cx="548" cy="312" r="4.5"></circle><line x1="548" y1="312" x2="704" y2="312"></line><text x="718" y="317">Web / Computer</text></g><g class="ps-agentic-callout"><circle cx="546" cy="386" r="4.5"></circle><line x1="546" y1="386" x2="704" y2="386"></line><text x="718" y="391">AI Models</text></g></svg></div></div></div></section><section class="ps-stage ps-stage--1" aria-labelledby="ps-stage-genauth-title"><div class="ps-container"><div class="ps-stage__grid"><div class="ps-stage__copy"><div class="ps-stage__numeral-row revealed" data-reveal="true"><span class="ps-stage__numeral" aria-hidden="true">01</span><span class="ps-stage__layer-tag">Identity</span></div><h3 id="ps-stage-genauth-title" class="ps-stage__headline revealed" data-reveal="true" data-reveal-delay="1">Give every agent<br>a real identity</h3><p class="ps-stage__lede revealed" data-reveal="true" data-reveal-delay="2">GenAuth gives each agent scoped, revocable credentials — enforced at the gateway and logged end to end</p><ul class="ps-stage__bullets revealed" role="list" data-reveal="true" data-reveal-delay="3"><li><span class="ps-stage__bullet-mark" aria-hidden="true"></span><span>No borrowed user tokens</span></li><li><span class="ps-stage__bullet-mark" aria-hidden="true"></span><span>Policy checks before tools run</span></li><li><span class="ps-stage__bullet-mark" aria-hidden="true"></span><span>Audit logs for every delegation</span></li></ul></div><div class="ps-stage__art revealed" aria-hidden="true" data-reveal="zoom" data-reveal-delay="2"><div class="ps-stage__art-frame"><svg viewBox="0 0 540 260" role="presentation" class="ps-illustration ps-illustration--genauth"><defs><marker id="genauth-arrow" markerWidth="5" markerHeight="5" refX="4.5" refY="2.5" orient="auto"><path d="M 0 0 L 5 2.5 L 0 5 Z" fill="#2f54eb"></path></marker><radialGradient id="genauth-hub-glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="rgba(47, 84, 235,0.2)"></stop><stop offset="72%" stop-color="rgba(47, 84, 235,0.04)"></stop><stop offset="100%" stop-color="rgba(47, 84, 235,0)"></stop></radialGradient></defs><g transform="translate(20 126)"><circle cx="0" cy="-20" r="15" fill="rgba(231, 238, 255,0.92)" stroke="#2f54eb" stroke-width="2.1"></circle><path d="M -18 28 C -18 -9, 18 -9, 18 28" fill="rgba(231, 238, 255,0.72)" stroke="#2f54eb" stroke-width="2.1" stroke-linecap="round"></path><text x="0" y="48" text-anchor="middle" font-size="11" font-family="var(--eak-font-mono, monospace)" font-weight="800" fill="rgba(28, 28, 30,0.76)" letter-spacing="0.12em">HUMAN</text></g><g transform="translate(126 126)"><rect x="-66" y="-66" width="128" height="122" rx="4" fill="rgba(255,255,255,0.78)" stroke="rgba(47, 84, 235,0.32)" stroke-width="1.4"></rect><text x="0" y="-42" text-anchor="middle" font-size="11.5" font-family="var(--eak-font-mono, monospace)" font-weight="800" fill="#2f54eb" letter-spacing="0.1em">OAUTH</text><text x="0" y="-16" text-anchor="middle" font-size="10" font-family="var(--eak-font-mono, monospace)" font-weight="750" fill="rgba(28, 28, 30,0.72)" letter-spacing="0.07em">OIDC</text><g transform="translate(0 0)"><rect x="-30" y="-9" width="86" height="18" rx="2" fill="rgba(47, 84, 235,0.08)"></rect><circle cx="-20" cy="0" r="3.4" fill="#2f54eb"></circle><text x="16" y="4" text-anchor="middle" font-size="7.5" font-family="var(--eak-font-mono, monospace)" font-weight="650" fill="rgba(28, 28, 30,0.72)">gmail</text></g><g transform="translate(0 21)"><rect x="-30" y="-9" width="86" height="18" rx="2" fill="rgba(47, 84, 235,0.08)"></rect><circle cx="-20" cy="0" r="3.4" fill="#2f54eb"></circle><text x="16" y="4" text-anchor="middle" font-size="7.5" font-family="var(--eak-font-mono, monospace)" font-weight="650" fill="rgba(28, 28, 30,0.72)">calendar</text></g><g transform="translate(0 42)"><rect x="-30" y="-9" width="86" height="18" rx="2" fill="rgba(47, 84, 235,0.08)"></rect><circle cx="-20" cy="0" r="3.4" fill="#2f54eb"></circle><text x="16" y="4" text-anchor="middle" font-size="7.5" font-family="var(--eak-font-mono, monospace)" font-weight="650" fill="rgba(28, 28, 30,0.72)">drive</text></g></g><path d="M 48 126 L 90 126" fill="none" stroke="#2f54eb" stroke-width="1.5" marker-end="url(#genauth-arrow)"></path><g transform="translate(254 126)"><ellipse cx="0" cy="0" rx="78" ry="70" fill="url(#genauth-hub-glow)"></ellipse><circle cx="0" cy="0" r="62" fill="rgba(255, 255, 255,0.92)" stroke="#2f54eb" stroke-width="2.4"></circle><circle cx="0" cy="0" r="38" fill="none" stroke="rgba(47, 84, 235,0.26)" stroke-dasharray="4 8" stroke-width="1.4"></circle><g stroke="#2f54eb" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="-11" cy="-11" r="11" fill="rgba(231, 238, 255,0.9)"></circle><circle cx="-11" cy="-11" r="3.4" fill="#2f54eb" stroke="none"></circle><line x1="0" y1="-11" x2="28" y2="-11"></line><line x1="22" y1="-11" x2="22" y2="0"></line></g><text x="0" y="32" text-anchor="middle" font-size="10" font-family="var(--eak-font-mono, monospace)" font-weight="850" fill="#1f3fbb" letter-spacing="0.08em">TOKEN EXCHANGE</text><text x="0" y="-72" text-anchor="middle" font-size="10" font-family="var(--eak-font-mono, monospace)" font-weight="750" fill="rgba(28, 28, 30,0.64)" letter-spacing="0.12em">GENAUTH</text></g><g><line x1="316" y1="126" x2="360" y2="72" stroke="#2f54eb" stroke-width="1.5" stroke-linecap="round" marker-end="url(#genauth-arrow)" opacity="0.9"></line><g transform="translate(444 42)"><rect x="-88" y="-25" width="176" height="50" rx="4" fill="rgba(255,255,255,0.86)" stroke="rgba(47, 84, 235,0.3)" stroke-width="1.4"></rect><circle cx="-62" cy="-3" r="7.4" fill="rgba(47, 84, 235,0.16)" stroke="#2f54eb" stroke-width="1.8"></circle><text x="18" y="-7" text-anchor="middle" font-size="10" font-family="var(--eak-font-mono, monospace)" font-weight="850" fill="var(--eak-text)" letter-spacing="0.03em">Agent A</text><text x="20" y="13" text-anchor="middle" font-size="7.8" font-family="var(--eak-font-mono, monospace)" font-weight="700" fill="#1f3fbb" letter-spacing="0.01em">calendar.write</text></g></g><g><line x1="316" y1="126" x2="352" y2="125" stroke="#2f54eb" stroke-width="1.5" stroke-linecap="round" marker-end="url(#genauth-arrow)" opacity="0.9"></line><g transform="translate(444 118)"><rect x="-88" y="-25" width="176" height="50" rx="4" fill="rgba(255,255,255,0.86)" stroke="rgba(47, 84, 235,0.3)" stroke-width="1.4"></rect><circle cx="-62" cy="-3" r="7.4" fill="rgba(47, 84, 235,0.16)" stroke="#2f54eb" stroke-width="1.8"></circle><text x="18" y="-7" text-anchor="middle" font-size="10" font-family="var(--eak-font-mono, monospace)" font-weight="850" fill="var(--eak-text)" letter-spacing="0.03em">Agent B</text><text x="20" y="13" text-anchor="middle" font-size="7.8" font-family="var(--eak-font-mono, monospace)" font-weight="700" fill="#1f3fbb" letter-spacing="0.01em">gmail.send</text></g></g><g><line x1="316" y1="126" x2="360" y2="166" stroke="#2f54eb" stroke-width="1.5" stroke-linecap="round" marker-end="url(#genauth-arrow)" opacity="0.9"></line><g transform="translate(444 194)"><rect x="-88" y="-25" width="176" height="50" rx="4" fill="rgba(255,255,255,0.86)" stroke="rgba(47, 84, 235,0.3)" stroke-width="1.4"></rect><circle cx="-62" cy="-3" r="7.4" fill="rgba(47, 84, 235,0.16)" stroke="#2f54eb" stroke-width="1.8"></circle><text x="18" y="-7" text-anchor="middle" font-size="10" font-family="var(--eak-font-mono, monospace)" font-weight="850" fill="var(--eak-text)" letter-spacing="0.03em">Agent C</text><text x="20" y="13" text-anchor="middle" font-size="7.8" font-family="var(--eak-font-mono, monospace)" font-weight="700" fill="#1f3fbb" letter-spacing="0.01em">drive.read</text></g></g><g transform="translate(224 230)"><rect x="-104" y="-16" width="208" height="32" rx="4" fill="rgba(255,255,255,0.82)" stroke="rgba(47, 84, 235,0.32)" stroke-width="1.4"></rect><circle cx="-80" cy="0" r="5" fill="#2f54eb"></circle><text x="18" y="5" text-anchor="middle" font-size="10" font-family="var(--eak-font-mono, monospace)" font-weight="800" fill="rgba(28, 28, 30,0.72)" letter-spacing="0.08em">SCOPED · TTL · AUDIT</text></g></svg></div><span class="ps-stage__art-label">genauth<!-- -->.eazo</span></div></div></div></section><section class="ps-stage ps-stage--2 ps-stage--reverse" aria-labelledby="ps-stage-gumem-title"><div class="ps-container"><div class="ps-stage__grid"><div class="ps-stage__copy"><div class="ps-stage__numeral-row revealed" data-reveal="true"><span class="ps-stage__numeral" aria-hidden="true">02</span><span class="ps-stage__layer-tag">Memory</span></div><h3 id="ps-stage-gumem-title" class="ps-stage__headline revealed" data-reveal="true" data-reveal-delay="1">A managed memory layer<br><em class="ps-accent">your agent can trust.</em></h3><p class="ps-stage__lede revealed" data-reveal="true" data-reveal-delay="2">GUMem gives agents reliable memory across sessions. It persists conversations, behavior, and profiles, then recalls only the context each task needs.</p><ul class="ps-stage__bullets revealed" role="list" data-reveal="true" data-reveal-delay="3"><li><span class="ps-stage__bullet-mark" aria-hidden="true"></span><span>Persistent storage for durable agent context.</span></li><li><span class="ps-stage__bullet-mark" aria-hidden="true"></span><span>Hybrid vector + graph memory storage.</span></li><li><span class="ps-stage__bullet-mark" aria-hidden="true"></span><span>Task-scoped recall, not noisy chat history.</span></li></ul><span class="ps-stage__proof-link revealed" data-reveal="true" data-reveal-delay="4">SOTA on LoCoMo 92.9%</span></div><div class="ps-stage__art revealed" aria-hidden="true" data-reveal="zoom" data-reveal-delay="2"><div class="ps-stage__art-frame"><svg viewBox="0 0 360 340" role="presentation" class="ps-illustration ps-illustration--gumem"><defs><marker id="gumem-arrow" markerWidth="5" markerHeight="5" refX="4.5" refY="2.5" orient="auto"><path d="M 0 0 L 5 2.5 L 0 5 Z" fill="#2f54eb"></path></marker><radialGradient id="gumem-glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="rgba(47, 84, 235,0.14)"></stop><stop offset="60%" stop-color="rgba(47, 84, 235,0.04)"></stop><stop offset="100%" stop-color="rgba(47, 84, 235,0)"></stop></radialGradient><linearGradient id="gumem-core" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(255,255,255,0.98)"></stop><stop offset="100%" stop-color="rgba(231, 238, 255,0.9)"></stop></linearGradient></defs><circle cx="180" cy="170" r="135" fill="url(#gumem-glow)"></circle><text x="180" y="95" text-anchor="middle" font-size="11" font-family="var(--eak-font-mono, monospace)" font-weight="850" fill="#1f3fbb" letter-spacing="0.18em">GUMEM</text><g transform="translate(180 170)"><circle cx="0" cy="0" r="66" fill="url(#gumem-core)" stroke="rgba(47, 84, 235,0.34)" stroke-width="1.6"></circle><g stroke="rgba(47, 84, 235,0.32)" stroke-width="1.4" stroke-linecap="round"><line x1="0" y1="-37" x2="-41" y2="0"></line><line x1="0" y1="-37" x2="41" y2="0"></line><line x1="-41" y1="0" x2="0" y2="37"></line><line x1="41" y1="0" x2="0" y2="37"></line></g><g><circle cx="0" cy="-37" r="19" fill="#2f54eb" stroke="#2f54eb" stroke-width="1.5"></circle><text x="0" y="-34.4" text-anchor="middle" font-size="7.5" font-family="var(--eak-font-mono, monospace)" font-weight="700" letter-spacing="0.01em" fill="#ffffff">User</text></g><g><circle cx="-41" cy="0" r="19" fill="rgba(255,255,255,0.96)" stroke="#2f54eb" stroke-width="1.5"></circle><text x="-41" y="2.6" text-anchor="middle" font-size="7.5" font-family="var(--eak-font-mono, monospace)" font-weight="700" letter-spacing="0.01em" fill="rgba(28, 28, 30,0.82)">Facts</text></g><g><circle cx="41" cy="0" r="19" fill="rgba(255,255,255,0.96)" stroke="#2f54eb" stroke-width="1.5"></circle><text x="41" y="2.6" text-anchor="middle" font-size="7.5" font-family="var(--eak-font-mono, monospace)" font-weight="700" letter-spacing="0.01em" fill="rgba(28, 28, 30,0.82)">Action</text></g><g><circle cx="0" cy="37" r="19" fill="rgba(255,255,255,0.96)" stroke="#2f54eb" stroke-width="1.5"></circle><text x="0" y="39.6" text-anchor="middle" font-size="7.5" font-family="var(--eak-font-mono, monospace)" font-weight="700" letter-spacing="0.01em" fill="rgba(28, 28, 30,0.82)">Task</text></g></g><text x="180" y="252" text-anchor="middle" font-size="7.5" font-family="var(--eak-font-mono, monospace)" font-weight="750" fill="rgba(28, 28, 30,0.55)" letter-spacing="0.14em">MEMORY GRAPH</text><g transform="translate(6 30)"><rect width="86" height="40" rx="4.5" fill="rgba(255,255,255,0.92)" stroke="rgba(47, 84, 235,0.26)" stroke-width="1.25"></rect><circle cx="14" cy="20" r="4" fill="#2f54eb"></circle><text x="24" y="23.5" text-anchor="start" font-size="9" font-family="var(--eak-font-mono, monospace)" font-weight="800" fill="rgba(28, 28, 30,0.82)" letter-spacing="0.01em">Chat</text></g><g transform="translate(6 150)"><rect width="86" height="40" rx="4.5" fill="rgba(255,255,255,0.92)" stroke="rgba(47, 84, 235,0.26)" stroke-width="1.25"></rect><circle cx="14" cy="20" r="4" fill="#2f54eb"></circle><text x="24" y="23.5" text-anchor="start" font-size="9" font-family="var(--eak-font-mono, monospace)" font-weight="800" fill="rgba(28, 28, 30,0.82)" letter-spacing="0.01em">Behavior</text></g><g transform="translate(6 270)"><rect width="86" height="40" rx="4.5" fill="rgba(255,255,255,0.92)" stroke="rgba(47, 84, 235,0.26)" stroke-width="1.25"></rect><circle cx="14" cy="20" r="4" fill="#2f54eb"></circle><text x="24" y="23.5" text-anchor="start" font-size="9" font-family="var(--eak-font-mono, monospace)" font-weight="800" fill="rgba(28, 28, 30,0.82)" letter-spacing="0.01em">Profile</text></g><g transform="translate(268 30)"><rect width="86" height="40" rx="4.5" fill="rgba(255,255,255,0.92)" stroke="rgba(47, 84, 235,0.26)" stroke-width="1.25"></rect><circle cx="14" cy="20" r="4" fill="rgba(255,255,255,0.95)" stroke="#2f54eb" stroke-width="1.4"></circle><text x="24" y="23.5" text-anchor="start" font-size="9" font-family="var(--eak-font-mono, monospace)" font-weight="800" fill="rgba(28, 28, 30,0.82)" letter-spacing="0.01em">Preference</text></g><g transform="translate(268 150)"><rect width="86" height="40" rx="4.5" fill="rgba(255,255,255,0.92)" stroke="rgba(47, 84, 235,0.26)" stroke-width="1.25"></rect><circle cx="14" cy="20" r="4" fill="rgba(255,255,255,0.95)" stroke="#2f54eb" stroke-width="1.4"></circle><text x="24" y="23.5" text-anchor="start" font-size="9" font-family="var(--eak-font-mono, monospace)" font-weight="800" fill="rgba(28, 28, 30,0.82)" letter-spacing="0.01em">Entity</text></g><g transform="translate(268 270)"><rect width="86" height="40" rx="4.5" fill="rgba(255,255,255,0.92)" stroke="rgba(47, 84, 235,0.26)" stroke-width="1.25"></rect><circle cx="14" cy="20" r="4" fill="rgba(255,255,255,0.95)" stroke="#2f54eb" stroke-width="1.4"></circle><text x="24" y="23.5" text-anchor="start" font-size="9" font-family="var(--eak-font-mono, monospace)" font-weight="800" fill="rgba(28, 28, 30,0.82)" letter-spacing="0.01em">Workflow</text></g><g fill="none" stroke="#2f54eb" stroke-width="1.5" stroke-linecap="round"><path d="M 92 50 L 141 116.8" marker-end="url(#gumem-arrow)" opacity="0.72"></path><path d="M 92 170 L 114 170" marker-end="url(#gumem-arrow)" opacity="0.72"></path><path d="M 92 290 L 141 223.2" marker-end="url(#gumem-arrow)" opacity="0.72"></path><path d="M 219 116.8 L 268 50" marker-end="url(#gumem-arrow)" opacity="0.6"></path><path d="M 246 170 L 268 170" marker-end="url(#gumem-arrow)" opacity="0.6"></path><path d="M 219 223.2 L 268 290" marker-end="url(#gumem-arrow)" opacity="0.6"></path></g></svg></div><span class="ps-stage__art-label">gumem<!-- -->.eazo</span></div></div></div></section><section class="ps-stage ps-stage--3" aria-labelledby="ps-stage-web-agent-title"><div class="ps-container"><div class="ps-stage__grid"><div class="ps-stage__copy"><div class="ps-stage__numeral-row revealed" data-reveal="true"><span class="ps-stage__numeral" aria-hidden="true">03</span><span class="ps-stage__layer-tag">Action</span></div><h3 id="ps-stage-web-agent-title" class="ps-stage__headline revealed" data-reveal="true" data-reveal-delay="1">A hosted execution layer<br><em class="ps-accent">for the open web.</em></h3><p class="ps-stage__lede revealed" data-reveal="true" data-reveal-delay="2">One API for search, research, tracking, and web automation. Run live web search, deep research, monitoring, and browser actions in managed infrastructure.</p><ul class="ps-stage__bullets revealed" role="list" data-reveal="true" data-reveal-delay="3"><li><span class="ps-stage__bullet-mark" aria-hidden="true"></span><span>Browser, search, scrape, track, and mail in one execution plane.</span></li><li><span class="ps-stage__bullet-mark" aria-hidden="true"></span><span>Sandboxed sessions with replayable steps.</span></li><li><span class="ps-stage__bullet-mark" aria-hidden="true"></span><span>Structured output with citations and review hooks.</span></li></ul></div><div class="ps-stage__art revealed" aria-hidden="true" data-reveal="zoom" data-reveal-delay="2"><div class="ps-stage__art-frame"><svg viewBox="0 0 320 200" role="presentation" class="ps-illustration ps-illustration--webagent"><defs><radialGradient id="psg-wa-glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="rgba(47, 84, 235,0.18)"></stop><stop offset="60%" stop-color="rgba(47, 84, 235,0.04)"></stop><stop offset="100%" stop-color="rgba(47, 84, 235,0)"></stop></radialGradient><linearGradient id="psg-wa-core" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(255,255,255,0.96)"></stop><stop offset="100%" stop-color="rgba(248,251,255,0.96)"></stop></linearGradient></defs><ellipse cx="160" cy="100" rx="120" ry="80" fill="url(#psg-wa-glow)"></ellipse><ellipse cx="160" cy="100" rx="98" ry="68" fill="none" stroke="rgba(47, 84, 235,0.18)" stroke-width="1" stroke-dasharray="2 5"></ellipse><path d="M57 35 Q 108.5 67.5 160 100" stroke="rgba(47, 84, 235,0.42)" stroke-width="1" stroke-dasharray="2 3" fill="none"></path><path d="M263 35 Q 211.5 67.5 160 100" stroke="rgba(47, 84, 235,0.42)" stroke-width="1" stroke-dasharray="2 3" fill="none"></path><path d="M47 99 Q 103.5 99.5 160 100" stroke="rgba(47, 84, 235,0.42)" stroke-width="1" stroke-dasharray="2 3" fill="none"></path><path d="M273 99 Q 216.5 99.5 160 100" stroke="rgba(47, 84, 235,0.42)" stroke-width="1" stroke-dasharray="2 3" fill="none"></path><path d="M57 163 Q 108.5 131.5 160 100" stroke="rgba(47, 84, 235,0.42)" stroke-width="1" stroke-dasharray="2 3" fill="none"></path><path d="M263 163 Q 211.5 131.5 160 100" stroke="rgba(47, 84, 235,0.42)" stroke-width="1" stroke-dasharray="2 3" fill="none"></path><g transform="translate(110 70)"><rect width="100" height="60" rx="2" fill="url(#psg-wa-core)" stroke="#2f54eb" stroke-width="1.6"></rect><rect width="100" height="14" rx="2" fill="rgba(47, 84, 235,0.08)"></rect><rect y="8" width="100" height="6" fill="rgba(47, 84, 235,0.08)"></rect><circle cx="6" cy="7" r="1.6" fill="rgba(47, 84, 235,0.6)"></circle><circle cx="11" cy="7" r="1.6" fill="rgba(47, 84, 235,0.4)"></circle><circle cx="16" cy="7" r="1.6" fill="rgba(47, 84, 235,0.25)"></circle><rect x="24" y="3" width="70" height="8" rx="4" fill="white" stroke="rgba(107, 114, 128,0.18)" stroke-width="0.6"></rect><text x="59" y="9" font-size="6" font-family="var(--eak-font-mono, monospace)" font-weight="700" fill="#2f54eb" text-anchor="middle">eak://agent</text><g transform="translate(50 38)"><circle r="11" fill="rgba(47, 84, 235,0.10)" stroke="#2f54eb" stroke-width="1.2"></circle><circle r="5" fill="#2f54eb"><animate attributeName="r" values="5;6.4;5" dur="1.6s" repeatCount="indefinite"></animate><animate attributeName="opacity" values="1;0.6;1" dur="1.6s" repeatCount="indefinite"></animate></circle><path d="M -1.1 -2.45 L 3 0 L -1.1 2.45 Z" fill="white" transform="translate(0.05 0)"></path></g><text x="50" y="55" font-size="6" font-family="var(--eak-font-mono, monospace)" font-weight="700" fill="rgba(28, 28, 30,0.7)" text-anchor="middle" letter-spacing="0.14em">AGENT · LIVE</text></g><g transform="translate(14 24)"><rect width="86" height="22" rx="2" fill="white" stroke="rgba(47, 84, 235,0.45)" stroke-width="1"></rect><g transform="translate(8 4)" stroke="#2f54eb" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="4"></circle><line x1="9" y1="9" x2="13" y2="13"></line></g><text x="55" y="14.5" font-size="8" font-family="var(--eak-font-mono, monospace)" font-weight="800" fill="rgba(58, 58, 60,0.92)" letter-spacing="0.1em" text-anchor="middle">SEARCH</text></g><g transform="translate(220 24)"><rect width="86" height="22" rx="2" fill="white" stroke="rgba(47, 84, 235,0.45)" stroke-width="1"></rect><g transform="translate(8 4)" stroke="#2f54eb" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8 Q 7 2, 13 8 Q 7 14, 1 8 Z"></path><circle cx="7" cy="8" r="1.8" fill="#2f54eb" stroke="none"></circle></g><text x="55" y="14.5" font-size="8" font-family="var(--eak-font-mono, monospace)" font-weight="800" fill="rgba(58, 58, 60,0.92)" letter-spacing="0.1em" text-anchor="middle">MONITOR</text></g><g transform="translate(4 88)"><rect width="86" height="22" rx="2" fill="white" stroke="rgba(47, 84, 235,0.45)" stroke-width="1"></rect><g transform="translate(8 4)" stroke="#2f54eb" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2 L2 8 L5 14"></path><path d="M9 2 L12 8 L9 14"></path></g><text x="55" y="14.5" font-size="8" font-family="var(--eak-font-mono, monospace)" font-weight="800" fill="rgba(58, 58, 60,0.92)" letter-spacing="0.1em" text-anchor="middle">EXTRACT</text></g><g transform="translate(230 88)"><rect width="86" height="22" rx="2" fill="white" stroke="rgba(47, 84, 235,0.45)" stroke-width="1"></rect><g transform="translate(8 4)" stroke="#2f54eb" stroke-width="1.5999999999999999" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="8" r="6"></circle><path d="M4.5 8 L6.5 10 L10 6"></path></g><text x="55" y="14.5" font-size="8" font-family="var(--eak-font-mono, monospace)" font-weight="800" fill="rgba(58, 58, 60,0.92)" letter-spacing="0.1em" text-anchor="middle">SUBMIT</text></g><g transform="translate(14 152)"><rect width="86" height="22" rx="2" fill="white" stroke="rgba(47, 84, 235,0.45)" stroke-width="1"></rect><g transform="translate(8 4)" stroke="#2f54eb" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="12" height="10" rx="1.5"></rect><path d="M1 4 L7 9 L13 4"></path></g><text x="55" y="14.5" font-size="8" font-family="var(--eak-font-mono, monospace)" font-weight="800" fill="rgba(58, 58, 60,0.92)" letter-spacing="0.1em" text-anchor="middle">EMAIL</text></g><g transform="translate(220 152)"><rect width="86" height="22" rx="2" fill="white" stroke="rgba(47, 84, 235,0.45)" stroke-width="1"></rect><g transform="translate(8 4)" stroke="#2f54eb" stroke-width="1.4" fill="rgba(47, 84, 235,0.18)" stroke-linejoin="round"><path d="M8 1 L3 9 L7 9 L6 14 L11 6 L7 6 Z"></path></g><text x="55" y="14.5" font-size="8" font-family="var(--eak-font-mono, monospace)" font-weight="800" fill="rgba(58, 58, 60,0.92)" letter-spacing="0.1em" text-anchor="middle">TRIGGER</text></g><text x="160" y="194" font-size="8.5" font-family="var(--eak-font-mono, monospace)" font-weight="700" fill="rgba(28, 28, 30,0.85)" text-anchor="middle" letter-spacing="0.18em">ONE BROWSER · ANY TASK</text></svg></div><span class="ps-stage__art-label">web agent<!-- -->.eazo</span></div></div></div></section><section class="ps-foundation" aria-hidden="true"><div class="ps-container"><div class="ps-foundation__inner revealed" data-reveal="true"><span class="ps-foundation__wordmark">EAK Runtime</span><div class="ps-foundation__pulse"><span class="ps-foundation__pulse-dot"></span><span class="ps-foundation__pulse-line"></span></div><span class="ps-foundation__features"><span>Managed identity</span><span class="ps-foundation__sep">·</span><span>Persistent memory</span><span class="ps-foundation__sep">·</span><span>Governed web action</span></span></div><p class="ps-foundation__caption">SDKs connect to it. EAK is the managed infrastructure that runs it.</p></div></section></div><section class="mission-v1" aria-labelledby="mission-title"><style>
+.mission-v1 {
+  position: relative;
+  padding: clamp(72px, 10vh, 180px) 0 clamp(72px, 10vh, 180px);
+  background: transparent;
+  overflow: hidden;
+}
+
+/* 顶部 + 底部各一根浅橙色横线，给章节一个明确的"开始 / 结束" */
+.mission-v1::before,
+.mission-v1::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(560px, 50%);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(47, 84, 235, 0.42) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.mission-v1::before { top: 0; }
+.mission-v1::after { bottom: 0; }
+
+.mission-v1__container {
+  position: relative;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.mission-v1__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(360px, 1.08fr);
+  gap: clamp(36px, 6vw, 86px);
+  align-items: center;
+}
+
+.mission-v1__copy {
+  min-width: 0;
+}
+
+.mission-v1__media {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.mission-v1__gallery {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0;
+  padding: 0 4px 14px;
+  margin: 0 -4px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mission-v1__gallery::-webkit-scrollbar {
+  height: 6px;
+}
+
+.mission-v1__gallery::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 999px;
+}
+
+.mission-v1__gallery::-webkit-scrollbar-thumb {
+  background: rgba(47, 84, 235, 0.42);
+  border-radius: 999px;
+}
+
+/* —— Eyebrow —— */
+.mission-v1__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 36px;
+  font-family: var(--eak-font-mono, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(28, 28, 30, 0.72);
+}
+
+.mission-v1__rule {
+  display: inline-block;
+  width: 36px;
+  height: 1px;
+  background: var(--eak-primary, #2f54eb);
+}
+
+.mission-v1__eyebrow-text {
+  white-space: nowrap;
+}
+
+/* —— 引文大字 —— */
+.mission-v1__quote {
+  position: relative;
+  margin: 0 0 56px;
+  font-family: var(--eak-font-display, var(--eak-font-sans, serif));
+  font-size: clamp(38px, 5.4vw, 72px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  color: var(--eak-text);
+}
+
+.mission-v1__quote-accent {
+  font-style: italic;
+  color: var(--eak-primary, #2f54eb);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+/* —— 副段落 —— */
+.mission-v1__body {
+  max-width: 620px;
+  margin: 0;
+  padding-left: clamp(0px, 4vw, 56px);
+  border-left: 2px solid rgba(47, 84, 235, 0.32);
+}
+
+.mission-v1__image {
+  position: relative;
+  flex: 0 0 min(100%, 620px);
+  scroll-snap-align: start;
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  min-height: 280px;
+  overflow: hidden;
+  border-radius: 4px;
+  border: 1px solid rgba(47, 84, 235, 0.18);
+  background: rgba(28, 28, 30, 0.08);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 28px 70px -42px rgba(28, 28, 30, 0.48);
+}
+
+.mission-v1__image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.mission-v1__image--portrait img {
+  object-position: center 28%;
+}
+
+.mission-v1__image-note {
+  margin: 0;
+  max-width: 560px;
+  padding-left: 18px;
+  border-left: 2px solid rgba(47, 84, 235, 0.28);
+  color: var(--eak-text-secondary);
+  font-size: clamp(14px, 1.25vw, 16px);
+  line-height: 1.62;
+  letter-spacing: -0.004em;
+}
+
+.mission-v1__image-note strong {
+  color: var(--eak-text);
+  font-weight: 600;
+}
+
+.mission-v1__body p {
+  margin: 0 0 22px;
+  font-size: clamp(16px, 1.55vw, 19px);
+  line-height: 1.7;
+  color: var(--eak-text-secondary);
+  letter-spacing: -0.005em;
+}
+
+.mission-v1__body p:last-child {
+  margin-bottom: 0;
+}
+
+.mission-v1__body strong {
+  color: var(--eak-text);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+
+.mission-v1__signature {
+  position: relative;
+  margin-top: 28px !important;
+  padding-top: 18px;
+  font-family: var(--eak-font-display, var(--eak-font-sans, serif));
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(16px, 1.6vw, 20px) !important;
+  color: var(--eak-text) !important;
+  border-top: 1px dashed rgba(47, 84, 235, 0.28);
+  display: inline-block;
+}
+
+.mission-v1__sig-line {
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: var(--eak-primary, #2f54eb);
+  margin-right: 12px;
+  vertical-align: middle;
+}
+
+@media (max-width: 720px) {
+  .mission-v1 {
+    padding: 72px 0;
+  }
+  .mission-v1__layout {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .mission-v1__body {
+    padding-left: 18px;
+  }
+  .mission-v1__image {
+    min-height: 210px;
+  }
+}
+</style><div class="mission-v1__container"><div class="mission-v1__layout"><div class="mission-v1__copy"><p class="mission-v1__eyebrow revealed" data-reveal="true"><span class="mission-v1__rule" aria-hidden="true"></span><span class="mission-v1__eyebrow-text">Why we build this</span></p><h2 id="mission-title" class="mission-v1__quote revealed" data-reveal="true" data-reveal-delay="1">Toward the<br><em class="mission-v1__quote-accent">Agentic Web</em></h2><div class="mission-v1__body revealed" data-reveal="true" data-reveal-delay="2"><p>We're building toward a web where we<!-- --> <strong>make Agents first-class citizens of the Web</strong>, with their own identity, inspectable memory, delegated authority, and replayable actions.</p></div></div><div class="mission-v1__media revealed" data-reveal="zoom" data-reveal-delay="2"><div class="mission-v1__gallery" aria-label="Historical inspiration for EAK's mission: making managed agent infrastructure accessible to everyone"><figure class="mission-v1__image"><img src="https://cdn.eazo.ai/eak/website/0.1.51/images/homepage/agentic-web-this-is-for-everyone.jpg" alt="The inspiration for EAK's mission to enable all developers to utilize hosted proxy infrastructure stems from" loading="lazy"></figure><figure class="mission-v1__image"><img src="https://cdn.eazo.ai/eak/website/0.1.51/images/homepage/agentic-web-berners-lee-closeup.jpg" alt="The inspiration for EAK's mission to enable all developers to utilize hosted proxy infrastructure stems from" loading="lazy"></figure><figure class="mission-v1__image"><img src="https://cdn.eazo.ai/eak/website/0.1.51/images/homepage/agentic-web-berners-lee-computer.jpg" alt="The inspiration for EAK's mission to enable all developers to utilize hosted proxy infrastructure stems from" loading="lazy"></figure></div><p class="mission-v1__image-note"><strong>"This is for everyone"</strong>&nbsp;was Tim Berners-Lee's London 2012 message: the web as an open tool for all. The Agentic Web should carry that promise forward with accessible, governed agency.</p></div></div></div></section><section class="final-cta-v2"><div class="final-cta-v2__container"><h2 class="final-cta-v2__title">Be first to ship on managed agent infrastructure.</h2><p class="final-cta-v2__subhead">Identity, memory, web execution, email, and audit trails — currently in private build. Join the waitlist and we'll write when it's your turn.</p><div class="final-cta-v2__actions"><button class="waitlist-cta-button hero-v2__cta hero-v2__cta--primary" type="button">Join the waitlist</button></div></div></section></main><!--$--><!--/$--><footer class="footer-v2"><div class="footer-v2__container"><div class="footer-v2__brand"><div class="brand"><span class="brand-mark brand-mark--logo brand-lockup" aria-hidden="true"><img class="brand-lockup__icon" src="https://cdn.eazo.ai/eak/website/0.1.51/images/brand/eazo-agent-kit-icon-transparent/logo-512x512.png" alt=""><img class="brand-lockup__wordmark" src="https://cdn.eazo.ai/eak/website/0.1.51/images/brand/eazo-agent-kit-logo-transparent/eazo-agent-kit-logo-transparent-w1024.png" alt=""></span><span class="brand-text">Eazo Agent Kit</span></div><p class="footer-v2__tagline">Managed infrastructure<br>for AI agents in production.</p><span class="footer-v2__copyright">© 2026 ASI X Inc.</span></div><div class="footer-v2__nav-grid"><nav class="footer-v2__column" aria-label="Products"><h2 class="footer-v2__column-label">Products</h2><ul><li><span class="footer-v2__product-item"><span class="footer-v2__product-name">GenAuth</span> <span class="footer-v2__coming-soon">coming soon</span></span></li><li><span class="footer-v2__product-item"><span class="footer-v2__product-name">GUMem</span> <span class="footer-v2__coming-soon">coming soon</span></span></li><li><span class="footer-v2__product-item"><span class="footer-v2__product-name">Web Agent</span> <span class="footer-v2__coming-soon">coming soon</span></span></li></ul></nav><nav class="footer-v2__column" aria-label="Trust"><h2 class="footer-v2__column-label">Trust</h2><ul><li><a href="/google-oauth">Google Data Use</a></li><li><a href="/legal/privacy">Privacy</a></li><li><a href="/legal/terms">Terms</a></li></ul></nav><nav class="footer-v2__column" aria-label="Company"><h2 class="footer-v2__column-label">Company</h2><ul><li><span class="footer-v2__static-link">Contact</span></li><li><a class="footer-v2__parent-company-link" target="_blank" rel="noopener noreferrer" href="https://eazo.ai/"><span>Eazo.ai</span> <span class="footer-v2__company-note"></span></a></li><li><a target="_blank" rel="noopener noreferrer" href="https://github.com/EazoAI">GitHub</a></li></ul></nav></div></div></footer><script src="https://cdn.eazo.ai/eak/website/0.1.51/_next/static/chunks/0t3b8qs2r.37k.js" id="_R_" async=""></script><script>(self.__next_f=self.__next_f||[]).push([0])</script><script>self.__next_f.push([1,"1:\"$Sreact.fragment\"\na:I[68027,[\"https://cdn.eazo.ai/eak/website/0.1.51/_next/static/chunks/0o34563j6s.ov.js\"],\"default\",1]\n:HL[\"https://cdn.eazo.ai/eak/website/0.1.51/_next/static/chunks/07t2k.n~3yfhc.css\",\"style\"]\n:HL[\"https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700\u0026display=swap\",\"style\"]\n2:T9e3,"])</script><script>self.__next_f.push([1,"@font-face {\n  font-family: \"EAK Geist\";\n  font-style: normal;\n  font-weight: 400;\n  font-display: swap;\n  src: url(\"https://cdn.eazo.ai/eak/website/0.1.51/fonts/eak/eak-inter-400.woff2\") format(\"woff2\");\n}\n@font-face {\n  font-family: \"EAK Geist\";\n  font-style: normal;\n  font-weight: 500;\n  font-display: swap;\n  src: url(\"https://cdn.eazo.ai/eak/website/0.1.51/fonts/eak/eak-inter-500.woff2\") format(\"woff2\");\n}\n@font-face {\n  font-family: \"EAK Geist\";\n  font-style: normal;\n  font-weight: 600;\n  font-display: swap;\n  src: url(\"https://cdn.eazo.ai/eak/website/0.1.51/fonts/eak/eak-inter-600.woff2\") format(\"woff2\");\n}\n@font-face {\n  font-family: \"EAK Geist\";\n  font-style: normal;\n  font-weight: 700;\n  font-display: swap;\n  src: url(\"https://cdn.eazo.ai/eak/website/0.1.51/fonts/eak/eak-inter-700.woff2\") format(\"woff2\");\n}\n@font-face {\n  font-family: \"EAK Geist\";\n  font-style: normal;\n  font-weight: 800;\n  font-display: swap;\n  src: url(\"https://cdn.eazo.ai/eak/website/0.1.51/fonts/eak/eak-inter-800.woff2\") format(\"woff2\");\n}\n@font-face {\n  font-family: \"EAK Display\";\n  font-style: normal;\n  font-weight: 600;\n  font-display: swap;\n  src: url(\"https://cdn.eazo.ai/eak/website/0.1.51/fonts/eak/eak-manrope-600.woff2\") format(\"woff2\");\n}\n@font-face {\n  font-family: \"EAK Display\";\n  font-style: normal;\n  font-weight: 700;\n  font-display: swap;\n  src: url(\"https://cdn.eazo.ai/eak/website/0.1.51/fonts/eak/eak-manrope-700.woff2\") format(\"woff2\");\n}\n@font-face {\n  font-family: \"EAK Display\";\n  font-style: normal;\n  font-weight: 800;\n  font-display: swap;\n  src: url(\"https://cdn.eazo.ai/eak/website/0.1.51/fonts/eak/eak-manrope-800.woff2\") format(\"woff2\");\n}\n@font-face {\n  font-family: \"EAK Noto Sans SC\";\n  font-style: normal;\n  font-weight: 400;\n  font-display: swap;\n  src: url(\"https://cdn.eazo.ai/eak/website/0.1.51/fonts/eak/eak-noto-sc-400.woff2\") format(\"woff2\");\n}\n@font-face {\n  font-family: \"EAK Noto Sans SC\";\n  font-style: normal;\n  font-weight: 500;\n  font-display: swap;\n  src: url(\"https://cdn.eazo.ai/eak/website/0.1.51/fonts/eak/eak-noto-sc-500.woff2\") format(\"woff2\");\n}\n@font-face {\n  font-family: \"EAK Noto Sans SC\";\n  font-style: normal;\n  font-weight: 600;\n  font-display: swap;\n  src: url(\"https://cdn.eazo.ai/eak/website/0.1.51/fonts/eak/eak-noto-sc-600.woff2\") format(\"woff2\");\n}\n@font-face {\n  font-family: \"EAK Noto Sans SC\";\n  font-style: normal;\n  font-weight: 700;\n  font-display: swap;\n  src: url(\"https://cdn.eazo.ai/eak/website/0.1.51/fonts/eak/eak-noto-sc-700.woff2\") format(\"woff2\");\n}"])</script><script>self.__next_f.push([1,"0:{\"P\":null,\"c\":[\"\",\"\"],\"q\":\"\",\"i\":false,\"f\":[[[\"\",{\"children\":[\"__PAGE__\",{}]},\"$undefined\",\"$undefined\",16],[[\"$\",\"$1\",\"c\",{\"children\":[[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"https://cdn.eazo.ai/eak/website/0.1.51/_next/static/chunks/07t2k.n~3yfhc.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}],[\"$\",\"script\",\"script-0\",{\"src\":\"https://cdn.eazo.ai/eak/website/0.1.51/_next/static/chunks/0o34563j6s.ov.js\",\"async\":true,\"nonce\":\"$undefined\"}]],[\"$\",\"html\",null,{\"lang\":\"en\",\"style\":{\"--eak-route-bg-image\":\"url(\\\"https://cdn.eazo.ai/eak/website/0.1.51/images/brand/route-bg.png\\\")\"},\"children\":[\"$\",\"body\",null,{\"children\":[[\"$\",\"script\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"(function(){\\n              function isWaitlistAnchor(a){\\n                if(!a||a.tagName!=='A')return false;\\n                var h=a.getAttribute('href');\\n                return !!h\u0026\u0026(h==='#waitlist'||h.indexOf('#waitlist')===h.length-9);\\n              }\\n              document.addEventListener('click',function(e){\\n                if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;\\n                var a=e.target\u0026\u0026e.target.closest\u0026\u0026e.target.closest('a[href*=\\\"#waitlist\\\"]');\\n                if(!isWaitlistAnchor(a))return;\\n                e.preventDefault();\\n                try{history.replaceState(null,'',location.pathname+location.search+'#waitlist');}catch(_){}\\n                window.__eakPendingWaitlist=true;\\n                try{window.dispatchEvent(new Event('eak:waitlist:open'));}catch(_){}\\n              },true);\\n            })();\"}}],[\"$\",\"link\",null,{\"rel\":\"preconnect\",\"href\":\"https://fonts.googleapis.com\"}],[\"$\",\"link\",null,{\"rel\":\"preconnect\",\"href\":\"https://fonts.gstatic.com\",\"crossOrigin\":\"anonymous\"}],[\"$\",\"link\",null,{\"rel\":\"stylesheet\",\"href\":\"https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700\u0026display=swap\"}],[\"$\",\"style\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"$2\"}}],\"$L3\",\"$L4\",\"$L5\",\"$L6\",\"$L7\",\"\"]}]}]]}],{\"children\":[\"$L8\",{},null,false,null]},null,false,null],\"$L9\",false]],\"m\":\"$undefined\",\"G\":[\"$a\",[\"$Lb\"]],\"S\":true,\"h\":null,\"s\":\"$undefined\",\"l\":\"$undefined\",\"p\":\"$undefined\",\"d\":\"$undefined\",\"b\":\"ac090d74ae951fb347c60e37b1f706b0c6c0cdb5\"}\n"])</script><script>self.__next_f.push([1,"c:I[53501,[\"https://cdn.eazo.ai/eak/website/0.1.51/_next/static/chunks/0o34563j6s.ov.js\"],\"Header\"]\nd:I[39756,[\"https://cdn.eazo.ai/eak/website/0.1.51/_next/static/chunks/01xlw8hd842-c.js\",\"https://cdn.eazo.ai/eak/website/0.1.51/_next/static/chunks/0d3shmwh5_nmn.js\"],\"default\"]\ne:I[8821,[\"https://cdn.eazo.ai/eak/website/0.1.51/_next/static/chunks/0o34563j6s.ov.js\",\"https://cdn.eazo.ai/eak/website/0.1.51/_next/static/chunks/13ye--_9tcvcr.js\"],\"default\"]\nf:I[37457,[\"https://cdn.eazo.ai/eak/website/0.1.51/_next/static/chunks/01xlw8hd842-c.js\",\"https://cdn.eazo.ai/eak/website/0.1.51/_next/static/chunks/0d3shmwh5_nmn.js\"],\"default\"]\n10:I[22016,[\"https://cdn.eazo.ai/eak/website/0.1.51/_next/static/chunks/0o34563j6s.ov.js\",\"https://cdn.eazo.ai/eak/website/0.1.51/_next/static/chunks/0l3n-i.bmjaoe.js\"],\"\"]\n11:I[1141,[\"https://cdn.eazo.ai/eak/website/0.1.51/_next/static/chunks/0o34563j6s.ov.js\"],\"ScrollReveal\"]\n12:I[55779,[\"https://cdn.eazo.ai/eak/website/0.1.51/_next/static/chunks/0o34563j6s.ov.js\"],\"WaitlistModal\"]\n25:I[97367,[\"https://cdn.eazo.ai/eak/website/0.1.51/_next/static/chunks/01xlw8hd842-c.js\",\"https://cdn.eazo.ai/eak/website/0.1.51/_next/static/chunks/0d3shmwh5_nmn.js\"],\"ViewportBoundary\"]\n27:I[97367,[\"https://cdn.eazo.ai/eak/website/0.1.51/_next/static/chunks/01xlw8hd842-c.js\",\"https://cdn.eazo.ai/eak/website/0.1.51/_next/static/chunks/0d3shmwh5_nmn.js\"],\"MetadataBoundary\"]\n28:\"$Sreact.suspense\"\n:HL[\"https://cdn.eazo.ai/eak/website/0.1.51/images/brand/eazo-agent-kit-icon-transparent/logo-512x512.png\",\"image\"]\n:HL[\"https://cdn.eazo.ai/eak/website/0.1.51/images/brand/eazo-agent-kit-logo-transparent/eazo-agent-kit-logo-transparent-w1024.png\",\"image\"]\n3:[\"$\",\"$Lc\",null,{}]\n"])</script><script>self.__next_f.push([1,"4:[\"$\",\"$Ld\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$e\",\"errorStyles\":[],\"errorScripts\":[[\"$\",\"script\",\"script-0\",{\"src\":\"https://cdn.eazo.ai/eak/website/0.1.51/_next/static/chunks/13ye--_9tcvcr.js\",\"async\":true}]],\"template\":[\"$\",\"$Lf\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":[[\"$\",\"main\",null,{\"className\":\"page not-found-page\",\"children\":[\"$\",\"section\",null,{\"className\":\"hero-v3\",\"aria-labelledby\":\"not-found-h1\",\"children\":[\"$\",\"div\",null,{\"className\":\"container\",\"children\":[[\"$\",\"div\",null,{\"className\":\"hero-copy\",\"children\":[[\"$\",\"span\",null,{\"className\":\"eyebrow pill\",\"children\":[[\"$\",\"span\",null,{\"className\":\"eyebrow-dot\",\"aria-hidden\":\"true\"}],\"404\"]}],[\"$\",\"h1\",null,{\"id\":\"not-found-h1\",\"children\":\"Page not found.\"}],[\"$\",\"p\",null,{\"className\":\"hero-lede\",\"children\":\"This page doesn't exist (yet). Maybe you were looking for one of these:\"}]]}],[\"$\",\"div\",null,{\"className\":\"not-found-products\",\"role\":\"list\",\"children\":[[\"$\",\"$L10\",\"genauth\",{\"href\":\"/genauth\",\"className\":\"not-found-product-link\",\"role\":\"listitem\",\"children\":[[\"$\",\"span\",null,{\"className\":\"not-found-product-layer\",\"children\":[\"Layer · \",\"Identity\"]}],[\"$\",\"span\",null,{\"className\":\"not-found-product-name\",\"children\":\"GenAuth\"}],[\"$\",\"span\",null,{\"className\":\"not-found-product-desc\",\"children\":\"Identity for your agents\"}],[\"$\",\"span\",null,{\"className\":\"not-found-product-arrow\",\"aria-hidden\":\"true\",\"children\":\"→\"}]]}],[\"$\",\"$L10\",\"gumem\",{\"href\":\"/gumem\",\"className\":\"not-found-product-link\",\"role\":\"listitem\",\"children\":[[\"$\",\"span\",null,{\"className\":\"not-found-product-layer\",\"children\":[\"Layer · \",\"Memory\"]}],[\"$\",\"span\",null,{\"className\":\"not-found-product-name\",\"children\":\"GUMem\"}],[\"$\",\"span\",null,{\"className\":\"not-found-product-desc\",\"children\":\"Memory that lasts across sessions\"}],[\"$\",\"span\",null,{\"className\":\"not-found-product-arrow\",\"aria-hidden\":\"true\",\"children\":\"→\"}]]}],[\"$\",\"$L10\",\"web-agent\",{\"href\":\"/web-agent\",\"className\":\"not-found-product-link\",\"role\":\"listitem\",\"children\":[[\"$\",\"span\",null,{\"className\":\"not-found-product-layer\",\"children\":[\"Layer · \",\"Action\"]}],[\"$\",\"span\",null,{\"className\":\"not-found-product-name\",\"children\":\"Web Agent\"}],[\"$\",\"span\",null,{\"className\":\"not-found-product-desc\",\"children\":\"Browse, search, scrape, email\"}],[\"$\",\"span\",null,{\"className\":\"not-found-product-arrow\",\"aria-hidden\":\"true\",\"children\":\"→\"}]]}]]}],[\"$\",\"div\",null,{\"className\":\"hero-actions\",\"children\":[\"$\",\"$L10\",null,{\"href\":\"/\",\"className\":\"button button-primary\",\"children\":\"Back to Home\"}]}]]}]}]}],[]],\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]\n"])</script><script>self.__next_f.push([1,"5:[\"$\",\"footer\",null,{\"className\":\"footer-v2\",\"children\":[\"$\",\"div\",null,{\"className\":\"footer-v2__container\",\"children\":[[\"$\",\"div\",null,{\"className\":\"footer-v2__brand\",\"children\":[[\"$\",\"div\",null,{\"className\":\"brand\",\"children\":[[\"$\",\"span\",null,{\"className\":\"brand-mark brand-mark--logo brand-lockup\",\"aria-hidden\":\"true\",\"children\":[[\"$\",\"img\",null,{\"className\":\"brand-lockup__icon\",\"src\":\"https://cdn.eazo.ai/eak/website/0.1.51/images/brand/eazo-agent-kit-icon-transparent/logo-512x512.png\",\"alt\":\"\"}],[\"$\",\"img\",null,{\"className\":\"brand-lockup__wordmark\",\"src\":\"https://cdn.eazo.ai/eak/website/0.1.51/images/brand/eazo-agent-kit-logo-transparent/eazo-agent-kit-logo-transparent-w1024.png\",\"alt\":\"\"}]]}],[\"$\",\"span\",null,{\"className\":\"brand-text\",\"children\":\"Eazo Agent Kit\"}]]}],[\"$\",\"p\",null,{\"className\":\"footer-v2__tagline\",\"children\":[\"Managed infrastructure\",[\"$\",\"br\",null,{}],\"for AI agents in production.\"]}],[\"$\",\"span\",null,{\"className\":\"footer-v2__copyright\",\"children\":\"© 2026 ASI X Inc.\"}]]}],[\"$\",\"div\",null,{\"className\":\"footer-v2__nav-grid\",\"children\":[[\"$\",\"nav\",null,{\"className\":\"footer-v2__column\",\"aria-label\":\"Products\",\"children\":[[\"$\",\"h2\",null,{\"className\":\"footer-v2__column-label\",\"children\":\"Products\"}],[\"$\",\"ul\",null,{\"children\":[[\"$\",\"li\",\"GenAuth\",{\"children\":[\"$\",\"span\",null,{\"className\":\"footer-v2__product-item\",\"children\":[[\"$\",\"span\",null,{\"className\":\"footer-v2__product-name\",\"children\":\"GenAuth\"}],\" \",[\"$\",\"span\",null,{\"className\":\"footer-v2__coming-soon\",\"children\":\"coming soon\"}]]}]}],[\"$\",\"li\",\"GUMem\",{\"children\":[\"$\",\"span\",null,{\"className\":\"footer-v2__product-item\",\"children\":[[\"$\",\"span\",null,{\"className\":\"footer-v2__product-name\",\"children\":\"GUMem\"}],\" \",[\"$\",\"span\",null,{\"className\":\"footer-v2__coming-soon\",\"children\":\"coming soon\"}]]}]}],[\"$\",\"li\",\"Web Agent\",{\"children\":[\"$\",\"span\",null,{\"className\":\"footer-v2__product-item\",\"children\":[[\"$\",\"span\",null,{\"className\":\"footer-v2__product-name\",\"children\":\"Web Agent\"}],\" \",[\"$\",\"span\",null,{\"className\":\"footer-v2__coming-soon\",\"children\":\"coming soon\"}]]}]}]]}]]}],null,[\"$\",\"nav\",null,{\"className\":\"footer-v2__column\",\"aria-label\":\"Trust\",\"children\":[[\"$\",\"h2\",null,{\"className\":\"footer-v2__column-label\",\"children\":\"Trust\"}],[\"$\",\"ul\",null,{\"children\":[[\"$\",\"li\",\"/google-oauth\",{\"children\":[\"$\",\"$L10\",null,{\"href\":\"/google-oauth\",\"children\":\"Google Data Use\"}]}],[\"$\",\"li\",\"/legal/privacy\",{\"children\":[\"$\",\"$L10\",null,{\"href\":\"/legal/privacy\",\"children\":\"Privacy\"}]}],[\"$\",\"li\",\"/legal/terms\",{\"children\":[\"$\",\"$L10\",null,{\"href\":\"/legal/terms\",\"children\":\"Terms\"}]}]]}]]}],[\"$\",\"nav\",null,{\"className\":\"footer-v2__column\",\"aria-label\":\"Company\",\"children\":[[\"$\",\"h2\",null,{\"className\":\"footer-v2__column-label\",\"children\":\"Company\"}],[\"$\",\"ul\",null,{\"children\":[[\"$\",\"li\",null,{\"children\":[\"$\",\"span\",null,{\"className\":\"footer-v2__static-link\",\"children\":\"Contact\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"$L10\",null,{\"className\":\"footer-v2__parent-company-link\",\"href\":\"https://eazo.ai/\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\",\"children\":[[\"$\",\"span\",null,{\"children\":\"Eazo.ai\"}],\" \",[\"$\",\"span\",null,{\"className\":\"footer-v2__company-note\"}]]}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"$L10\",null,{\"href\":\"https://github.com/EazoAI\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\",\"children\":\"GitHub\"}]}]]}]]}]]}]]}]}]\n"])</script><script>self.__next_f.push([1,"6:[\"$\",\"$L11\",null,{}]\n7:[\"$\",\"$L12\",null,{}]\n"])</script><script>self.__next_f.push([1,"8:[\"$\",\"$1\",\"c\",{\"children\":[[\"$\",\"main\",null,{\"id\":\"top\",\"children\":[[\"$\",\"section\",null,{\"className\":\"hero-v2\",\"children\":[[\"$\",\"div\",null,{\"className\":\"hero-v2__background\",\"aria-hidden\":\"true\",\"children\":[\"$\",\"svg\",null,{\"className\":\"hero-v2__bg-svg\",\"viewBox\":\"0 0 1120 720\",\"fill\":\"none\",\"role\":\"img\",\"aria-label\":\"EAK managed agent infrastructure: Identity, Memory, and Action layers flowing into an EAK agent runtime with governed execution\",\"children\":[[\"$\",\"defs\",null,{\"children\":[[\"$\",\"radialGradient\",null,{\"id\":\"heroGlow\",\"cx\":\"50%\",\"cy\":\"45%\",\"r\":\"50%\",\"children\":[[\"$\",\"stop\",null,{\"offset\":\"0%\",\"stopColor\":\"#ffffff\",\"stopOpacity\":\"0.96\"}],[\"$\",\"stop\",null,{\"offset\":\"42%\",\"stopColor\":\"#e7eeff\",\"stopOpacity\":\"0.62\"}],[\"$\",\"stop\",null,{\"offset\":\"100%\",\"stopColor\":\"#f5f5f7\",\"stopOpacity\":\"0\"}]]}],[\"$\",\"radialGradient\",null,{\"id\":\"agentFace\",\"cx\":\"48%\",\"cy\":\"38%\",\"r\":\"65%\",\"children\":[[\"$\",\"stop\",null,{\"offset\":\"0%\",\"stopColor\":\"#ffffff\"}],[\"$\",\"stop\",null,{\"offset\":\"52%\",\"stopColor\":\"#7b94f5\"}],[\"$\",\"stop\",null,{\"offset\":\"100%\",\"stopColor\":\"#1f3fbb\"}]]}],[\"$\",\"linearGradient\",null,{\"id\":\"orangeLine\",\"x1\":\"0\",\"x2\":\"1\",\"y1\":\"0\",\"y2\":\"0\",\"children\":[[\"$\",\"stop\",null,{\"stopColor\":\"#e7eeff\",\"stopOpacity\":\"0\"}],[\"$\",\"stop\",null,{\"offset\":\"0.42\",\"stopColor\":\"#7b94f5\"}],[\"$\",\"stop\",null,{\"offset\":\"1\",\"stopColor\":\"#2f54eb\"}]]}],[\"$\",\"linearGradient\",null,{\"id\":\"purpleLine\",\"x1\":\"0\",\"x2\":\"1\",\"y1\":\"0\",\"y2\":\"0\",\"children\":[[\"$\",\"stop\",null,{\"stopColor\":\"#ebebed\",\"stopOpacity\":\"0\"}],[\"$\",\"stop\",null,{\"offset\":\"0.5\",\"stopColor\":\"#6b7280\"}],[\"$\",\"stop\",null,{\"offset\":\"1\",\"stopColor\":\"#1c1c1e\"}]]}],[\"$\",\"filter\",null,{\"id\":\"softShadow\",\"x\":\"-30%\",\"y\":\"-30%\",\"width\":\"160%\",\"height\":\"170%\",\"children\":[\"$\",\"feDropShadow\",null,{\"dx\":\"0\",\"dy\":\"14\",\"stdDeviation\":\"22\",\"floodColor\":\"#1c1c1e\",\"floodOpacity\":\"0.1\"}]}],[\"$\",\"filter\",null,{\"id\":\"glowOrange\",\"x\":\"-40%\",\"y\":\"-40%\",\"width\":\"180%\",\"height\":\"180%\",\"children\":[[\"$\",\"feGaussianBlur\",null,{\"stdDeviation\":\"5\",\"result\":\"blur\"}],[\"$\",\"feMerge\",null,{\"children\":[[\"$\",\"feMergeNode\",null,{\"in\":\"blur\"}],[\"$\",\"feMergeNode\",null,{\"in\":\"SourceGraphic\"}]]}]]}],[\"$\",\"clipPath\",null,{\"id\":\"miniIdentityIconClip\",\"children\":[\"$\",\"circle\",null,{\"cx\":\"433\",\"cy\":\"398\",\"r\":\"15\"}]}]]}],[\"$\",\"ellipse\",null,{\"className\":\"hero-art__ambient\",\"cx\":\"616\",\"cy\":\"360\",\"rx\":\"370\",\"ry\":\"300\",\"fill\":\"url(#heroGlow)\"}],[\"$\",\"g\",null,{\"className\":\"hero-art__floor\",\"opacity\":\"0.92\",\"children\":[[\"$\",\"ellipse\",null,{\"cx\":\"645\",\"cy\":\"612\",\"rx\":\"332\",\"ry\":\"58\",\"fill\":\"#d1d1d6\",\"opacity\":\"0.32\"}],[\"$\",\"path\",null,{\"d\":\"M345 614H928\",\"stroke\":\"#d1d1d6\",\"strokeOpacity\":\"0.5\"}],[\"$\",\"path\",null,{\"d\":\"M416 624v42m70-43v26h-34v22m92-47v48m86-49v27h-36v22m96-48v42m83-43v31h36v18\",\"stroke\":\"#9ca3af\",\"strokeOpacity\":\"0.34\"}],[\"$\",\"g\",null,{\"fill\":\"#2f54eb\",\"opacity\":\"0.62\",\"children\":[[\"$\",\"circle\",null,{\"cx\":\"416\",\"cy\":\"666\",\"r\":\"3\"}],[\"$\",\"circle\",null,{\"cx\":\"452\",\"cy\":\"671\",\"r\":\"3\"}],[\"$\",\"circle\",null,{\"cx\":\"544\",\"cy\":\"672\",\"r\":\"3\"}],[\"$\",\"circle\",null,{\"cx\":\"694\",\"cy\":\"672\",\"r\":\"3\"}],[\"$\",\"circle\",null,{\"cx\":\"809\",\"cy\":\"680\",\"r\":\"3\"}]]}]]}],[\"$\",\"g\",null,{\"className\":\"hero-art__platform\",\"filter\":\"url(#softShadow)\",\"children\":[[\"$\",\"ellipse\",null,{\"cx\":\"652\",\"cy\":\"542\",\"rx\":\"228\",\"ry\":\"52\",\"fill\":\"#ffffff\",\"opacity\":\"0.92\"}],[\"$\",\"ellipse\",null,{\"cx\":\"652\",\"cy\":\"522\",\"rx\":\"226\",\"ry\":\"54\",\"fill\":\"#ffffff\"}],[\"$\",\"ellipse\",null,{\"cx\":\"652\",\"cy\":\"511\",\"rx\":\"190\",\"ry\":\"38\",\"fill\":\"#e7eeff\",\"opacity\":\"0.66\"}],[\"$\",\"ellipse\",null,{\"cx\":\"652\",\"cy\":\"492\",\"rx\":\"154\",\"ry\":\"31\",\"fill\":\"#7b94f5\",\"opacity\":\"0.34\"}],[\"$\",\"path\",null,{\"d\":\"M459 527c60 42 317 42 385 0\",\"stroke\":\"#ffffff\",\"strokeWidth\":\"16\",\"strokeLinecap\":\"round\",\"opacity\":\"0.82\"}],[\"$\",\"path\",null,{\"d\":\"M527 560c77 20 177 20 251 0\",\"stroke\":\"#2f54eb\",\"strokeWidth\":\"3\",\"strokeLinecap\":\"round\",\"opacity\":\"0.42\"}],[\"$\",\"text\",null,{\"x\":\"585\",\"y\":\"565\",\"fill\":\"#2f54eb\",\"fontSize\":\"18\",\"fontWeight\":\"800\",\"letterSpacing\":\"8\",\"children\":\"EAZO AGENT KIT\"}]]}],[\"$\",\"g\",null,{\"className\":\"hero-art__flows\",\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\",\"children\":[[\"$\",\"path\",null,{\"className\":\"hero-art__flow hero-art__flow--orange\",\"d\":\"M315 262C390 252 426 338 500 339S560 300 612 318\",\"stroke\":\"url(#orangeLine)\",\"strokeWidth\":\"10\"}],[\"$\",\"path\",null,{\"className\":\"hero-art__flow hero-art__flow--orange is-slow\",\"d\":\"M300 493C398 520 449 490 511 438C555 402 587 413 580 406\",\"stroke\":\"url(#orangeLine)\",\"strokeWidth\":\"8\"}],[\"$\",\"path\",null,{\"className\":\"hero-art__flow hero-art__flow--purple\",\"d\":\"M934 268C860 260 839 344 780 352S727 341 688 358\",\"stroke\":\"url(#purpleLine)\",\"strokeWidth\":\"7\"}],[\"$\",\"path\",null,{\"className\":\"hero-art__flow hero-art__flow--purple is-slow\",\"d\":\"M948 470C865 437 826 482 770 432C729 397 704 409 680 402\",\"stroke\":\"url(#purpleLine)\",\"strokeWidth\":\"7\"}]]}],[\"$\",\"g\",null,{\"className\":\"hero-art__card hero-art__card--orange\",\"filter\":\"url(#softShadow)\",\"children\":[[\"$\",\"rect\",null,{\"x\":230,\"y\":70,\"width\":300,\"height\":168,\"rx\":\"4\",\"fill\":\"#ffffff\",\"stroke\":\"#d1d1d6\",\"strokeWidth\":\"1\",\"opacity\":\"0.96\"}],\"$L13\",\"$L14\",\"$L15\",\"$L16\",\"$L17\",\"$L18\",\"$L19\"]}],\"$L1a\",\"$L1b\",\"$L1c\",\"$L1d\",\"$L1e\"]}]}],\"$L1f\"]}],\"$L20\",\"$L21\",\"$L22\"]}],[\"$L23\"],\"$L24\"]}]\n"])</script><script>self.__next_f.push([1,"9:[\"$\",\"$1\",\"h\",{\"children\":[null,[\"$\",\"$L25\",null,{\"children\":\"$L26\"}],[\"$\",\"div\",null,{\"hidden\":true,\"children\":[\"$\",\"$L27\",null,{\"children\":[\"$\",\"$28\",null,{\"name\":\"Next.Metadata\",\"children\":\"$L29\"}]}]}],null]}]\nb:[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"https://cdn.eazo.ai/eak/website/0.1.51/_next/static/chunks/07t2k.n~3yfhc.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}]\n"])</script><script>self.__next_f.push([1,"2a:I[20783,[\"https://cdn.eazo.ai/eak/website/0.1.51/_next/static/chunks/0o34563j6s.ov.js\",\"https://cdn.eazo.ai/eak/website/0.1.51/_next/static/chunks/0l3n-i.bmjaoe.js\"],\"WaitlistCtaButton\"]\n33:I[20596,[\"https://cdn.eazo.ai/eak/website/0.1.51/_next/static/chunks/0o34563j6s.ov.js\",\"https://cdn.eazo.ai/eak/website/0.1.51/_next/static/chunks/0l3n-i.bmjaoe.js\"],\"FinalCTA\"]\n34:I[97367,[\"https://cdn.eazo.ai/eak/website/0.1.51/_next/static/chunks/01xlw8hd842-c.js\",\"https://cdn.eazo.ai/eak/website/0.1.51/_next/static/chunks/0d3shmwh5_nmn.js\"],\"OutletBoundary\"]\n13:[\"$\",\"circle\",null,{\"cx\":262,\"cy\":108,\"r\":\"22\",\"fill\":\"#2f54eb\",\"opacity\":\"0.92\"}]\n14:[\"$\",\"clipPath\",null,{\"id\":\"heroCardIconClip-identity\",\"children\":[\"$\",\"circle\",null,{\"cx\":262,\"cy\":108,\"r\":\"19\"}]}]\n15:[\"$\",\"g\",null,{\"clipPath\":\"url(#heroCardIconClip-identity)\",\"children\":[\"$\",\"g\",null,{\"fill\":\"#ffffff\",\"children\":[[\"$\",\"circle\",null,{\"cx\":262,\"cy\":100,\"r\":\"7\"}],[\"$\",\"path\",null,{\"d\":\"M245 128c2-11 10-18 17-18s15 7 17 18H245Z\"}]]}]}]\n16:[\"$\",\"text\",null,{\"x\":294,\"y\":108,\"fill\":\"#1c1c1e\",\"fontSize\":\"19\",\"fontWeight\":\"800\",\"children\":\"Identity\"}]\n17:[\"$\",\"text\",null,{\"x\":294,\"y\":133,\"fill\":\"#6b7280\",\"fontSize\":\"11.5\",\"children\":\"Define who your agent is.\"}]\n18:[\"$\",\"g\",null,{\"fill\":\"#6b7280\",\"fontSize\":\"11\",\"children\":[[\"$\",\"text\",\"Profiles \u0026 Attributes\",{\"x\":278,\"y\":168,\"children\":\"Profiles \u0026 Attributes\"}],[\"$\",\"text\",\"Roles \u0026 Permissions\",{\"x\":278,\"y\":193,\"children\":\"Roles \u0026 Permissions\"}],[\"$\",\"text\",\"Secure by Design\",{\"x\":278,\"y\":218,\"children\":\"Secure by Design\"}]]}]\n19:[\"$\",\"g\",null,{\"stroke\":\"#2f54eb\",\"strokeWidth\":\"1.7\",\"strokeLinecap\":\"round\",\"opacity\":\"0.92\",\"children\":[[\"$\",\"path\",null,{\"d\":\"M253 164h8m-4-4v8\"}],[\"$\",\"path\",null,{\"d\":\"M253 189h8m-4-4v8\"}],[\"$\",\"path\",null,{\"d\":\"M253 214h8m-4-4v8\"}]]}]\n"])</script><script>self.__next_f.push([1,"1a:[\"$\",\"g\",null,{\"className\":\"hero-art__card hero-art__card--purple\",\"filter\":\"url(#softShadow)\",\"children\":[[\"$\",\"rect\",null,{\"x\":720,\"y\":154,\"width\":300,\"height\":168,\"rx\":\"4\",\"fill\":\"#ffffff\",\"stroke\":\"#d1d1d6\",\"strokeWidth\":\"1\",\"opacity\":\"0.96\"}],[\"$\",\"circle\",null,{\"cx\":752,\"cy\":192,\"r\":\"22\",\"fill\":\"#1c1c1e\",\"opacity\":\"0.92\"}],[\"$\",\"clipPath\",null,{\"id\":\"heroCardIconClip-memory\",\"children\":[\"$\",\"circle\",null,{\"cx\":752,\"cy\":192,\"r\":\"19\"}]}],[\"$\",\"g\",null,{\"clipPath\":\"url(#heroCardIconClip-memory)\",\"children\":[\"$\",\"g\",null,{\"stroke\":\"#ffffff\",\"strokeWidth\":\"2.6\",\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\",\"fill\":\"none\",\"children\":[[\"$\",\"path\",null,{\"d\":\"M752 177l14 8-14 8-14-8 14-8Z\"}],[\"$\",\"path\",null,{\"d\":\"M740 195l12 7 12-7\"}],[\"$\",\"path\",null,{\"d\":\"M740 204l12 7 12-7\"}]]}]}],[\"$\",\"text\",null,{\"x\":784,\"y\":192,\"fill\":\"#1c1c1e\",\"fontSize\":\"19\",\"fontWeight\":\"800\",\"children\":\"Memory\"}],[\"$\",\"text\",null,{\"x\":784,\"y\":217,\"fill\":\"#6b7280\",\"fontSize\":\"11.5\",\"children\":\"Give your agent long-term memory.\"}],[\"$\",\"g\",null,{\"fill\":\"#6b7280\",\"fontSize\":\"11\",\"children\":[[\"$\",\"text\",\"Knowledge Graph\",{\"x\":768,\"y\":252,\"children\":\"Knowledge Graph\"}],[\"$\",\"text\",\"History \u0026 Context\",{\"x\":768,\"y\":277,\"children\":\"History \u0026 Context\"}],[\"$\",\"text\",\"Vector \u0026 Semantic\",{\"x\":768,\"y\":302,\"children\":\"Vector \u0026 Semantic\"}]]}],[\"$\",\"g\",null,{\"stroke\":\"#1c1c1e\",\"strokeWidth\":\"1.7\",\"strokeLinecap\":\"round\",\"opacity\":\"0.92\",\"children\":[[\"$\",\"path\",null,{\"d\":\"M743 248h8m-4-4v8\"}],[\"$\",\"path\",null,{\"d\":\"M743 273h8m-4-4v8\"}],[\"$\",\"path\",null,{\"d\":\"M743 298h8m-4-4v8\"}]]}]]}]\n"])</script><script>self.__next_f.push([1,"1b:[\"$\",\"g\",null,{\"className\":\"hero-art__card hero-art__card--orange\",\"filter\":\"url(#softShadow)\",\"children\":[[\"$\",\"rect\",null,{\"x\":120,\"y\":520,\"width\":300,\"height\":168,\"rx\":\"4\",\"fill\":\"#ffffff\",\"stroke\":\"#d1d1d6\",\"strokeWidth\":\"1\",\"opacity\":\"0.96\"}],[\"$\",\"circle\",null,{\"cx\":152,\"cy\":558,\"r\":\"22\",\"fill\":\"#2f54eb\",\"opacity\":\"0.92\"}],[\"$\",\"clipPath\",null,{\"id\":\"heroCardIconClip-action\",\"children\":[\"$\",\"circle\",null,{\"cx\":152,\"cy\":558,\"r\":\"19\"}]}],[\"$\",\"g\",null,{\"clipPath\":\"url(#heroCardIconClip-action)\",\"children\":[\"$\",\"g\",null,{\"fill\":\"#ffffff\",\"children\":[[\"$\",\"circle\",null,{\"cx\":152,\"cy\":550,\"r\":\"7\"}],[\"$\",\"path\",null,{\"d\":\"M135 578c2-11 10-18 17-18s15 7 17 18H135Z\"}]]}]}],[\"$\",\"text\",null,{\"x\":184,\"y\":558,\"fill\":\"#1c1c1e\",\"fontSize\":\"19\",\"fontWeight\":\"800\",\"children\":\"Action\"}],[\"$\",\"text\",null,{\"x\":184,\"y\":583,\"fill\":\"#6b7280\",\"fontSize\":\"11.5\",\"children\":\"Let your agent act in the real world.\"}],[\"$\",\"g\",null,{\"fill\":\"#6b7280\",\"fontSize\":\"11\",\"children\":[[\"$\",\"text\",\"Tools \u0026 Integrations\",{\"x\":168,\"y\":618,\"children\":\"Tools \u0026 Integrations\"}],[\"$\",\"text\",\"Web \u0026 API Access\",{\"x\":168,\"y\":643,\"children\":\"Web \u0026 API Access\"}],[\"$\",\"text\",\"Tasks \u0026 Workflows\",{\"x\":168,\"y\":668,\"children\":\"Tasks \u0026 Workflows\"}]]}],[\"$\",\"g\",null,{\"stroke\":\"#2f54eb\",\"strokeWidth\":\"1.7\",\"strokeLinecap\":\"round\",\"opacity\":\"0.92\",\"children\":[[\"$\",\"path\",null,{\"d\":\"M143 614h8m-4-4v8\"}],[\"$\",\"path\",null,{\"d\":\"M143 639h8m-4-4v8\"}],[\"$\",\"path\",null,{\"d\":\"M143 664h8m-4-4v8\"}]]}]]}]\n"])</script><script>self.__next_f.push([1,"1c:[\"$\",\"g\",null,{\"className\":\"hero-art__mini-card\",\"filter\":\"url(#softShadow)\",\"children\":[[\"$\",\"rect\",null,{\"x\":\"405\",\"y\":\"366\",\"width\":\"92\",\"height\":\"70\",\"rx\":\"4\",\"fill\":\"#ffffff\",\"stroke\":\"#d1d1d6\",\"strokeWidth\":\"1\"}],[\"$\",\"circle\",null,{\"cx\":\"433\",\"cy\":\"398\",\"r\":\"17\",\"fill\":\"#2f54eb\",\"opacity\":\"0.92\"}],[\"$\",\"g\",null,{\"clipPath\":\"url(#miniIdentityIconClip)\",\"children\":[\"$\",\"path\",null,{\"d\":\"M428 398c9 0 14 5 14 11v3h-28v-3c0-6 5-11 14-11Zm0-4a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z\",\"fill\":\"#ffffff\"}]}],[\"$\",\"path\",null,{\"d\":\"M457 390h50M457 407h38M418 423h64\",\"stroke\":\"#d1d1d6\",\"strokeWidth\":\"5\",\"strokeLinecap\":\"round\"}],[\"$\",\"circle\",null,{\"cx\":\"491\",\"cy\":\"418\",\"r\":\"12\",\"fill\":\"#e7eeff\",\"stroke\":\"#2f54eb\",\"strokeWidth\":\"2\"}],[\"$\",\"path\",null,{\"d\":\"M485 418l4 5 8-11\",\"stroke\":\"#2f54eb\",\"strokeWidth\":\"2\",\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\"}]]}]\n1d:[\"$\",\"g\",null,{\"className\":\"hero-art__task-card\",\"filter\":\"url(#softShadow)\",\"children\":[[\"$\",\"rect\",null,{\"x\":\"780\",\"y\":\"474\",\"width\":\"220\",\"height\":\"148\",\"rx\":\"4\",\"fill\":\"#ffffff\",\"stroke\":\"#d1d1d6\",\"strokeWidth\":\"1\"}],[\"$\",\"rect\",null,{\"x\":\"802\",\"y\":\"500\",\"width\":\"34\",\"height\":\"34\",\"rx\":\"2\",\"fill\":\"#1c1c1e\"}],[\"$\",\"path\",null,{\"d\":\"M812 510l8 8-8 8M824 526h7\",\"stroke\":\"#ffffff\",\"strokeWidth\":\"2\",\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\"}],[\"$\",\"text\",null,{\"x\":\"852\",\"y\":\"519\",\"fill\":\"#1c1c1e\",\"fontSize\":\"14\",\"fontWeight\":\"700\",\"children\":\"Running task...\"}],[\"$\",\"path\",null,{\"d\":\"M814 552l4 4 7-9M814 575l4 4 7-9M814 598l4 4 7-9\",\"stroke\":\"#2f54eb\",\"strokeWidth\":\"2\",\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\"}],[\"$\",\"text\",null,{\"x\":\"838\",\"y\":\"558\",\"fill\":\"#6b7280\",\"fontSize\":\"11.5\",\"children\":\"Browse website\"}],[\"$\",\"text\",null,{\"x\":\"838\",\"y\":\"581\",\"fill\":\"#6b7280\",\"fontSize\":\"11.5\",\"children\":\"Extract data\"}],[\"$\",\"text\",null,{\"x\":\"838\",\"y\":\"604\",\"fill\":\"#6b7280\",\"fontSize\":\"11.5\",\"children\":\"Create report\"}]]}]\n"])</script><script>self.__next_f.push([1,"1e:[\"$\",\"g\",null,{\"className\":\"hero-art__orb\",\"children\":[[\"$\",\"circle\",null,{\"cx\":\"652\",\"cy\":\"348\",\"r\":\"138\",\"fill\":\"#ffffff\",\"opacity\":\"0.38\"}],[\"$\",\"circle\",null,{\"cx\":\"652\",\"cy\":\"348\",\"r\":\"124\",\"stroke\":\"#ffffff\",\"strokeWidth\":\"14\",\"opacity\":\"0.9\"}],[\"$\",\"circle\",null,{\"cx\":\"652\",\"cy\":\"348\",\"r\":\"150\",\"stroke\":\"#ffffff\",\"strokeWidth\":\"2\",\"opacity\":\"0.62\"}],[\"$\",\"circle\",null,{\"cx\":\"652\",\"cy\":\"348\",\"r\":\"164\",\"stroke\":\"#2f54eb\",\"strokeWidth\":\"2\",\"opacity\":\"0.32\",\"strokeDasharray\":\"16 18\"}],[\"$\",\"g\",null,{\"className\":\"hero-art__sparkles\",\"fill\":\"#ffffff\",\"children\":[[\"$\",\"circle\",null,{\"cx\":\"555\",\"cy\":\"280\",\"r\":\"3\"}],[\"$\",\"circle\",null,{\"cx\":\"746\",\"cy\":\"262\",\"r\":\"2.5\"}],[\"$\",\"circle\",null,{\"cx\":\"742\",\"cy\":\"430\",\"r\":\"3\"}],[\"$\",\"circle\",null,{\"cx\":\"568\",\"cy\":\"418\",\"r\":\"2\"}],[\"$\",\"path\",null,{\"d\":\"M520 338h18M529 329v18\",\"stroke\":\"#ffffff\",\"strokeWidth\":\"2\",\"strokeLinecap\":\"round\"}],[\"$\",\"path\",null,{\"d\":\"M774 348h16M782 340v16\",\"stroke\":\"#ffffff\",\"strokeWidth\":\"2\",\"strokeLinecap\":\"round\"}]]}],[\"$\",\"g\",null,{\"filter\":\"url(#softShadow)\",\"children\":[[\"$\",\"rect\",null,{\"x\":\"574\",\"y\":\"286\",\"width\":\"156\",\"height\":\"112\",\"rx\":\"4\",\"fill\":\"url(#agentFace)\"}],[\"$\",\"path\",null,{\"d\":\"M583 288c12-34 126-34 138 0\",\"stroke\":\"#ffffff\",\"strokeWidth\":\"12\",\"strokeLinecap\":\"round\"}],[\"$\",\"rect\",null,{\"x\":\"604\",\"y\":\"333\",\"width\":\"18\",\"height\":\"42\",\"rx\":\"4\",\"fill\":\"#ffffff\"}],[\"$\",\"rect\",null,{\"x\":\"682\",\"y\":\"333\",\"width\":\"18\",\"height\":\"42\",\"rx\":\"4\",\"fill\":\"#ffffff\"}]]}]]}]\n"])</script><script>self.__next_f.push([1,"1f:[\"$\",\"div\",null,{\"className\":\"hero-v2__container\",\"children\":[[\"$\",\"p\",null,{\"className\":\"hero-v2__eyebrow\",\"data-reveal\":true,\"children\":[[\"$\",\"span\",null,{\"className\":\"hero-v2__eyebrow-dot\",\"aria-hidden\":\"true\"}],\"Eazo Agent Kit\"]}],[\"$\",\"div\",null,{\"className\":\"hero-v2__stage\",\"children\":[[\"$\",\"h1\",null,{\"className\":\"hero-v2__h1\",\"data-reveal\":true,\"data-reveal-delay\":\"1\",\"children\":[[\"$\",\"span\",null,{\"className\":\"hero-v2__h1-line hero-v2__h1-line--1\",\"children\":\"Managed infrastructure\"}],[\"$\",\"span\",null,{\"className\":\"hero-v2__h1-line hero-v2__h1-line--2\",\"children\":[\"for \",[\"$\",\"span\",null,{\"className\":\"hero-v2__h1-accent\",\"children\":\"AI agents in production.\"}]]}]]}],[\"$\",\"p\",null,{\"className\":\"hero-v2__manifesto\",\"data-reveal\":true,\"data-reveal-delay\":\"2\",\"children\":\"Give agents identity, memory, browser execution, email, and audit trails — so they can remember users, act across the open web, and stay governed.\"}]]}],[\"$\",\"div\",null,{\"className\":\"hero-v2__foot\",\"children\":[\"$\",\"div\",null,{\"className\":\"hero-v2__actions\",\"data-reveal\":true,\"data-reveal-delay\":\"3\",\"children\":[\"$\",\"$L2a\",null,{\"className\":\"hero-v2__cta hero-v2__cta--primary\",\"children\":\"Join the waitlist\"}]}]}],[\"$\",\"a\",null,{\"href\":\"#primitives\",\"className\":\"hero-v2__scroll-hint\",\"aria-label\":\"Scroll down to explore EAK's three primitives: Identity, Memory, and Action managed infrastructure layers\",\"children\":[[\"$\",\"span\",null,{\"className\":\"hero-v2__scroll-track\",\"aria-hidden\":\"true\",\"children\":[\"$\",\"span\",null,{\"className\":\"hero-v2__scroll-pulse\"}]}],[\"$\",\"span\",null,{\"className\":\"hero-v2__scroll-arrow\",\"aria-hidden\":\"true\",\"children\":[\"$\",\"svg\",null,{\"viewBox\":\"0 0 14 14\",\"width\":\"14\",\"height\":\"14\",\"fill\":\"none\",\"children\":[\"$\",\"path\",null,{\"d\":\"M3 6 L7 10 L11 6\",\"stroke\":\"currentColor\",\"strokeWidth\":\"1.6\",\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\"}]}]}],[\"$\",\"span\",null,{\"className\":\"hero-v2__scroll-text\",\"children\":\"Scroll\"}]]}]]}]\n"])</script><script>self.__next_f.push([1,"2b:T411a,"])</script><script>self.__next_f.push([1,"\n.primitives-showcase {\n  position: relative;\n  background: transparent;\n}\n\n.ps-container {\n  position: relative;\n  width: 100%;\n  max-width: 1200px;\n  margin: 0 auto;\n  padding: 0 24px;\n}\n\n.ps-container--narrow {\n  max-width: 880px;\n}\n\n.ps-container--intro {\n  max-width: 1320px;\n  padding-left: clamp(36px, 5vw, 84px);\n  padding-right: clamp(32px, 4vw, 72px);\n}\n\n/* ============================\n   Intro 屏\n   ============================ */\n\n.ps-intro {\n  position: relative;\n  padding: clamp(56px, 8vh, 130px) 0 clamp(36px, 5vh, 80px);\n  text-align: left;\n}\n\n.ps-intro__grid {\n  display: grid;\n  grid-template-columns: minmax(540px, 1.28fr) minmax(380px, 0.72fr);\n  gap: clamp(36px, 5vw, 76px);\n  align-items: center;\n}\n\n.ps-intro__copy {\n  order: 2;\n  min-width: 0;\n  max-width: 560px;\n  justify-self: end;\n}\n\n.ps-eyebrow {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  margin: 0 0 24px;\n  padding: 6px 14px 6px 12px;\n  background: rgba(255, 255, 255, 0.72);\n  border: 1px solid rgba(47, 84, 235, 0.18);\n  border-radius: 999px;\n  font-family: var(--eak-font-mono, monospace);\n  font-size: 12px;\n  font-weight: 600;\n  letter-spacing: 0.14em;\n  text-transform: uppercase;\n  color: rgba(28, 28, 30, 0.82);\n}\n\n.ps-eyebrow-dot {\n  display: inline-block;\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  background: var(--eak-primary, #2f54eb);\n  box-shadow: 0 0 0 3px rgba(47, 84, 235, 0.18);\n}\n.ps-eyebrow-text{\n  display: inline-flex;\n  align-items: center;\n}\n\n.ps-accent {\n  font-style: italic;\n  color: var(--eak-primary, #2f54eb);\n  font-weight: 600;\n  letter-spacing: -0.02em;\n}\n\n.ps-intro__title {\n  margin: 0 0 18px;\n  font-size: clamp(36px, 3.8vw, 56px);\n  line-height: 1.06;\n  letter-spacing: -0.03em;\n  font-weight: 650;\n  color: var(--eak-text);\n}\n\n.ps-intro__lede {\n  margin: 0;\n  max-width: 480px;\n  font-size: clamp(15px, 1.6vw, 18px);\n  line-height: 1.65;\n  color: var(--eak-text-secondary);\n}\n\n.ps-intro__diagram {\n  order: 1;\n  width: min(100%, 740px);\n  margin: 0;\n  min-width: 0;\n}\n\n@media (max-width: 980px) {\n  .ps-container--intro {\n    padding-left: 24px;\n    padding-right: 24px;\n  }\n\n  .ps-intro {\n    text-align: center;\n  }\n\n  .ps-intro__grid {\n    grid-template-columns: 1fr;\n    gap: clamp(30px, 5vh, 56px);\n  }\n\n  .ps-intro__copy {\n    order: 1;\n    justify-self: center;\n  }\n\n  .ps-intro__lede {\n    margin: 0 auto;\n  }\n\n  .ps-intro__diagram {\n    order: 2;\n    width: min(100%, 760px);\n    margin: 0 auto;\n  }\n}\n\n.ps-agentic-diagram {\n  display: block;\n  width: 100%;\n  height: auto;\n  overflow: visible;\n}\n\n.ps-agentic-diagram text {\n  font-family: var(--eak-font-sans, sans-serif);\n  fill: rgba(28, 28, 30, 0.78);\n  font-size: 13px;\n  font-weight: 600;\n  letter-spacing: -0.01em;\n}\n\n.ps-agentic-model-card text {\n  font-family: var(--eak-font-mono, monospace);\n  font-size: 10.5px;\n  font-weight: 600;\n  letter-spacing: 0.16em;\n  fill: #1f3fbb;\n}\n\n.ps-agentic-tokens polyline {\n  fill: none;\n  stroke: rgba(255, 255, 255, 0.34);\n  stroke-width: 1.4;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n}\n\n.ps-agentic-tokens circle {\n  fill: rgba(255, 255, 255, 0.82);\n  stroke: rgba(47, 84, 235, 0.32);\n  stroke-width: 1.2;\n}\n\n.ps-agentic-tokens text {\n  font-family: var(--eak-font-mono, monospace);\n  font-size: 8px;\n  font-weight: 600;\n  letter-spacing: 0.08em;\n  fill: rgba(255, 255, 255, 0.66);\n}\n\n.ps-agentic-runtime-chips rect {\n  fill: rgba(255, 255, 255, 0.34);\n  stroke: rgba(255, 255, 255, 0.42);\n  stroke-width: 1;\n}\n\n.ps-agentic-runtime-chips circle {\n  fill: rgba(255, 255, 255, 0.82);\n}\n\n.ps-agentic-runtime-chips text {\n  font-family: var(--eak-font-mono, monospace);\n  font-size: 8.5px;\n  font-weight: 600;\n  letter-spacing: 0.06em;\n  fill: rgba(255, 255, 255, 0.9);\n}\n\n.ps-agentic-callout circle {\n  fill: var(--eak-primary, #2f54eb);\n  filter: drop-shadow(0 0 8px rgba(47, 84, 235, 0.34));\n}\n\n.ps-agentic-callout line {\n  stroke: var(--eak-primary, #2f54eb);\n  stroke-width: 1.4;\n}\n\n.ps-agentic-callout text {\n  font-size: 18px;\n  font-weight: 600;\n  fill: var(--eak-text);\n  letter-spacing: -0.02em;\n}\n\n.ps-agentic-callout--accent text {\n  fill: var(--eak-primary, #2f54eb);\n}\n\n.ps-agentic-stack__runtime {\n  animation: ps-agentic-float 4.8s var(--eak-ease, ease) infinite;\n}\n\n@keyframes ps-agentic-float {\n  0%, 100% { transform: translateY(0); opacity: 0.9; }\n  50% { transform: translateY(-4px); opacity: 1; }\n}\n\n/* ============================\n   Stage（每屏一个 primitive）\n   ============================ */\n\n.ps-stage {\n  position: relative;\n  /* 回到 v4 节奏：min-height max(540px, 90svh) 保证文 + 图都不被压扁。 */\n  min-height: max(540px, 90svh);\n  padding: clamp(40px, 6vh, 96px) 0;\n  display: flex;\n  align-items: center;\n}\n\n.ps-stage__grid {\n  display: grid;\n  /* v6：列宽改成 0.88 : 1.12 —— 文字列稍窄，art 列拿到 ~56% 宽（多 ~70px\n     横向空间），SVG 不再被半栏挤压。 */\n  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);\n  gap: clamp(32px, 6vw, 88px);\n  align-items: center;\n  width: 100%;\n}\n\n/* 第二屏镜像：copy 和 art 交换 order，break 对称节奏 */\n.ps-stage--reverse .ps-stage__copy {\n  order: 2;\n}\n\n.ps-stage--reverse .ps-stage__art {\n  order: 1;\n}\n\n/* ============================\n   Stage · 文案区\n   ============================ */\n\n.ps-stage__copy {\n  display: flex;\n  flex-direction: column;\n  gap: 22px;\n  max-width: 540px;\n}\n\n.ps-stage__numeral-row {\n  display: flex;\n  align-items: baseline;\n  gap: 16px;\n}\n\n/* numeral-row 整体重写：从\"巨型水印 + 橙色 pill\"改成\n   一条单色的 label band —— 编辑杂志风：\n     ┌ 01 ── IDENTITY ─────────────────\n   小号 mono 数字 + 短 hairline + uppercase layer 名 + 长 hairline。\n   不再喧宾夺主，气场让给 headline。 */\n.ps-stage__numeral-row {\n  position: relative;\n  display: flex;\n  align-items: center;\n  gap: 14px;\n  padding-bottom: 4px;\n}\n\n.ps-stage__numeral {\n  font-family: var(--eak-font-mono, monospace);\n  font-size: 13px;\n  font-weight: 700;\n  letter-spacing: 0.08em;\n  color: var(--eak-primary, #2f54eb);\n  line-height: 1;\n  font-style: normal;\n}\n\n.ps-stage__layer-tag {\n  position: relative;\n  font-family: var(--eak-font-mono, monospace);\n  font-size: 11px;\n  font-weight: 700;\n  letter-spacing: 0.22em;\n  text-transform: uppercase;\n  color: var(--eak-text-secondary);\n  padding: 0;\n  background: transparent;\n  border: 0;\n  border-radius: 0;\n}\n\n/* numeral 和 layer 之间、layer 之后的两条 hairline */\n.ps-stage__numeral::after {\n  content: \"\";\n  display: inline-block;\n  width: 22px;\n  height: 1px;\n  margin-left: 12px;\n  vertical-align: middle;\n  background: rgba(107, 114, 128, 0.32);\n}\n\n.ps-stage__numeral-row::after {\n  content: \"\";\n  flex: 1;\n  height: 1px;\n  background: linear-gradient(\n    90deg,\n    rgba(107, 114, 128, 0.32) 0%,\n    rgba(107, 114, 128, 0) 100%\n  );\n}\n\n.ps-stage__headline {\n  margin: 0;\n  /* 字号微提一档，weight 提到 700，整段视觉重心彻底归于 headline */\n  font-size: clamp(34px, 4.8vw, 54px);\n  line-height: 1.06;\n  letter-spacing: -0.034em;\n  font-weight: 700;\n  color: var(--eak-text);\n}\n\n.ps-stage__lede {\n  margin: 0;\n  font-size: clamp(15px, 1.4vw, 17px);\n  line-height: 1.7;\n  color: var(--eak-text-secondary);\n}\n\n/* ============================\n   Stage · bullets + 行动（嵌在 copy 列里）\n   ----------------------------\n   bullets 重写：从\"小橙点 + 文本\"改成\n     ✓ 圆 chip（暖白底 + 极轻边）+ 文本\n   每条 bullet 自带视觉重量，跟 headline 形成节奏；\n   同时不抢戏，仍然让位给右侧的图。\n   ============================ */\n\n.ps-stage__bullets {\n  list-style: none;\n  margin: 6px 0 0;\n  padding: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  font-size: 14.5px;\n  line-height: 1.55;\n  color: var(--eak-text);\n}\n\n.ps-stage__bullets li {\n  display: flex;\n  gap: 12px;\n  align-items: flex-start;\n  padding: 10px 4px;\n  /* 用底部一条极淡灰线分隔，比 chip 卡片更克制、editorial 一点 */\n  border-bottom: 1px solid rgba(107, 114, 128, 0.14);\n}\n\n.ps-stage__bullets li:last-child {\n  border-bottom: 0;\n}\n\n.ps-stage__bullet-mark {\n  position: relative;\n  flex: 0 0 auto;\n  display: grid;\n  place-items: center;\n  width: 18px;\n  height: 18px;\n  margin-top: 2px;\n  border-radius: 999px;\n  background: var(--eak-primary-soft, #e7eeff);\n  border: 1px solid rgba(47, 84, 235, 0.28);\n  box-shadow: none;\n}\n\n/* 用 CSS 画 ✓ 勾，不用 SVG —— 减少 dom 节点 */\n.ps-stage__bullet-mark::after {\n  content: \"\";\n  width: 8px;\n  height: 4px;\n  margin-top: -2px;\n  border-left: 1.7px solid var(--eak-primary, #2f54eb);\n  border-bottom: 1.7px solid var(--eak-primary, #2f54eb);\n  transform: rotate(-45deg);\n}\n\n/* proof badge 重写：sentence case，更小，更克制。\n   作为静态证明标签展示，不承担跳转行为。 */\n.ps-stage__proof-link {\n  align-self: flex-start;\n  display: inline-flex;\n  align-items: center;\n  margin-top: 6px;\n  padding: 6px 10px;\n  font-family: var(--eak-font-family);\n  font-size: 12.5px;\n  font-weight: 600;\n  letter-spacing: -0.005em;\n  text-transform: none;\n  color: var(--eak-primary-active, #1f3fbb);\n  background: var(--eak-primary-soft, #e7eeff);\n  border: 1px solid rgba(47, 84, 235, 0.18);\n  border-radius: 4px;\n  text-decoration: none;\n}\n\n/* CTA 接入站点统一 primary button token —— 不再 mono caps 白底橙边，\n   sentence-case 的实心橙按钮，跟 Header / Hero / FinalCTA 同一种语言。 */\n.ps-stage__cta {\n  align-self: flex-start;\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  margin-top: 12px;\n  padding: 0 22px;\n  height: 46px;\n  font-family: var(--eak-font-family);\n  font-size: 14px;\n  font-weight: 700;\n  letter-spacing: -0.005em;\n  text-transform: none;\n  color: var(--eak-button-primary-text, #ffffff) !important;\n  background-color: var(--eak-button-primary-bg, #2f54eb);\n  background-image: none;\n  border: 0;\n  border-radius: 2px;\n  text-decoration: none;\n  box-shadow:\n    0 1px 0 rgba(255, 255, 255, 0.24) inset,\n    0 8px 22px -10px rgba(47, 84, 235, 0.55);\n  transition:\n    background-image 180ms var(--eak-ease, ease),\n    transform 120ms var(--eak-ease, ease),\n    box-shadow 180ms var(--eak-ease, ease);\n}\n\n.ps-stage__cta:hover {\n  color: var(--eak-button-primary-text, #ffffff) !important;\n  background-color: var(--eak-button-primary-bg, #2f54eb);\n  background-image: linear-gradient(\n    var(--eak-button-primary-overlay-hover),\n    var(--eak-button-primary-overlay-hover)\n  );\n  transform: translateY(-1px);\n  box-shadow:\n    0 1px 0 rgba(255, 255, 255, 0.24) inset,\n    0 12px 28px -10px rgba(47, 84, 235, 0.65);\n}\n\n.ps-stage__cta:active {\n  color: var(--eak-button-primary-text, #ffffff) !important;\n  background-color: var(--eak-button-primary-bg, #2f54eb);\n  background-image: linear-gradient(\n    var(--eak-button-primary-overlay-active),\n    var(--eak-button-primary-overlay-active)\n  );\n  transform: scale(0.99);\n}\n\n.ps-stage__cta svg {\n  margin-left: 4px;\n  color: inherit;\n  transition: transform 220ms var(--eak-ease, ease);\n}\n\n.ps-stage__cta:hover svg {\n  transform: translateX(4px);\n}\n\n.ps-stage__cta svg {\n  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.ps-stage__cta:hover svg {\n  transform: translateX(4px);\n}\n\n/* ============================\n   Stage · 主视觉\n   ============================ */\n\n.ps-stage__art {\n  position: relative;\n  display: flex;\n  flex-direction: column;\n  align-items: stretch;\n  gap: 12px;\n}\n\n.ps-stage__art-frame {\n  position: relative;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: clamp(20px, 3vw, 36px);\n  min-height: clamp(320px, 50vh, 480px);\n  /* 暖白玻璃（eak §3.4 standard panel）—— 跟整站 console-preview /\n     spec-card / module-card-v3 同一种 surface 语言，不再是冷感 #fff。\n     上沿一条极淡的橙色 hairline 跟 brand 呼应。 */\n  background:\n    linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.86) 100%);\n  border: 1px solid rgba(209, 209, 214, 0.42);\n  border-radius: 18px;\n  box-shadow:\n    0 1px 0 rgba(255, 255, 255, 0.7) inset,\n    0 20px 48px -28px rgba(47, 84, 235, 0.18);\n  overflow: hidden;\n}\n\n/* 顶部一条 1px 橙色发光线 —— 跟 console-preview 同一笔，\n   把三个 stage 的 frame 钉在 brand 上。 */\n.ps-stage__art-frame::after {\n  content: \"\";\n  position: absolute;\n  top: 0;\n  right: 16%;\n  left: 16%;\n  height: 1px;\n  background: linear-gradient(\n    90deg,\n    transparent 0%,\n    rgba(47, 84, 235, 0.5) 50%,\n    transparent 100%\n  );\n  filter: drop-shadow(0 0 6px rgba(47, 84, 235, 0.38));\n  pointer-events: none;\n}\n\n/* 旧版 stage-1 override（透明无边框）已移除 —— 三个 stage 共享同一个\n   warm-glass frame，section 不再像三个不同的设计。 */\n\n.ps-illustration {\n  position: relative;\n  width: 100%;\n  height: auto;\n  max-height: 100%;\n  display: block;\n  z-index: 1;\n}\n\n.ps-illustration--gumem {\n  width: 100%;\n  margin: 0 auto;\n}\n\n.ps-stage__art-label {\n  align-self: flex-end;\n  font-family: var(--eak-font-mono, monospace);\n  font-size: 10.5px;\n  font-weight: 600;\n  letter-spacing: 0.16em;\n  text-transform: uppercase;\n  color: rgba(28, 28, 30, 0.62);\n}\n\n/* ============================\n   Foundation strip\n   ============================ */\n\n.ps-foundation {\n  position: relative;\n  padding: clamp(30px, 5vh, 56px) 0 clamp(56px, 10vh, 110px);\n  background: transparent;\n  border: 0;\n}\n\n.ps-foundation__inner {\n  position: relative;\n  display: flex;\n  align-items: center;\n  gap: 18px;\n  flex-wrap: wrap;\n  justify-content: space-between;\n  max-width: 1100px;\n  margin: 0 auto;\n  padding: 20px 28px;\n  background: transparent;\n  border: 0;\n  border-radius: 0;\n  box-shadow: none;\n  overflow: hidden;\n}\n\n.ps-foundation__inner::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  background: transparent;\n  pointer-events: none;\n}\n\n.ps-foundation__wordmark {\n  position: relative;\n  font-family: var(--eak-font-mono, monospace);\n  font-size: 14px;\n  font-weight: 600;\n  color: var(--eak-primary, #2f54eb);\n  letter-spacing: 0.04em;\n  padding: 6px 12px;\n  background: white;\n  border: 1px solid rgba(47, 84, 235, 0.32);\n  border-radius: 2px;\n  white-space: nowrap;\n}\n\n.ps-foundation__pulse {\n  position: relative;\n  flex: 1;\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 80px;\n}\n\n.ps-foundation__pulse-dot {\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  background: var(--eak-primary, #2f54eb);\n  box-shadow: 0 0 0 3px rgba(47, 84, 235, 0.18);\n  animation: ps-foundation-pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;\n  flex-shrink: 0;\n}\n\n.ps-foundation__pulse-line {\n  flex: 1;\n  height: 1px;\n  background: linear-gradient(90deg, rgba(47, 84, 235, 0.5) 0%, rgba(47, 84, 235, 0.16) 50%, rgba(47, 84, 235, 0.5) 100%);\n  background-size: 200% 100%;\n  animation: ps-foundation-flow 4s linear infinite;\n}\n\n@keyframes ps-foundation-pulse {\n  0%, 100% { transform: scale(1); box-shadow: 0 0 0 3px rgba(47, 84, 235, 0.18); }\n  50% { transform: scale(1.2); box-shadow: 0 0 0 6px rgba(47, 84, 235, 0.06); }\n}\n\n@keyframes ps-foundation-flow {\n  0% { background-position: 200% 0; }\n  100% { background-position: -200% 0; }\n}\n\n.ps-foundation__features {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  gap: 10px;\n  font-family: var(--eak-font-mono, monospace);\n  font-size: 11px;\n  font-weight: 600;\n  letter-spacing: 0.1em;\n  text-transform: uppercase;\n  color: rgba(28, 28, 30, 0.82);\n  white-space: nowrap;\n}\n\n.ps-foundation__sep {\n  color: rgba(47, 84, 235, 0.65);\n  font-weight: 600;\n}\n\n.ps-foundation__caption {\n  margin: 16px auto 0;\n  max-width: 720px;\n  text-align: center;\n  font-size: 13px;\n  font-style: italic;\n  color: rgba(107, 114, 128, 0.85);\n}\n\n/* ============================\n   Responsive\n   ============================ */\n\n@media (max-width: 920px) {\n  .ps-stage {\n    min-height: auto;\n    padding: 48px 0;\n  }\n  .ps-stage__grid {\n    grid-template-columns: 1fr;\n    gap: 32px;\n  }\n  /* 镜像在窄屏失效：copy 永远在上，art 永远在下 */\n  .ps-stage--reverse .ps-stage__copy { order: 1; }\n  .ps-stage--reverse .ps-stage__art { order: 2; }\n  .ps-stage__art-frame {\n    min-height: 280px;\n    padding: 18px;\n  }\n  .ps-foundation__inner {\n    flex-direction: column;\n    align-items: stretch;\n    text-align: center;\n  }\n  .ps-foundation__features {\n    justify-content: center;\n    flex-wrap: wrap;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .ps-foundation__pulse-dot,\n  .ps-foundation__pulse-line {\n    animation: none !important;\n  }\n}\n"])</script><script>self.__next_f.push([1,"20:[\"$\",\"div\",null,{\"className\":\"primitives-showcase\",\"children\":[[\"$\",\"style\",null,{\"children\":\"$2b\"}],\"$L2c\",\"$L2d\",\"$L2e\",\"$L2f\",\"$L30\"]}]\n31:T1238,"])</script><script>self.__next_f.push([1,"\n.mission-v1 {\n  position: relative;\n  padding: clamp(72px, 10vh, 180px) 0 clamp(72px, 10vh, 180px);\n  background: transparent;\n  overflow: hidden;\n}\n\n/* 顶部 + 底部各一根浅橙色横线，给章节一个明确的\"开始 / 结束\" */\n.mission-v1::before,\n.mission-v1::after {\n  content: \"\";\n  position: absolute;\n  left: 50%;\n  transform: translateX(-50%);\n  width: min(560px, 50%);\n  height: 1px;\n  background: linear-gradient(\n    90deg,\n    transparent 0%,\n    rgba(47, 84, 235, 0.42) 50%,\n    transparent 100%\n  );\n  pointer-events: none;\n}\n\n.mission-v1::before { top: 0; }\n.mission-v1::after { bottom: 0; }\n\n.mission-v1__container {\n  position: relative;\n  max-width: 1180px;\n  margin: 0 auto;\n  padding: 0 32px;\n}\n\n.mission-v1__layout {\n  display: grid;\n  grid-template-columns: minmax(0, 0.92fr) minmax(360px, 1.08fr);\n  gap: clamp(36px, 6vw, 86px);\n  align-items: center;\n}\n\n.mission-v1__copy {\n  min-width: 0;\n}\n\n.mission-v1__media {\n  display: flex;\n  flex-direction: column;\n  gap: 18px;\n  min-width: 0;\n}\n\n.mission-v1__gallery {\n  display: flex;\n  gap: 16px;\n  overflow-x: auto;\n  overscroll-behavior-x: contain;\n  scroll-snap-type: x mandatory;\n  scroll-padding: 0;\n  padding: 0 4px 14px;\n  margin: 0 -4px;\n  -webkit-overflow-scrolling: touch;\n}\n\n.mission-v1__gallery::-webkit-scrollbar {\n  height: 6px;\n}\n\n.mission-v1__gallery::-webkit-scrollbar-track {\n  background: transparent;\n  border-radius: 999px;\n}\n\n.mission-v1__gallery::-webkit-scrollbar-thumb {\n  background: rgba(47, 84, 235, 0.42);\n  border-radius: 999px;\n}\n\n/* —— Eyebrow —— */\n.mission-v1__eyebrow {\n  display: inline-flex;\n  align-items: center;\n  gap: 14px;\n  margin: 0 0 36px;\n  font-family: var(--eak-font-mono, monospace);\n  font-size: 11px;\n  font-weight: 600;\n  letter-spacing: 0.22em;\n  text-transform: uppercase;\n  color: rgba(28, 28, 30, 0.72);\n}\n\n.mission-v1__rule {\n  display: inline-block;\n  width: 36px;\n  height: 1px;\n  background: var(--eak-primary, #2f54eb);\n}\n\n.mission-v1__eyebrow-text {\n  white-space: nowrap;\n}\n\n/* —— 引文大字 —— */\n.mission-v1__quote {\n  position: relative;\n  margin: 0 0 56px;\n  font-family: var(--eak-font-display, var(--eak-font-sans, serif));\n  font-size: clamp(38px, 5.4vw, 72px);\n  line-height: 1.04;\n  letter-spacing: -0.035em;\n  font-weight: 600;\n  color: var(--eak-text);\n}\n\n.mission-v1__quote-accent {\n  font-style: italic;\n  color: var(--eak-primary, #2f54eb);\n  font-weight: 600;\n  letter-spacing: -0.04em;\n}\n\n/* —— 副段落 —— */\n.mission-v1__body {\n  max-width: 620px;\n  margin: 0;\n  padding-left: clamp(0px, 4vw, 56px);\n  border-left: 2px solid rgba(47, 84, 235, 0.32);\n}\n\n.mission-v1__image {\n  position: relative;\n  flex: 0 0 min(100%, 620px);\n  scroll-snap-align: start;\n  margin: 0;\n  aspect-ratio: 16 / 9;\n  min-height: 280px;\n  overflow: hidden;\n  border-radius: 4px;\n  border: 1px solid rgba(47, 84, 235, 0.18);\n  background: rgba(28, 28, 30, 0.08);\n  box-shadow:\n    0 1px 0 rgba(255, 255, 255, 0.7) inset,\n    0 28px 70px -42px rgba(28, 28, 30, 0.48);\n}\n\n.mission-v1__image img {\n  width: 100%;\n  height: 100%;\n  display: block;\n  object-fit: cover;\n}\n\n.mission-v1__image--portrait img {\n  object-position: center 28%;\n}\n\n.mission-v1__image-note {\n  margin: 0;\n  max-width: 560px;\n  padding-left: 18px;\n  border-left: 2px solid rgba(47, 84, 235, 0.28);\n  color: var(--eak-text-secondary);\n  font-size: clamp(14px, 1.25vw, 16px);\n  line-height: 1.62;\n  letter-spacing: -0.004em;\n}\n\n.mission-v1__image-note strong {\n  color: var(--eak-text);\n  font-weight: 600;\n}\n\n.mission-v1__body p {\n  margin: 0 0 22px;\n  font-size: clamp(16px, 1.55vw, 19px);\n  line-height: 1.7;\n  color: var(--eak-text-secondary);\n  letter-spacing: -0.005em;\n}\n\n.mission-v1__body p:last-child {\n  margin-bottom: 0;\n}\n\n.mission-v1__body strong {\n  color: var(--eak-text);\n  font-weight: 600;\n  letter-spacing: -0.012em;\n}\n\n.mission-v1__signature {\n  position: relative;\n  margin-top: 28px !important;\n  padding-top: 18px;\n  font-family: var(--eak-font-display, var(--eak-font-sans, serif));\n  font-style: italic;\n  font-weight: 500;\n  font-size: clamp(16px, 1.6vw, 20px) !important;\n  color: var(--eak-text) !important;\n  border-top: 1px dashed rgba(47, 84, 235, 0.28);\n  display: inline-block;\n}\n\n.mission-v1__sig-line {\n  display: inline-block;\n  width: 28px;\n  height: 1px;\n  background: var(--eak-primary, #2f54eb);\n  margin-right: 12px;\n  vertical-align: middle;\n}\n\n@media (max-width: 720px) {\n  .mission-v1 {\n    padding: 72px 0;\n  }\n  .mission-v1__layout {\n    grid-template-columns: 1fr;\n    gap: 36px;\n  }\n  .mission-v1__body {\n    padding-left: 18px;\n  }\n  .mission-v1__image {\n    min-height: 210px;\n  }\n}\n"])</script><script>self.__next_f.push([1,"21:[\"$\",\"section\",null,{\"className\":\"mission-v1\",\"aria-labelledby\":\"mission-title\",\"children\":[[\"$\",\"style\",null,{\"children\":\"$31\"}],\"$L32\"]}]\n22:[\"$\",\"$L33\",null,{}]\n23:[\"$\",\"script\",\"script-0\",{\"src\":\"https://cdn.eazo.ai/eak/website/0.1.51/_next/static/chunks/0l3n-i.bmjaoe.js\",\"async\":true,\"nonce\":\"$undefined\"}]\n24:[\"$\",\"$L34\",null,{\"children\":[\"$\",\"$28\",null,{\"name\":\"Next.MetadataOutlet\",\"children\":\"$@35\"}]}]\n"])</script><script>self.__next_f.push([1,"2c:[\"$\",\"section\",null,{\"id\":\"primitives\",\"className\":\"ps-intro\",\"aria-labelledby\":\"ps-intro-title\",\"children\":[\"$\",\"div\",null,{\"className\":\"ps-container ps-container--intro\",\"children\":[\"$\",\"div\",null,{\"className\":\"ps-intro__grid\",\"children\":[[\"$\",\"div\",null,{\"className\":\"ps-intro__copy\",\"children\":[[\"$\",\"p\",null,{\"className\":\"ps-eyebrow\",\"data-reveal\":true,\"children\":[[\"$\",\"span\",null,{\"className\":\"ps-eyebrow-dot\",\"aria-hidden\":\"true\"}],[\"$\",\"span\",null,{\"className\":\"ps-eyebrow-text\",\"children\":\" Managed agent infrastructure\"}]]}],[\"$\",\"h2\",null,{\"id\":\"ps-intro-title\",\"className\":\"ps-intro__title\",\"data-reveal\":true,\"data-reveal-delay\":\"1\",\"children\":[\"The infrastructure layer\",\" \",[\"$\",\"em\",null,{\"className\":\"ps-accent\",\"children\":\"between models and the real world.\"}]]}],[\"$\",\"p\",null,{\"className\":\"ps-intro__lede\",\"data-reveal\":true,\"data-reveal-delay\":\"2\",\"children\":\"Identity, memory, and web action — hosted, governed, and replayable as one managed runtime.\"}]]}],[\"$\",\"div\",null,{\"className\":\"ps-intro__diagram\",\"data-reveal\":true,\"data-reveal-delay\":\"3\",\"children\":[\"$\",\"svg\",null,{\"className\":\"ps-agentic-diagram\",\"viewBox\":\"70 0 850 520\",\"role\":\"img\",\"aria-label\":\"EAK managed agent infrastructure stack: AI Models at the base, web and computer interfaces above, EAK Runtime layer (Identity, Memory, Action) in the middle, and Applications on top\",\"children\":[[\"$\",\"defs\",null,{\"children\":[[\"$\",\"linearGradient\",null,{\"id\":\"agenticBase\",\"x1\":\"0\",\"y1\":\"0\",\"x2\":\"1\",\"y2\":\"1\",\"children\":[[\"$\",\"stop\",null,{\"offset\":\"0%\",\"stopColor\":\"rgba(28, 28, 30,0.9)\"}],[\"$\",\"stop\",null,{\"offset\":\"100%\",\"stopColor\":\"rgba(28, 28, 30,0.55)\"}]]}],[\"$\",\"linearGradient\",null,{\"id\":\"agenticApp\",\"x1\":\"0\",\"y1\":\"0\",\"x2\":\"1\",\"y2\":\"1\",\"children\":[[\"$\",\"stop\",null,{\"offset\":\"0%\",\"stopColor\":\"rgba(255,255,255,0.96)\"}],[\"$\",\"stop\",null,{\"offset\":\"100%\",\"stopColor\":\"rgba(255, 255, 255,0.86)\"}]]}],[\"$\",\"linearGradient\",null,{\"id\":\"agenticRuntime\",\"x1\":\"0\",\"y1\":\"0\",\"x2\":\"1\",\"y2\":\"1\",\"children\":[[\"$\",\"stop\",null,{\"offset\":\"0%\",\"stopColor\":\"rgba(47, 84, 235,0.9)\"}],[\"$\",\"stop\",null,{\"offset\":\"100%\",\"stopColor\":\"rgba(47, 84, 235,0.42)\"}]]}],[\"$\",\"linearGradient\",null,{\"id\":\"agenticModel\",\"x1\":\"0\",\"y1\":\"0\",\"x2\":\"1\",\"y2\":\"1\",\"children\":[[\"$\",\"stop\",null,{\"offset\":\"0%\",\"stopColor\":\"rgba(231, 238, 255,0.9)\"}],[\"$\",\"stop\",null,{\"offset\":\"100%\",\"stopColor\":\"rgba(255,255,255,0.52)\"}]]}],[\"$\",\"filter\",null,{\"id\":\"agenticCardShadow\",\"x\":\"-30%\",\"y\":\"-30%\",\"width\":\"160%\",\"height\":\"180%\",\"children\":[\"$\",\"feDropShadow\",null,{\"dx\":\"0\",\"dy\":\"28\",\"stdDeviation\":\"24\",\"floodColor\":\"rgba(28, 28, 30,0.18)\"}]}],[\"$\",\"filter\",null,{\"id\":\"agenticOrangeGlow\",\"x\":\"-30%\",\"y\":\"-30%\",\"width\":\"160%\",\"height\":\"180%\",\"children\":[\"$\",\"feDropShadow\",null,{\"dx\":\"0\",\"dy\":\"18\",\"stdDeviation\":\"18\",\"floodColor\":\"rgba(47, 84, 235,0.24)\"}]}]]}],[\"$\",\"g\",null,{\"className\":\"ps-agentic-stack\",\"filter\":\"url(#agenticCardShadow)\",\"children\":[[\"$\",\"path\",null,{\"className\":\"ps-agentic-stack__model\",\"d\":\"M 202 340 L 505 398 L 632 314 L 330 258 Z\",\"fill\":\"url(#agenticBase)\"}],[\"$\",\"path\",null,{\"className\":\"ps-agentic-stack__web\",\"d\":\"M 184 302 L 498 364 L 662 256 L 350 196 Z\",\"fill\":\"rgba(255,255,255,0.72)\",\"stroke\":\"rgba(107, 114, 128,0.16)\"}],[\"$\",\"path\",null,{\"className\":\"ps-agentic-stack__runtime\",\"d\":\"M 150 222 L 508 290 L 660 190 L 302 124 Z\",\"fill\":\"url(#agenticRuntime)\",\"filter\":\"url(#agenticOrangeGlow)\"}],[\"$\",\"path\",null,{\"className\":\"ps-agentic-stack__app\",\"d\":\"M 236 126 L 510 178 L 622 104 L 348 54 Z\",\"fill\":\"url(#agenticApp)\",\"stroke\":\"rgba(107, 114, 128,0.18)\"}]]}],[\"$\",\"g\",null,{\"className\":\"ps-agentic-model-card\",\"transform\":\"translate(326 74) rotate(9)\",\"children\":[[\"$\",\"rect\",null,{\"x\":\"-72\",\"y\":\"-24\",\"width\":\"144\",\"height\":\"48\",\"rx\":\"4\",\"fill\":\"rgba(255,255,255,0.86)\",\"stroke\":\"rgba(47, 84, 235,0.2)\"}],[\"$\",\"circle\",null,{\"cx\":\"-44\",\"cy\":\"0\",\"r\":\"8\",\"fill\":\"#2f54eb\",\"opacity\":\"0.9\"}],[\"$\",\"text\",null,{\"x\":\"16\",\"y\":\"5\",\"textAnchor\":\"middle\",\"children\":\"Applications\"}]]}],[\"$\",\"g\",null,{\"className\":\"ps-agentic-app-ui\",\"transform\":\"translate(250 136) rotate(9)\",\"children\":[[\"$\",\"rect\",null,{\"x\":\"-90\",\"y\":\"-52\",\"width\":\"180\",\"height\":\"104\",\"rx\":\"4\",\"fill\":\"rgba(255,255,255,0.84)\",\"stroke\":\"rgba(107, 114, 128,0.14)\"}],[\"$\",\"rect\",null,{\"x\":\"-64\",\"y\":\"-28\",\"width\":\"128\",\"height\":\"13\",\"rx\":\"6.5\",\"fill\":\"rgba(107, 114, 128,0.14)\"}],[\"$\",\"rect\",null,{\"x\":\"-64\",\"y\":\"-4\",\"width\":\"128\",\"height\":\"13\",\"rx\":\"6.5\",\"fill\":\"rgba(107, 114, 128,0.1)\"}],[\"$\",\"rect\",null,{\"x\":\"-64\",\"y\":\"22\",\"width\":\"72\",\"height\":\"18\",\"rx\":\"2\",\"fill\":\"#2f54eb\",\"opacity\":\"0.88\"}],[\"$\",\"circle\",null,{\"cx\":\"48\",\"cy\":\"31\",\"r\":\"5\",\"fill\":\"rgba(47, 84, 235,0.22)\"}]]}],[\"$\",\"g\",null,{\"className\":\"ps-agentic-runtime-chips\",\"transform\":\"translate(394 218) rotate(9)\",\"children\":[\"$L36\",\"$L37\",\"$L38\"]}],\"$L39\",\"$L3a\",\"$L3b\",\"$L3c\",\"$L3d\"]}]}]]}]}]}]\n"])</script><script>self.__next_f.push([1,"2d:[\"$\",\"section\",null,{\"className\":\"ps-stage ps-stage--1\",\"aria-labelledby\":\"ps-stage-genauth-title\",\"children\":[\"$\",\"div\",null,{\"className\":\"ps-container\",\"children\":[\"$\",\"div\",null,{\"className\":\"ps-stage__grid\",\"children\":[[\"$\",\"div\",null,{\"className\":\"ps-stage__copy\",\"children\":[[\"$\",\"div\",null,{\"className\":\"ps-stage__numeral-row\",\"data-reveal\":true,\"children\":[[\"$\",\"span\",null,{\"className\":\"ps-stage__numeral\",\"aria-hidden\":\"true\",\"children\":\"01\"}],[\"$\",\"span\",null,{\"className\":\"ps-stage__layer-tag\",\"children\":\"Identity\"}]]}],[\"$\",\"h3\",null,{\"id\":\"ps-stage-genauth-title\",\"className\":\"ps-stage__headline\",\"data-reveal\":true,\"data-reveal-delay\":\"1\",\"children\":[\"Give every agent\",[\"$\",\"br\",null,{}],\"a real identity\"]}],[\"$\",\"p\",null,{\"className\":\"ps-stage__lede\",\"data-reveal\":true,\"data-reveal-delay\":\"2\",\"children\":\"GenAuth gives each agent scoped, revocable credentials — enforced at the gateway and logged end to end\"}],[\"$\",\"ul\",null,{\"className\":\"ps-stage__bullets\",\"role\":\"list\",\"data-reveal\":true,\"data-reveal-delay\":\"3\",\"children\":[[\"$\",\"li\",\"No borrowed user tokens\",{\"children\":[[\"$\",\"span\",null,{\"className\":\"ps-stage__bullet-mark\",\"aria-hidden\":\"true\"}],[\"$\",\"span\",null,{\"children\":\"No borrowed user tokens\"}]]}],[\"$\",\"li\",\"Policy checks before tools run\",{\"children\":[[\"$\",\"span\",null,{\"className\":\"ps-stage__bullet-mark\",\"aria-hidden\":\"true\"}],[\"$\",\"span\",null,{\"children\":\"Policy checks before tools run\"}]]}],[\"$\",\"li\",\"Audit logs for every delegation\",{\"children\":[[\"$\",\"span\",null,{\"className\":\"ps-stage__bullet-mark\",\"aria-hidden\":\"true\"}],[\"$\",\"span\",null,{\"children\":\"Audit logs for every delegation\"}]]}]]}],\"$undefined\",false]}],[\"$\",\"div\",null,{\"className\":\"ps-stage__art\",\"aria-hidden\":\"true\",\"data-reveal\":\"zoom\",\"data-reveal-delay\":\"2\",\"children\":[[\"$\",\"div\",null,{\"className\":\"ps-stage__art-frame\",\"children\":[\"$\",\"svg\",null,{\"viewBox\":\"0 0 540 260\",\"role\":\"presentation\",\"className\":\"ps-illustration ps-illustration--genauth\",\"children\":[[\"$\",\"defs\",null,{\"children\":[[\"$\",\"marker\",null,{\"id\":\"genauth-arrow\",\"markerWidth\":\"5\",\"markerHeight\":\"5\",\"refX\":\"4.5\",\"refY\":\"2.5\",\"orient\":\"auto\",\"children\":[\"$\",\"path\",null,{\"d\":\"M 0 0 L 5 2.5 L 0 5 Z\",\"fill\":\"#2f54eb\"}]}],[\"$\",\"radialGradient\",null,{\"id\":\"genauth-hub-glow\",\"cx\":\"50%\",\"cy\":\"50%\",\"r\":\"50%\",\"children\":[[\"$\",\"stop\",null,{\"offset\":\"0%\",\"stopColor\":\"rgba(47, 84, 235,0.2)\"}],[\"$\",\"stop\",null,{\"offset\":\"72%\",\"stopColor\":\"rgba(47, 84, 235,0.04)\"}],[\"$\",\"stop\",null,{\"offset\":\"100%\",\"stopColor\":\"rgba(47, 84, 235,0)\"}]]}]]}],[\"$\",\"g\",null,{\"transform\":\"translate(20 126)\",\"children\":[[\"$\",\"circle\",null,{\"cx\":\"0\",\"cy\":\"-20\",\"r\":\"15\",\"fill\":\"rgba(231, 238, 255,0.92)\",\"stroke\":\"#2f54eb\",\"strokeWidth\":\"2.1\"}],[\"$\",\"path\",null,{\"d\":\"M -18 28 C -18 -9, 18 -9, 18 28\",\"fill\":\"rgba(231, 238, 255,0.72)\",\"stroke\":\"#2f54eb\",\"strokeWidth\":\"2.1\",\"strokeLinecap\":\"round\"}],[\"$\",\"text\",null,{\"x\":\"0\",\"y\":\"48\",\"textAnchor\":\"middle\",\"fontSize\":\"11\",\"fontFamily\":\"var(--eak-font-mono, monospace)\",\"fontWeight\":\"800\",\"fill\":\"rgba(28, 28, 30,0.76)\",\"letterSpacing\":\"0.12em\",\"children\":\"HUMAN\"}]]}],[\"$\",\"g\",null,{\"transform\":\"translate(126 126)\",\"children\":[[\"$\",\"rect\",null,{\"x\":\"-66\",\"y\":\"-66\",\"width\":\"128\",\"height\":\"122\",\"rx\":\"4\",\"fill\":\"rgba(255,255,255,0.78)\",\"stroke\":\"rgba(47, 84, 235,0.32)\",\"strokeWidth\":\"1.4\"}],[\"$\",\"text\",null,{\"x\":\"0\",\"y\":\"-42\",\"textAnchor\":\"middle\",\"fontSize\":\"11.5\",\"fontFamily\":\"var(--eak-font-mono, monospace)\",\"fontWeight\":\"800\",\"fill\":\"#2f54eb\",\"letterSpacing\":\"0.1em\",\"children\":\"OAUTH\"}],[\"$\",\"text\",null,{\"x\":\"0\",\"y\":\"-16\",\"textAnchor\":\"middle\",\"fontSize\":\"10\",\"fontFamily\":\"var(--eak-font-mono, monospace)\",\"fontWeight\":\"750\",\"fill\":\"rgba(28, 28, 30,0.72)\",\"letterSpacing\":\"0.07em\",\"children\":\"OIDC\"}],[[\"$\",\"g\",\"gmail\",{\"transform\":\"translate(0 0)\",\"children\":[[\"$\",\"rect\",null,{\"x\":\"-30\",\"y\":\"-9\",\"width\":\"86\",\"height\":\"18\",\"rx\":\"2\",\"fill\":\"rgba(47, 84, 235,0.08)\"}],[\"$\",\"circle\",null,{\"cx\":\"-20\",\"cy\":\"0\",\"r\":\"3.4\",\"fill\":\"#2f54eb\"}],[\"$\",\"text\",null,{\"x\":\"16\",\"y\":\"4\",\"textAnchor\":\"middle\",\"fontSize\":\"7.5\",\"fontFamily\":\"var(--eak-font-mono, monospace)\",\"fontWeight\":\"650\",\"fill\":\"rgba(28, 28, 30,0.72)\",\"children\":\"gmail\"}]]}],[\"$\",\"g\",\"calendar\",{\"transform\":\"translate(0 21)\",\"children\":[[\"$\",\"rect\",null,{\"x\":\"-30\",\"y\":\"-9\",\"width\":\"86\",\"height\":\"18\",\"rx\":\"2\",\"fill\":\"rgba(47, 84, 235,0.08)\"}],[\"$\",\"circle\",null,{\"cx\":\"-20\",\"cy\":\"0\",\"r\":\"3.4\",\"fill\":\"#2f54eb\"}],[\"$\",\"text\",null,{\"x\":\"16\",\"y\":\"4\",\"textAnchor\":\"middle\",\"fontSize\":\"7.5\",\"fontFamily\":\"var(--eak-font-mono, monospace)\",\"fontWeight\":\"650\",\"fill\":\"rgba(28, 28, 30,0.72)\",\"children\":\"calendar\"}]]}],[\"$\",\"g\",\"drive\",{\"transform\":\"translate(0 42)\",\"children\":[[\"$\",\"rect\",null,{\"x\":\"-30\",\"y\":\"-9\",\"width\":\"86\",\"height\":\"18\",\"rx\":\"2\",\"fill\":\"rgba(47, 84, 235,0.08)\"}],\"$L3e\",\"$L3f\"]}]]]}],\"$L40\",\"$L41\",[\"$L42\",\"$L43\",\"$L44\"],\"$L45\"]}]}],\"$L46\"]}]]}]}]}]\n"])</script><script>self.__next_f.push([1,"2e:[\"$\",\"section\",null,{\"className\":\"ps-stage ps-stage--2 ps-stage--reverse\",\"aria-labelledby\":\"ps-stage-gumem-title\",\"children\":[\"$\",\"div\",null,{\"className\":\"ps-container\",\"children\":[\"$\",\"div\",null,{\"className\":\"ps-stage__grid\",\"children\":[[\"$\",\"div\",null,{\"className\":\"ps-stage__copy\",\"children\":[[\"$\",\"div\",null,{\"className\":\"ps-stage__numeral-row\",\"data-reveal\":true,\"children\":[[\"$\",\"span\",null,{\"className\":\"ps-stage__numeral\",\"aria-hidden\":\"true\",\"children\":\"02\"}],[\"$\",\"span\",null,{\"className\":\"ps-stage__layer-tag\",\"children\":\"Memory\"}]]}],[\"$\",\"h3\",null,{\"id\":\"ps-stage-gumem-title\",\"className\":\"ps-stage__headline\",\"data-reveal\":true,\"data-reveal-delay\":\"1\",\"children\":[\"A managed memory layer\",[\"$\",\"br\",null,{}],[\"$\",\"em\",null,{\"className\":\"ps-accent\",\"children\":\"your agent can trust.\"}]]}],[\"$\",\"p\",null,{\"className\":\"ps-stage__lede\",\"data-reveal\":true,\"data-reveal-delay\":\"2\",\"children\":\"GUMem gives agents reliable memory across sessions. It persists conversations, behavior, and profiles, then recalls only the context each task needs.\"}],[\"$\",\"ul\",null,{\"className\":\"ps-stage__bullets\",\"role\":\"list\",\"data-reveal\":true,\"data-reveal-delay\":\"3\",\"children\":[[\"$\",\"li\",\"Persistent storage for durable agent context.\",{\"children\":[[\"$\",\"span\",null,{\"className\":\"ps-stage__bullet-mark\",\"aria-hidden\":\"true\"}],[\"$\",\"span\",null,{\"children\":\"Persistent storage for durable agent context.\"}]]}],[\"$\",\"li\",\"Hybrid vector + graph memory storage.\",{\"children\":[[\"$\",\"span\",null,{\"className\":\"ps-stage__bullet-mark\",\"aria-hidden\":\"true\"}],[\"$\",\"span\",null,{\"children\":\"Hybrid vector + graph memory storage.\"}]]}],[\"$\",\"li\",\"Task-scoped recall, not noisy chat history.\",{\"children\":[[\"$\",\"span\",null,{\"className\":\"ps-stage__bullet-mark\",\"aria-hidden\":\"true\"}],[\"$\",\"span\",null,{\"children\":\"Task-scoped recall, not noisy chat history.\"}]]}]]}],[\"$\",\"span\",null,{\"className\":\"ps-stage__proof-link\",\"data-reveal\":true,\"data-reveal-delay\":\"4\",\"children\":\"SOTA on LoCoMo 92.9%\"}],false]}],[\"$\",\"div\",null,{\"className\":\"ps-stage__art\",\"aria-hidden\":\"true\",\"data-reveal\":\"zoom\",\"data-reveal-delay\":\"2\",\"children\":[[\"$\",\"div\",null,{\"className\":\"ps-stage__art-frame\",\"children\":[\"$\",\"svg\",null,{\"viewBox\":\"0 0 360 340\",\"role\":\"presentation\",\"className\":\"ps-illustration ps-illustration--gumem\",\"children\":[[\"$\",\"defs\",null,{\"children\":[[\"$\",\"marker\",null,{\"id\":\"gumem-arrow\",\"markerWidth\":\"5\",\"markerHeight\":\"5\",\"refX\":\"4.5\",\"refY\":\"2.5\",\"orient\":\"auto\",\"children\":[\"$\",\"path\",null,{\"d\":\"M 0 0 L 5 2.5 L 0 5 Z\",\"fill\":\"#2f54eb\"}]}],[\"$\",\"radialGradient\",null,{\"id\":\"gumem-glow\",\"cx\":\"50%\",\"cy\":\"50%\",\"r\":\"50%\",\"children\":[[\"$\",\"stop\",null,{\"offset\":\"0%\",\"stopColor\":\"rgba(47, 84, 235,0.14)\"}],[\"$\",\"stop\",null,{\"offset\":\"60%\",\"stopColor\":\"rgba(47, 84, 235,0.04)\"}],[\"$\",\"stop\",null,{\"offset\":\"100%\",\"stopColor\":\"rgba(47, 84, 235,0)\"}]]}],[\"$\",\"linearGradient\",null,{\"id\":\"gumem-core\",\"x1\":\"0\",\"y1\":\"0\",\"x2\":\"0\",\"y2\":\"1\",\"children\":[[\"$\",\"stop\",null,{\"offset\":\"0%\",\"stopColor\":\"rgba(255,255,255,0.98)\"}],[\"$\",\"stop\",null,{\"offset\":\"100%\",\"stopColor\":\"rgba(231, 238, 255,0.9)\"}]]}]]}],[\"$\",\"circle\",null,{\"cx\":\"180\",\"cy\":\"170\",\"r\":\"135\",\"fill\":\"url(#gumem-glow)\"}],[\"$\",\"text\",null,{\"x\":\"180\",\"y\":\"95\",\"textAnchor\":\"middle\",\"fontSize\":\"11\",\"fontFamily\":\"var(--eak-font-mono, monospace)\",\"fontWeight\":\"850\",\"fill\":\"#1f3fbb\",\"letterSpacing\":\"0.18em\",\"children\":\"GUMEM\"}],[\"$\",\"g\",null,{\"transform\":\"translate(180 170)\",\"children\":[[\"$\",\"circle\",null,{\"cx\":\"0\",\"cy\":\"0\",\"r\":\"66\",\"fill\":\"url(#gumem-core)\",\"stroke\":\"rgba(47, 84, 235,0.34)\",\"strokeWidth\":\"1.6\"}],[\"$\",\"g\",null,{\"stroke\":\"rgba(47, 84, 235,0.32)\",\"strokeWidth\":\"1.4\",\"strokeLinecap\":\"round\",\"children\":[[\"$\",\"line\",\"edge-0-1\",{\"x1\":0,\"y1\":-37,\"x2\":-41,\"y2\":0}],[\"$\",\"line\",\"edge-0-2\",{\"x1\":0,\"y1\":-37,\"x2\":41,\"y2\":0}],[\"$\",\"line\",\"edge-1-3\",{\"x1\":-41,\"y1\":0,\"x2\":0,\"y2\":37}],[\"$\",\"line\",\"edge-2-3\",{\"x1\":41,\"y1\":0,\"x2\":0,\"y2\":37}]]}],[[\"$\",\"g\",\"User\",{\"children\":[[\"$\",\"circle\",null,{\"cx\":0,\"cy\":-37,\"r\":\"19\",\"fill\":\"#2f54eb\",\"stroke\":\"#2f54eb\",\"strokeWidth\":\"1.5\"}],[\"$\",\"text\",null,{\"x\":0,\"y\":-34.4,\"textAnchor\":\"middle\",\"fontSize\":\"7.5\",\"fontFamily\":\"var(--eak-font-mono, monospace)\",\"fontWeight\":\"700\",\"letterSpacing\":\"0.01em\",\"fill\":\"#ffffff\",\"children\":\"User\"}]]}],[\"$\",\"g\",\"Facts\",{\"children\":[[\"$\",\"circle\",null,{\"cx\":-41,\"cy\":0,\"r\":\"19\",\"fill\":\"rgba(255,255,255,0.96)\",\"stroke\":\"#2f54eb\",\"strokeWidth\":\"1.5\"}],[\"$\",\"text\",null,{\"x\":-41,\"y\":2.6,\"textAnchor\":\"middle\",\"fontSize\":\"7.5\",\"fontFamily\":\"var(--eak-font-mono, monospace)\",\"fontWeight\":\"700\",\"letterSpacing\":\"0.01em\",\"fill\":\"rgba(28, 28, 30,0.82)\",\"children\":\"Facts\"}]]}],[\"$\",\"g\",\"Action\",{\"children\":[[\"$\",\"circle\",null,{\"cx\":41,\"cy\":0,\"r\":\"19\",\"fill\":\"rgba(255,255,255,0.96)\",\"stroke\":\"#2f54eb\",\"strokeWidth\":\"1.5\"}],[\"$\",\"text\",null,{\"x\":41,\"y\":2.6,\"textAnchor\":\"middle\",\"fontSize\":\"7.5\",\"fontFamily\":\"var(--eak-font-mono, monospace)\",\"fontWeight\":\"700\",\"letterSpacing\":\"0.01em\",\"fill\":\"rgba(28, 28, 30,0.82)\",\"children\":\"Action\"}]]}],\"$L47\"]]}],\"$L48\",[\"$L49\",\"$L4a\",\"$L4b\"],[\"$L4c\",\"$L4d\",\"$L4e\"],\"$L4f\"]}]}],\"$L50\"]}]]}]}]}]\n"])</script><script>self.__next_f.push([1,"2f:[\"$\",\"section\",null,{\"className\":\"ps-stage ps-stage--3\",\"aria-labelledby\":\"ps-stage-web-agent-title\",\"children\":[\"$\",\"div\",null,{\"className\":\"ps-container\",\"children\":[\"$\",\"div\",null,{\"className\":\"ps-stage__grid\",\"children\":[[\"$\",\"div\",null,{\"className\":\"ps-stage__copy\",\"children\":[[\"$\",\"div\",null,{\"className\":\"ps-stage__numeral-row\",\"data-reveal\":true,\"children\":[[\"$\",\"span\",null,{\"className\":\"ps-stage__numeral\",\"aria-hidden\":\"true\",\"children\":\"03\"}],[\"$\",\"span\",null,{\"className\":\"ps-stage__layer-tag\",\"children\":\"Action\"}]]}],[\"$\",\"h3\",null,{\"id\":\"ps-stage-web-agent-title\",\"className\":\"ps-stage__headline\",\"data-reveal\":true,\"data-reveal-delay\":\"1\",\"children\":[\"A hosted execution layer\",[\"$\",\"br\",null,{}],[\"$\",\"em\",null,{\"className\":\"ps-accent\",\"children\":\"for the open web.\"}]]}],[\"$\",\"p\",null,{\"className\":\"ps-stage__lede\",\"data-reveal\":true,\"data-reveal-delay\":\"2\",\"children\":\"One API for search, research, tracking, and web automation. Run live web search, deep research, monitoring, and browser actions in managed infrastructure.\"}],[\"$\",\"ul\",null,{\"className\":\"ps-stage__bullets\",\"role\":\"list\",\"data-reveal\":true,\"data-reveal-delay\":\"3\",\"children\":[[\"$\",\"li\",\"Browser, search, scrape, track, and mail in one execution plane.\",{\"children\":[[\"$\",\"span\",null,{\"className\":\"ps-stage__bullet-mark\",\"aria-hidden\":\"true\"}],[\"$\",\"span\",null,{\"children\":\"Browser, search, scrape, track, and mail in one execution plane.\"}]]}],[\"$\",\"li\",\"Sandboxed sessions with replayable steps.\",{\"children\":[[\"$\",\"span\",null,{\"className\":\"ps-stage__bullet-mark\",\"aria-hidden\":\"true\"}],[\"$\",\"span\",null,{\"children\":\"Sandboxed sessions with replayable steps.\"}]]}],[\"$\",\"li\",\"Structured output with citations and review hooks.\",{\"children\":[[\"$\",\"span\",null,{\"className\":\"ps-stage__bullet-mark\",\"aria-hidden\":\"true\"}],[\"$\",\"span\",null,{\"children\":\"Structured output with citations and review hooks.\"}]]}]]}],\"$undefined\",false]}],[\"$\",\"div\",null,{\"className\":\"ps-stage__art\",\"aria-hidden\":\"true\",\"data-reveal\":\"zoom\",\"data-reveal-delay\":\"2\",\"children\":[[\"$\",\"div\",null,{\"className\":\"ps-stage__art-frame\",\"children\":[\"$\",\"svg\",null,{\"viewBox\":\"0 0 320 200\",\"role\":\"presentation\",\"className\":\"ps-illustration ps-illustration--webagent\",\"children\":[[\"$\",\"defs\",null,{\"children\":[[\"$\",\"radialGradient\",null,{\"id\":\"psg-wa-glow\",\"cx\":\"50%\",\"cy\":\"50%\",\"r\":\"50%\",\"children\":[[\"$\",\"stop\",null,{\"offset\":\"0%\",\"stopColor\":\"rgba(47, 84, 235,0.18)\"}],[\"$\",\"stop\",null,{\"offset\":\"60%\",\"stopColor\":\"rgba(47, 84, 235,0.04)\"}],[\"$\",\"stop\",null,{\"offset\":\"100%\",\"stopColor\":\"rgba(47, 84, 235,0)\"}]]}],[\"$\",\"linearGradient\",null,{\"id\":\"psg-wa-core\",\"x1\":\"0\",\"y1\":\"0\",\"x2\":\"0\",\"y2\":\"1\",\"children\":[[\"$\",\"stop\",null,{\"offset\":\"0%\",\"stopColor\":\"rgba(255,255,255,0.96)\"}],[\"$\",\"stop\",null,{\"offset\":\"100%\",\"stopColor\":\"rgba(248,251,255,0.96)\"}]]}]]}],[\"$\",\"ellipse\",null,{\"cx\":160,\"cy\":100,\"rx\":\"120\",\"ry\":\"80\",\"fill\":\"url(#psg-wa-glow)\"}],[\"$\",\"ellipse\",null,{\"cx\":160,\"cy\":100,\"rx\":\"98\",\"ry\":\"68\",\"fill\":\"none\",\"stroke\":\"rgba(47, 84, 235,0.18)\",\"strokeWidth\":\"1\",\"strokeDasharray\":\"2 5\"}],[[\"$\",\"path\",\"line-SEARCH\",{\"d\":\"M57 35 Q 108.5 67.5 160 100\",\"stroke\":\"rgba(47, 84, 235,0.42)\",\"strokeWidth\":\"1\",\"strokeDasharray\":\"2 3\",\"fill\":\"none\"}],[\"$\",\"path\",\"line-MONITOR\",{\"d\":\"M263 35 Q 211.5 67.5 160 100\",\"stroke\":\"rgba(47, 84, 235,0.42)\",\"strokeWidth\":\"1\",\"strokeDasharray\":\"2 3\",\"fill\":\"none\"}],[\"$\",\"path\",\"line-EXTRACT\",{\"d\":\"M47 99 Q 103.5 99.5 160 100\",\"stroke\":\"rgba(47, 84, 235,0.42)\",\"strokeWidth\":\"1\",\"strokeDasharray\":\"2 3\",\"fill\":\"none\"}],[\"$\",\"path\",\"line-SUBMIT\",{\"d\":\"M273 99 Q 216.5 99.5 160 100\",\"stroke\":\"rgba(47, 84, 235,0.42)\",\"strokeWidth\":\"1\",\"strokeDasharray\":\"2 3\",\"fill\":\"none\"}],[\"$\",\"path\",\"line-EMAIL\",{\"d\":\"M57 163 Q 108.5 131.5 160 100\",\"stroke\":\"rgba(47, 84, 235,0.42)\",\"strokeWidth\":\"1\",\"strokeDasharray\":\"2 3\",\"fill\":\"none\"}],[\"$\",\"path\",\"line-TRIGGER\",{\"d\":\"M263 163 Q 211.5 131.5 160 100\",\"stroke\":\"rgba(47, 84, 235,0.42)\",\"strokeWidth\":\"1\",\"strokeDasharray\":\"2 3\",\"fill\":\"none\"}]],[\"$\",\"g\",null,{\"transform\":\"translate(110 70)\",\"children\":[[\"$\",\"rect\",null,{\"width\":\"100\",\"height\":\"60\",\"rx\":\"2\",\"fill\":\"url(#psg-wa-core)\",\"stroke\":\"#2f54eb\",\"strokeWidth\":\"1.6\"}],[\"$\",\"rect\",null,{\"width\":\"100\",\"height\":\"14\",\"rx\":\"2\",\"fill\":\"rgba(47, 84, 235,0.08)\"}],[\"$\",\"rect\",null,{\"y\":\"8\",\"width\":\"100\",\"height\":\"6\",\"fill\":\"rgba(47, 84, 235,0.08)\"}],[\"$\",\"circle\",null,{\"cx\":\"6\",\"cy\":\"7\",\"r\":\"1.6\",\"fill\":\"rgba(47, 84, 235,0.6)\"}],[\"$\",\"circle\",null,{\"cx\":\"11\",\"cy\":\"7\",\"r\":\"1.6\",\"fill\":\"rgba(47, 84, 235,0.4)\"}],[\"$\",\"circle\",null,{\"cx\":\"16\",\"cy\":\"7\",\"r\":\"1.6\",\"fill\":\"rgba(47, 84, 235,0.25)\"}],\"$L51\",\"$L52\",\"$L53\",\"$L54\"]}],[\"$L55\",\"$L56\",\"$L57\",\"$L58\",\"$L59\",\"$L5a\"],\"$L5b\"]}]}],\"$L5c\"]}]]}]}]}]\n"])</script><script>self.__next_f.push([1,"30:[\"$\",\"section\",null,{\"className\":\"ps-foundation\",\"aria-hidden\":\"true\",\"children\":[\"$\",\"div\",null,{\"className\":\"ps-container\",\"children\":[[\"$\",\"div\",null,{\"className\":\"ps-foundation__inner\",\"data-reveal\":true,\"children\":[[\"$\",\"span\",null,{\"className\":\"ps-foundation__wordmark\",\"children\":\"EAK Runtime\"}],[\"$\",\"div\",null,{\"className\":\"ps-foundation__pulse\",\"children\":[[\"$\",\"span\",null,{\"className\":\"ps-foundation__pulse-dot\"}],[\"$\",\"span\",null,{\"className\":\"ps-foundation__pulse-line\"}]]}],[\"$\",\"span\",null,{\"className\":\"ps-foundation__features\",\"children\":[[\"$\",\"span\",null,{\"children\":\"Managed identity\"}],[\"$\",\"span\",null,{\"className\":\"ps-foundation__sep\",\"children\":\"·\"}],[\"$\",\"span\",null,{\"children\":\"Persistent memory\"}],[\"$\",\"span\",null,{\"className\":\"ps-foundation__sep\",\"children\":\"·\"}],[\"$\",\"span\",null,{\"children\":\"Governed web action\"}]]}]]}],[\"$\",\"p\",null,{\"className\":\"ps-foundation__caption\",\"children\":\"SDKs connect to it. EAK is the managed infrastructure that runs it.\"}]]}]}]\n"])</script><script>self.__next_f.push([1,"32:[\"$\",\"div\",null,{\"className\":\"mission-v1__container\",\"children\":[\"$\",\"div\",null,{\"className\":\"mission-v1__layout\",\"children\":[[\"$\",\"div\",null,{\"className\":\"mission-v1__copy\",\"children\":[[\"$\",\"p\",null,{\"className\":\"mission-v1__eyebrow\",\"data-reveal\":true,\"children\":[[\"$\",\"span\",null,{\"className\":\"mission-v1__rule\",\"aria-hidden\":\"true\"}],[\"$\",\"span\",null,{\"className\":\"mission-v1__eyebrow-text\",\"children\":\"Why we build this\"}]]}],[\"$\",\"h2\",null,{\"id\":\"mission-title\",\"className\":\"mission-v1__quote\",\"data-reveal\":true,\"data-reveal-delay\":\"1\",\"children\":[\"Toward the\",[\"$\",\"br\",null,{}],[\"$\",\"em\",null,{\"className\":\"mission-v1__quote-accent\",\"children\":\"Agentic Web\"}]]}],[\"$\",\"div\",null,{\"className\":\"mission-v1__body\",\"data-reveal\":true,\"data-reveal-delay\":\"2\",\"children\":[\"$\",\"p\",null,{\"children\":[\"We're building toward a web where we\",\" \",[\"$\",\"strong\",null,{\"children\":\"make Agents first-class citizens of the Web\"}],\", with their own identity, inspectable memory, delegated authority, and replayable actions.\"]}]}]]}],[\"$\",\"div\",null,{\"className\":\"mission-v1__media\",\"data-reveal\":\"zoom\",\"data-reveal-delay\":\"2\",\"children\":[[\"$\",\"div\",null,{\"className\":\"mission-v1__gallery\",\"aria-label\":\"Historical inspiration for EAK's mission: making managed agent infrastructure accessible to everyone\",\"children\":[[\"$\",\"figure\",null,{\"className\":\"mission-v1__image\",\"children\":[\"$\",\"img\",null,{\"src\":\"https://cdn.eazo.ai/eak/website/0.1.51/images/homepage/agentic-web-this-is-for-everyone.jpg\",\"alt\":\"The inspiration for EAK's mission to enable all developers to utilize hosted proxy infrastructure stems from\",\"loading\":\"lazy\"}]}],[\"$\",\"figure\",null,{\"className\":\"mission-v1__image\",\"children\":[\"$\",\"img\",null,{\"src\":\"https://cdn.eazo.ai/eak/website/0.1.51/images/homepage/agentic-web-berners-lee-closeup.jpg\",\"alt\":\"The inspiration for EAK's mission to enable all developers to utilize hosted proxy infrastructure stems from\",\"loading\":\"lazy\"}]}],[\"$\",\"figure\",null,{\"className\":\"mission-v1__image\",\"children\":[\"$\",\"img\",null,{\"src\":\"https://cdn.eazo.ai/eak/website/0.1.51/images/homepage/agentic-web-berners-lee-computer.jpg\",\"alt\":\"The inspiration for EAK's mission to enable all developers to utilize hosted proxy infrastructure stems from\",\"loading\":\"lazy\"}]}]]}],[\"$\",\"p\",null,{\"className\":\"mission-v1__image-note\",\"children\":[[\"$\",\"strong\",null,{\"children\":\"\\\"This is for everyone\\\"\"}],\" was Tim Berners-Lee's London 2012 message: the web as an open tool for all. The Agentic Web should carry that promise forward with accessible, governed agency.\"]}]]}]]}]}]\n"])</script><script>self.__next_f.push([1,"36:[\"$\",\"g\",\"Identity\",{\"transform\":\"translate(-110 0)\",\"children\":[[\"$\",\"rect\",null,{\"x\":-42,\"y\":\"-14\",\"width\":84,\"height\":\"28\",\"rx\":\"4\"}],[\"$\",\"circle\",null,{\"cx\":-27,\"cy\":\"0\",\"r\":\"3.5\"}],[\"$\",\"text\",null,{\"x\":\"9\",\"y\":\"4\",\"textAnchor\":\"middle\",\"children\":\"Identity\"}]]}]\n37:[\"$\",\"g\",\"Memory\",{\"transform\":\"translate(-8 0)\",\"children\":[[\"$\",\"rect\",null,{\"x\":-39,\"y\":\"-14\",\"width\":78,\"height\":\"28\",\"rx\":\"4\"}],[\"$\",\"circle\",null,{\"cx\":-24,\"cy\":\"0\",\"r\":\"3.5\"}],[\"$\",\"text\",null,{\"x\":\"9\",\"y\":\"4\",\"textAnchor\":\"middle\",\"children\":\"Memory\"}]]}]\n38:[\"$\",\"g\",\"Web Agent\",{\"transform\":\"translate(100 0)\",\"children\":[[\"$\",\"rect\",null,{\"x\":-49,\"y\":\"-14\",\"width\":98,\"height\":\"28\",\"rx\":\"4\"}],[\"$\",\"circle\",null,{\"cx\":-34,\"cy\":\"0\",\"r\":\"3.5\"}],[\"$\",\"text\",null,{\"x\":\"9\",\"y\":\"4\",\"textAnchor\":\"middle\",\"children\":\"Web Agent\"}]]}]\n"])</script><script>self.__next_f.push([1,"39:[\"$\",\"g\",null,{\"className\":\"ps-agentic-tokens\",\"transform\":\"translate(430 312) rotate(9)\",\"children\":[[\"$\",\"polyline\",null,{\"points\":\"-86,-20 -48,-8 -12,-18 28,-4 70,-16\"}],[\"$\",\"polyline\",null,{\"points\":\"-76,20 -34,8 4,22 42,12 78,24\"}],[[\"$\",\"g\",\"0\",{\"transform\":\"translate(-86 -20)\",\"children\":[[\"$\",\"circle\",null,{\"r\":7}],[\"$\",\"text\",null,{\"x\":\"0\",\"y\":\"17\",\"textAnchor\":\"middle\",\"children\":\"01\"}]]}],[\"$\",\"g\",\"1\",{\"transform\":\"translate(-48 -8)\",\"children\":[[\"$\",\"circle\",null,{\"r\":5}],[\"$\",\"text\",null,{\"x\":\"0\",\"y\":\"17\",\"textAnchor\":\"middle\",\"children\":\"02\"}]]}],[\"$\",\"g\",\"2\",{\"transform\":\"translate(-12 -18)\",\"children\":[[\"$\",\"circle\",null,{\"r\":5}],[\"$\",\"text\",null,{\"x\":\"0\",\"y\":\"17\",\"textAnchor\":\"middle\",\"children\":\"03\"}]]}],[\"$\",\"g\",\"3\",{\"transform\":\"translate(28 -4)\",\"children\":[[\"$\",\"circle\",null,{\"r\":7}],[\"$\",\"text\",null,{\"x\":\"0\",\"y\":\"17\",\"textAnchor\":\"middle\",\"children\":\"04\"}]]}],[\"$\",\"g\",\"4\",{\"transform\":\"translate(70 -16)\",\"children\":[[\"$\",\"circle\",null,{\"r\":5}],[\"$\",\"text\",null,{\"x\":\"0\",\"y\":\"17\",\"textAnchor\":\"middle\",\"children\":\"05\"}]]}],[\"$\",\"g\",\"5\",{\"transform\":\"translate(-76 20)\",\"children\":[[\"$\",\"circle\",null,{\"r\":5}],[\"$\",\"text\",null,{\"x\":\"0\",\"y\":\"17\",\"textAnchor\":\"middle\",\"children\":\"06\"}]]}],[\"$\",\"g\",\"6\",{\"transform\":\"translate(-34 8)\",\"children\":[[\"$\",\"circle\",null,{\"r\":7}],[\"$\",\"text\",null,{\"x\":\"0\",\"y\":\"17\",\"textAnchor\":\"middle\",\"children\":\"07\"}]]}],[\"$\",\"g\",\"7\",{\"transform\":\"translate(4 22)\",\"children\":[[\"$\",\"circle\",null,{\"r\":5}],[\"$\",\"text\",null,{\"x\":\"0\",\"y\":\"17\",\"textAnchor\":\"middle\",\"children\":\"08\"}]]}],[\"$\",\"g\",\"8\",{\"transform\":\"translate(42 12)\",\"children\":[[\"$\",\"circle\",null,{\"r\":5}],[\"$\",\"text\",null,{\"x\":\"0\",\"y\":\"17\",\"textAnchor\":\"middle\",\"children\":\"09\"}]]}],[\"$\",\"g\",\"9\",{\"transform\":\"translate(78 24)\",\"children\":[[\"$\",\"circle\",null,{\"r\":7}],[\"$\",\"text\",null,{\"x\":\"0\",\"y\":\"17\",\"textAnchor\":\"middle\",\"children\":\"10\"}]]}],[\"$\",\"g\",\"10\",{\"transform\":\"translate(-18 12)\",\"children\":[[\"$\",\"circle\",null,{\"r\":5}],[\"$\",\"text\",null,{\"x\":\"0\",\"y\":\"17\",\"textAnchor\":\"middle\",\"children\":\"11\"}]]}],[\"$\",\"g\",\"11\",{\"transform\":\"translate(34 -24)\",\"children\":[[\"$\",\"circle\",null,{\"r\":5}],[\"$\",\"text\",null,{\"x\":\"0\",\"y\":\"17\",\"textAnchor\":\"middle\",\"children\":\"12\"}]]}]]]}]\n"])</script><script>self.__next_f.push([1,"3a:[\"$\",\"g\",null,{\"className\":\"ps-agentic-callout\",\"children\":[[\"$\",\"circle\",null,{\"cx\":544,\"cy\":118,\"r\":\"4.5\"}],[\"$\",\"line\",null,{\"x1\":544,\"y1\":118,\"x2\":704,\"y2\":118}],[\"$\",\"text\",null,{\"x\":718,\"y\":123,\"children\":\"Applications\"}]]}]\n3b:[\"$\",\"g\",null,{\"className\":\"ps-agentic-callout ps-agentic-callout--accent\",\"children\":[[\"$\",\"circle\",null,{\"cx\":544,\"cy\":226,\"r\":\"4.5\"}],[\"$\",\"line\",null,{\"x1\":544,\"y1\":226,\"x2\":704,\"y2\":226}],[\"$\",\"text\",null,{\"x\":718,\"y\":231,\"children\":\"EAK Runtime\"}]]}]\n3c:[\"$\",\"g\",null,{\"className\":\"ps-agentic-callout\",\"children\":[[\"$\",\"circle\",null,{\"cx\":548,\"cy\":312,\"r\":\"4.5\"}],[\"$\",\"line\",null,{\"x1\":548,\"y1\":312,\"x2\":704,\"y2\":312}],[\"$\",\"text\",null,{\"x\":718,\"y\":317,\"children\":\"Web / Computer\"}]]}]\n3d:[\"$\",\"g\",null,{\"className\":\"ps-agentic-callout\",\"children\":[[\"$\",\"circle\",null,{\"cx\":546,\"cy\":386,\"r\":\"4.5\"}],[\"$\",\"line\",null,{\"x1\":546,\"y1\":386,\"x2\":704,\"y2\":386}],[\"$\",\"text\",null,{\"x\":718,\"y\":391,\"children\":\"AI Models\"}]]}]\n3e:[\"$\",\"circle\",null,{\"cx\":\"-20\",\"cy\":\"0\",\"r\":\"3.4\",\"fill\":\"#2f54eb\"}]\n3f:[\"$\",\"text\",null,{\"x\":\"16\",\"y\":\"4\",\"textAnchor\":\"middle\",\"fontSize\":\"7.5\",\"fontFamily\":\"var(--eak-font-mono, monospace)\",\"fontWeight\":\"650\",\"fill\":\"rgba(28, 28, 30,0.72)\",\"children\":\"drive\"}]\n40:[\"$\",\"path\",null,{\"d\":\"M 48 126 L 90 126\",\"fill\":\"none\",\"stroke\":\"#2f54eb\",\"strokeWidth\":\"1.5\",\"markerEnd\":\"url(#genauth-arrow)\"}]\n41:[\"$\",\"g\",null,{\"transform\":\"translate(254 126)\",\"children\":[[\"$\",\"ellipse\",null,{\"cx\":\"0\",\"cy\":\"0\",\"rx\":\"78\",\"ry\":\"70\",\"fill\":\"url(#genauth-hub-glow)\"}],[\"$\",\"circle\",null,{\"cx\":\"0\",\"cy\":\"0\",\"r\":\"62\",\"fill\":\"rgba(255, 255, 255,0.92)\",\"stroke\":\"#2f54eb\",\"strokeWidth\":\"2.4\"}],[\"$\",\"circle\",null,{\"cx\":\"0\",\"cy\":\"0\",\"r\":\"38\",\"fill\":\"none\",\"stroke\":\"rgba(47, 84, 235,0.26)\",\"strokeDasharray\":\"4 8\",\"strokeWidth\":\"1.4\"}],[\"$\",\"g\",null,{\"stroke\":\"#2f54eb\",\"strokeWidth\":\"3\",\"fill\":\"none\",\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\",\"children\":[[\"$\",\"circle\",null,{\"cx\":\"-11\",\"cy\":\"-11\",\"r\":\"11\",\"fill\":\"rgba(231, 238, 255,0.9)\"}],[\"$\",\"circle\",null,{\"cx\":\"-11\",\"cy\":\"-11\",\"r\":\"3.4\",\"fill\":\"#2f54eb\",\"stroke\":\"none\"}],[\"$\",\"line\",null,{\"x1\":\"0\",\"y1\":\"-11\",\"x2\":\"28\",\"y2\":\"-11\"}],[\"$\",\"line\",null,{\"x1\":\"22\",\"y1\":\"-11\",\"x2\":\"22\",\"y2\":\"0\"}]]}],[\"$\",\"text\",null,{\"x\":\"0\",\"y\":\"32\",\"textAnchor\":\"middle\",\"fontSize\":\"10\",\"fontFamily\":\"var(--eak-font-mono, monospace)\",\"fontWeight\":\"850\",\"fill\":\"#1f3fbb\",\"letterSpacing\":\"0.08em\",\"children\":\"TOKEN EXCHANGE\"}],[\"$\",\"text\",null,{\"x\":\"0\",\"y\":\"-72\",\"textAnchor\":\"middle\",\"fontSize\":\"10\",\"fontFamily\":\"var(--eak-font-mono, monospace)\",\"fontWeight\":\"750\",\"fill\":\"rgba(28, 28, 30,0.64)\",\"letterSpacing\":\"0.12em\",\"children\":\"GENAUTH\"}]]}]\n42:[\"$\",\"g\",\"Agent A\",{\"children\":[[\"$\",\"line\",null,{\"x1\":\"316\",\"y1\":\"126\",\"x2\":360,\"y2\":72,\"stroke\":\"#2f54eb\",\"strokeWidth\":\"1.5\",\"strokeLinecap\":\"round\",\"markerEnd\":\"url(#genauth-arrow)\",\"opacity\":\"0.9\"}],[\"$\",\"g\",null,{\"transform\":\"translate(444 42)\",\"children\":[[\"$\",\"rect\",null,{\"x\":\"-88\",\"y\":\"-25\",\"width\":\"176\",\"height\":\"50\",\"rx\":\"4\",\"fill\":\"rgba(255,255,255,0.86)\",\"stroke\":\"rgba(47, 84, 235,0.3)\",\"strokeWidth\":\"1.4\"}],[\"$\",\"circle\",null,{\"cx\":\"-62\",\"cy\":\"-3\",\"r\":\"7.4\",\"fill\":\"rgba(47, 84, 235,0.16)\",\"stroke\":\"#2f54eb\",\"strokeWidth\":\"1.8\"}],[\"$\",\"text\",null,{\"x\":\"18\",\"y\":\"-7\",\"textAnchor\":\"middle\",\"fontSize\":\"10\",\"fontFamily\":\"var(--eak-font-mono, monospace)\",\"fontWeight\":\"850\",\"fill\":\"var(--eak-text)\",\"letterSpacing\":\"0.03em\",\"children\":\"Agent A\"}],[\"$\",\"text\",null,{\"x\":\"20\",\"y\":\"13\",\"textAnchor\":\"middle\",\"fontSize\":\"7.8\",\"fontFamily\":\"var(--eak-font-mono, monospace)\",\"fontWeight\":\"700\",\"fill\":\"#1f3fbb\",\"letterSpacing\":\"0.01em\",\"children\":\"calendar.write\"}]]}]]}]\n43:[\"$\",\"g\",\"Agent B\",{\"children\":[[\"$\",\"line\",null,{\"x1\":\"316\",\"y1\":\"126\",\"x2\":352,\"y2\":125,\"stroke\":\"#2f54eb\",\"strokeWidth\":\"1.5\",\"strokeLinecap\":\"round\",\"markerEnd\":\"url(#genauth-arrow)\",\"opacity\":\"0.9\"}],[\"$\",\"g\",null,{\"transform\":\"translate(444 118)\",\"children\":[[\"$\",\"rect\",null,{\"x\":\"-88\",\"y\":\"-25\",\"width\":\"176\",\"height\":\"50\",\"rx\":\"4\",\"fill\":\"rgba(255,255,255,0.86)\",\"stroke\":\"rgba(47, 84, 235,0.3)\",\"strokeWidth\":\"1.4\"}],[\"$\",\"circle\",null,{\"cx\":\"-62\",\"cy\":\"-3\",\"r\""])</script><script>self.__next_f.push([1,":\"7.4\",\"fill\":\"rgba(47, 84, 235,0.16)\",\"stroke\":\"#2f54eb\",\"strokeWidth\":\"1.8\"}],[\"$\",\"text\",null,{\"x\":\"18\",\"y\":\"-7\",\"textAnchor\":\"middle\",\"fontSize\":\"10\",\"fontFamily\":\"var(--eak-font-mono, monospace)\",\"fontWeight\":\"850\",\"fill\":\"var(--eak-text)\",\"letterSpacing\":\"0.03em\",\"children\":\"Agent B\"}],[\"$\",\"text\",null,{\"x\":\"20\",\"y\":\"13\",\"textAnchor\":\"middle\",\"fontSize\":\"7.8\",\"fontFamily\":\"var(--eak-font-mono, monospace)\",\"fontWeight\":\"700\",\"fill\":\"#1f3fbb\",\"letterSpacing\":\"0.01em\",\"children\":\"gmail.send\"}]]}]]}]\n44:[\"$\",\"g\",\"Agent C\",{\"children\":[[\"$\",\"line\",null,{\"x1\":\"316\",\"y1\":\"126\",\"x2\":360,\"y2\":166,\"stroke\":\"#2f54eb\",\"strokeWidth\":\"1.5\",\"strokeLinecap\":\"round\",\"markerEnd\":\"url(#genauth-arrow)\",\"opacity\":\"0.9\"}],[\"$\",\"g\",null,{\"transform\":\"translate(444 194)\",\"children\":[[\"$\",\"rect\",null,{\"x\":\"-88\",\"y\":\"-25\",\"width\":\"176\",\"height\":\"50\",\"rx\":\"4\",\"fill\":\"rgba(255,255,255,0.86)\",\"stroke\":\"rgba(47, 84, 235,0.3)\",\"strokeWidth\":\"1.4\"}],[\"$\",\"circle\",null,{\"cx\":\"-62\",\"cy\":\"-3\",\"r\":\"7.4\",\"fill\":\"rgba(47, 84, 235,0.16)\",\"stroke\":\"#2f54eb\",\"strokeWidth\":\"1.8\"}],[\"$\",\"text\",null,{\"x\":\"18\",\"y\":\"-7\",\"textAnchor\":\"middle\",\"fontSize\":\"10\",\"fontFamily\":\"var(--eak-font-mono, monospace)\",\"fontWeight\":\"850\",\"fill\":\"var(--eak-text)\",\"letterSpacing\":\"0.03em\",\"children\":\"Agent C\"}],[\"$\",\"text\",null,{\"x\":\"20\",\"y\":\"13\",\"textAnchor\":\"middle\",\"fontSize\":\"7.8\",\"fontFamily\":\"var(--eak-font-mono, monospace)\",\"fontWeight\":\"700\",\"fill\":\"#1f3fbb\",\"letterSpacing\":\"0.01em\",\"children\":\"drive.read\"}]]}]]}]\n45:[\"$\",\"g\",null,{\"transform\":\"translate(224 230)\",\"children\":[[\"$\",\"rect\",null,{\"x\":\"-104\",\"y\":\"-16\",\"width\":\"208\",\"height\":\"32\",\"rx\":\"4\",\"fill\":\"rgba(255,255,255,0.82)\",\"stroke\":\"rgba(47, 84, 235,0.32)\",\"strokeWidth\":\"1.4\"}],[\"$\",\"circle\",null,{\"cx\":\"-80\",\"cy\":\"0\",\"r\":\"5\",\"fill\":\"#2f54eb\"}],[\"$\",\"text\",null,{\"x\":\"18\",\"y\":\"5\",\"textAnchor\":\"middle\",\"fontSize\":\"10\",\"fontFamily\":\"var(--eak-font-mono, monospace)\",\"fontWeight\":\"800\",\"fill\":\"rgba(28, 28, 30,0.72)\",\"letterSpacing\":\"0.08em\",\"children\":\"SCOPED · TTL · AUDIT\"}]]}]\n46:[\"$\",\"span\",null,{\"className\":\"ps-stage__art-label\",\"children\":[\"genauth\",\".eazo\"]}]\n47:[\"$\",\"g\",\"Task\",{\"children\":[[\"$\",\"circle\",null,{\"cx\":0,\"cy\":37,\"r\":\"19\",\"fill\":\"rgba(255,255,255,0.96)\",\"stroke\":\"#2f54eb\",\"strokeWidth\":\"1.5\"}],[\"$\",\"text\",null,{\"x\":0,\"y\":39.6,\"textAnchor\":\"middle\",\"fontSize\":\"7.5\",\"fontFamily\":\"var(--eak-font-mono, monospace)\",\"fontWeight\":\"700\",\"letterSpacing\":\"0.01em\",\"fill\":\"rgba(28, 28, 30,0.82)\",\"children\":\"Task\"}]]}]\n48:[\"$\",\"text\",null,{\"x\":\"180\",\"y\":\"252\",\"textAnchor\":\"middle\",\"fontSize\":\"7.5\",\"fontFamily\":\"var(--eak-font-mono, monospace)\",\"fontWeight\":\"750\",\"fill\":\"rgba(28, 28, 30,0.55)\",\"letterSpacing\":\"0.14em\",\"children\":\"MEMORY GRAPH\"}]\n49:[\"$\",\"g\",\"in-Chat\",{\"transform\":\"translate(6 30)\",\"children\":[[\"$\",\"rect\",null,{\"width\":\"86\",\"height\":\"40\",\"rx\":\"4.5\",\"fill\":\"rgba(255,255,255,0.92)\",\"stroke\":\"rgba(47, 84, 235,0.26)\",\"strokeWidth\":\"1.25\"}],[\"$\",\"circle\",null,{\"cx\":\"14\",\"cy\":\"20\",\"r\":\"4\",\"fill\":\"#2f54eb\"}],[\"$\",\"text\",null,{\"x\":\"24\",\"y\":\"23.5\",\"textAnchor\":\"start\",\"fontSize\":\"9\",\"fontFamily\":\"var(--eak-font-mono, monospace)\",\"fontWeight\":\"800\",\"fill\":\"rgba(28, 28, 30,0.82)\",\"letterSpacing\":\"0.01em\",\"children\":\"Chat\"}]]}]\n4a:[\"$\",\"g\",\"in-Behavior\",{\"transform\":\"translate(6 150)\",\"children\":[[\"$\",\"rect\",null,{\"width\":\"86\",\"height\":\"40\",\"rx\":\"4.5\",\"fill\":\"rgba(255,255,255,0.92)\",\"stroke\":\"rgba(47, 84, 235,0.26)\",\"strokeWidth\":\"1.25\"}],[\"$\",\"circle\",null,{\"cx\":\"14\",\"cy\":\"20\",\"r\":\"4\",\"fill\":\"#2f54eb\"}],[\"$\",\"text\",null,{\"x\":\"24\",\"y\":\"23.5\",\"textAnchor\":\"start\",\"fontSize\":\"9\",\"fontFamily\":\"var(--eak-font-mono, monospace)\",\"fontWeight\":\"800\",\"fill\":\"rgba(28, 28, 30,0.82)\",\"letterSpacing\":\"0.01em\",\"children\":\"Behavior\"}]]}]\n4b:[\"$\",\"g\",\"in-Profile\",{\"transform\":\"translate(6 270)\",\"children\":[[\"$\",\"rect\",null,{\"width\":\"86\",\"height\":\"40\",\"rx\":\"4.5\",\"fill\":\"rgba(255,255,255,0.92)\",\"stroke\":\"rgba(47, 84, 235,0.26)\",\"strokeWidth\":\"1.25\"}],[\"$\",\"circle\",null,{\"cx\":\"14\",\"cy\":\"20\",\"r\":\"4\",\"fill\":\"#2f54eb\"}],[\"$\",\"text\",null,{\"x\":\"24\",\"y\":\"23.5\",\"textAnchor\":\"start\",\"fontSize\":\"9\",\"fontFamily\":\"var(--eak-font-mono, m"])</script><script>self.__next_f.push([1,"onospace)\",\"fontWeight\":\"800\",\"fill\":\"rgba(28, 28, 30,0.82)\",\"letterSpacing\":\"0.01em\",\"children\":\"Profile\"}]]}]\n4c:[\"$\",\"g\",\"out-Preference\",{\"transform\":\"translate(268 30)\",\"children\":[[\"$\",\"rect\",null,{\"width\":\"86\",\"height\":\"40\",\"rx\":\"4.5\",\"fill\":\"rgba(255,255,255,0.92)\",\"stroke\":\"rgba(47, 84, 235,0.26)\",\"strokeWidth\":\"1.25\"}],[\"$\",\"circle\",null,{\"cx\":\"14\",\"cy\":\"20\",\"r\":\"4\",\"fill\":\"rgba(255,255,255,0.95)\",\"stroke\":\"#2f54eb\",\"strokeWidth\":\"1.4\"}],[\"$\",\"text\",null,{\"x\":\"24\",\"y\":\"23.5\",\"textAnchor\":\"start\",\"fontSize\":\"9\",\"fontFamily\":\"var(--eak-font-mono, monospace)\",\"fontWeight\":\"800\",\"fill\":\"rgba(28, 28, 30,0.82)\",\"letterSpacing\":\"0.01em\",\"children\":\"Preference\"}]]}]\n4d:[\"$\",\"g\",\"out-Entity\",{\"transform\":\"translate(268 150)\",\"children\":[[\"$\",\"rect\",null,{\"width\":\"86\",\"height\":\"40\",\"rx\":\"4.5\",\"fill\":\"rgba(255,255,255,0.92)\",\"stroke\":\"rgba(47, 84, 235,0.26)\",\"strokeWidth\":\"1.25\"}],[\"$\",\"circle\",null,{\"cx\":\"14\",\"cy\":\"20\",\"r\":\"4\",\"fill\":\"rgba(255,255,255,0.95)\",\"stroke\":\"#2f54eb\",\"strokeWidth\":\"1.4\"}],[\"$\",\"text\",null,{\"x\":\"24\",\"y\":\"23.5\",\"textAnchor\":\"start\",\"fontSize\":\"9\",\"fontFamily\":\"var(--eak-font-mono, monospace)\",\"fontWeight\":\"800\",\"fill\":\"rgba(28, 28, 30,0.82)\",\"letterSpacing\":\"0.01em\",\"children\":\"Entity\"}]]}]\n4e:[\"$\",\"g\",\"out-Workflow\",{\"transform\":\"translate(268 270)\",\"children\":[[\"$\",\"rect\",null,{\"width\":\"86\",\"height\":\"40\",\"rx\":\"4.5\",\"fill\":\"rgba(255,255,255,0.92)\",\"stroke\":\"rgba(47, 84, 235,0.26)\",\"strokeWidth\":\"1.25\"}],[\"$\",\"circle\",null,{\"cx\":\"14\",\"cy\":\"20\",\"r\":\"4\",\"fill\":\"rgba(255,255,255,0.95)\",\"stroke\":\"#2f54eb\",\"strokeWidth\":\"1.4\"}],[\"$\",\"text\",null,{\"x\":\"24\",\"y\":\"23.5\",\"textAnchor\":\"start\",\"fontSize\":\"9\",\"fontFamily\":\"var(--eak-font-mono, monospace)\",\"fontWeight\":\"800\",\"fill\":\"rgba(28, 28, 30,0.82)\",\"letterSpacing\":\"0.01em\",\"children\":\"Workflow\"}]]}]\n4f:[\"$\",\"g\",null,{\"fill\":\"none\",\"stroke\":\"#2f54eb\",\"strokeWidth\":\"1.5\",\"strokeLinecap\":\"round\",\"children\":[[[\"$\",\"path\",\"in-arrow-Chat\",{\"d\":\"M 92 50 L 141 116.8\",\"markerEnd\":\"url(#gumem-arrow)\",\"opacity\":\"0.72\"}],[\"$\",\"path\",\"in-arrow-Behavior\",{\"d\":\"M 92 170 L 114 170\",\"markerEnd\":\"url(#gumem-arrow)\",\"opacity\":\"0.72\"}],[\"$\",\"path\",\"in-arrow-Profile\",{\"d\":\"M 92 290 L 141 223.2\",\"markerEnd\":\"url(#gumem-arrow)\",\"opacity\":\"0.72\"}]],[[\"$\",\"path\",\"out-arrow-Preference\",{\"d\":\"M 219 116.8 L 268 50\",\"markerEnd\":\"url(#gumem-arrow)\",\"opacity\":\"0.6\"}],[\"$\",\"path\",\"out-arrow-Entity\",{\"d\":\"M 246 170 L 268 170\",\"markerEnd\":\"url(#gumem-arrow)\",\"opacity\":\"0.6\"}],[\"$\",\"path\",\"out-arrow-Workflow\",{\"d\":\"M 219 223.2 L 268 290\",\"markerEnd\":\"url(#gumem-arrow)\",\"opacity\":\"0.6\"}]]]}]\n50:[\"$\",\"span\",null,{\"className\":\"ps-stage__art-label\",\"children\":[\"gumem\",\".eazo\"]}]\n51:[\"$\",\"rect\",null,{\"x\":\"24\",\"y\":\"3\",\"width\":\"70\",\"height\":\"8\",\"rx\":\"4\",\"fill\":\"white\",\"stroke\":\"rgba(107, 114, 128,0.18)\",\"strokeWidth\":\"0.6\"}]\n52:[\"$\",\"text\",null,{\"x\":\"59\",\"y\":\"9\",\"fontSize\":\"6\",\"fontFamily\":\"var(--eak-font-mono, monospace)\",\"fontWeight\":\"700\",\"fill\":\"#2f54eb\",\"textAnchor\":\"middle\",\"children\":\"eak://agent\"}]\n53:[\"$\",\"g\",null,{\"transform\":\"translate(50 38)\",\"children\":[[\"$\",\"circle\",null,{\"r\":\"11\",\"fill\":\"rgba(47, 84, 235,0.10)\",\"stroke\":\"#2f54eb\",\"strokeWidth\":\"1.2\"}],[\"$\",\"circle\",null,{\"r\":\"5\",\"fill\":\"#2f54eb\",\"children\":[[\"$\",\"animate\",null,{\"attributeName\":\"r\",\"values\":\"5;6.4;5\",\"dur\":\"1.6s\",\"repeatCount\":\"indefinite\"}],[\"$\",\"animate\",null,{\"attributeName\":\"opacity\",\"values\":\"1;0.6;1\",\"dur\":\"1.6s\",\"repeatCount\":\"indefinite\"}]]}],[\"$\",\"path\",null,{\"d\":\"M -1.1 -2.45 L 3 0 L -1.1 2.45 Z\",\"fill\":\"white\",\"transform\":\"translate(0.05 0)\"}]]}]\n54:[\"$\",\"text\",null,{\"x\":\"50\",\"y\":\"55\",\"fontSize\":\"6\",\"fontFamily\":\"var(--eak-font-mono, monospace)\",\"fontWeight\":\"700\",\"fill\":\"rgba(28, 28, 30,0.7)\",\"textAnchor\":\"middle\",\"letterSpacing\":\"0.14em\",\"children\":\"AGENT · LIVE\"}]\n55:[\"$\",\"g\",\"SEARCH\",{\"transform\":\"translate(14 24)\",\"children\":[[\"$\",\"rect\",null,{\"width\":\"86\",\"height\":\"22\",\"rx\":\"2\",\"fill\":\"white\",\"stroke\":\"rgba(47, 84, 235,0.45)\",\"strokeWidth\":\"1\"}],[\"$\",\"g\",null,{\"transform\":\"translate(8 4)\",\"stroke\":\"#2f54eb\",\"strokeWidth\":1.4,\"fill\":\"none\",\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\",\"children\""])</script><script>self.__next_f.push([1,":[[\"$\",\"circle\",null,{\"cx\":\"6\",\"cy\":\"6\",\"r\":\"4\"}],[\"$\",\"line\",null,{\"x1\":\"9\",\"y1\":\"9\",\"x2\":\"13\",\"y2\":\"13\"}]]}],[\"$\",\"text\",null,{\"x\":\"55\",\"y\":\"14.5\",\"fontSize\":\"8\",\"fontFamily\":\"var(--eak-font-mono, monospace)\",\"fontWeight\":\"800\",\"fill\":\"rgba(58, 58, 60,0.92)\",\"letterSpacing\":\"0.1em\",\"textAnchor\":\"middle\",\"children\":\"SEARCH\"}]]}]\n56:[\"$\",\"g\",\"MONITOR\",{\"transform\":\"translate(220 24)\",\"children\":[[\"$\",\"rect\",null,{\"width\":\"86\",\"height\":\"22\",\"rx\":\"2\",\"fill\":\"white\",\"stroke\":\"rgba(47, 84, 235,0.45)\",\"strokeWidth\":\"1\"}],[\"$\",\"g\",null,{\"transform\":\"translate(8 4)\",\"stroke\":\"#2f54eb\",\"strokeWidth\":1.4,\"fill\":\"none\",\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\",\"children\":[[\"$\",\"path\",null,{\"d\":\"M1 8 Q 7 2, 13 8 Q 7 14, 1 8 Z\"}],[\"$\",\"circle\",null,{\"cx\":\"7\",\"cy\":\"8\",\"r\":\"1.8\",\"fill\":\"#2f54eb\",\"stroke\":\"none\"}]]}],[\"$\",\"text\",null,{\"x\":\"55\",\"y\":\"14.5\",\"fontSize\":\"8\",\"fontFamily\":\"var(--eak-font-mono, monospace)\",\"fontWeight\":\"800\",\"fill\":\"rgba(58, 58, 60,0.92)\",\"letterSpacing\":\"0.1em\",\"textAnchor\":\"middle\",\"children\":\"MONITOR\"}]]}]\n57:[\"$\",\"g\",\"EXTRACT\",{\"transform\":\"translate(4 88)\",\"children\":[[\"$\",\"rect\",null,{\"width\":\"86\",\"height\":\"22\",\"rx\":\"2\",\"fill\":\"white\",\"stroke\":\"rgba(47, 84, 235,0.45)\",\"strokeWidth\":\"1\"}],[\"$\",\"g\",null,{\"transform\":\"translate(8 4)\",\"stroke\":\"#2f54eb\",\"strokeWidth\":1.4,\"fill\":\"none\",\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\",\"children\":[[\"$\",\"path\",null,{\"d\":\"M5 2 L2 8 L5 14\"}],[\"$\",\"path\",null,{\"d\":\"M9 2 L12 8 L9 14\"}]]}],[\"$\",\"text\",null,{\"x\":\"55\",\"y\":\"14.5\",\"fontSize\":\"8\",\"fontFamily\":\"var(--eak-font-mono, monospace)\",\"fontWeight\":\"800\",\"fill\":\"rgba(58, 58, 60,0.92)\",\"letterSpacing\":\"0.1em\",\"textAnchor\":\"middle\",\"children\":\"EXTRACT\"}]]}]\n58:[\"$\",\"g\",\"SUBMIT\",{\"transform\":\"translate(230 88)\",\"children\":[[\"$\",\"rect\",null,{\"width\":\"86\",\"height\":\"22\",\"rx\":\"2\",\"fill\":\"white\",\"stroke\":\"rgba(47, 84, 235,0.45)\",\"strokeWidth\":\"1\"}],[\"$\",\"g\",null,{\"transform\":\"translate(8 4)\",\"stroke\":\"#2f54eb\",\"strokeWidth\":1.5999999999999999,\"fill\":\"none\",\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\",\"children\":[[\"$\",\"circle\",null,{\"cx\":\"7\",\"cy\":\"8\",\"r\":\"6\"}],[\"$\",\"path\",null,{\"d\":\"M4.5 8 L6.5 10 L10 6\"}]]}],[\"$\",\"text\",null,{\"x\":\"55\",\"y\":\"14.5\",\"fontSize\":\"8\",\"fontFamily\":\"var(--eak-font-mono, monospace)\",\"fontWeight\":\"800\",\"fill\":\"rgba(58, 58, 60,0.92)\",\"letterSpacing\":\"0.1em\",\"textAnchor\":\"middle\",\"children\":\"SUBMIT\"}]]}]\n59:[\"$\",\"g\",\"EMAIL\",{\"transform\":\"translate(14 152)\",\"children\":[[\"$\",\"rect\",null,{\"width\":\"86\",\"height\":\"22\",\"rx\":\"2\",\"fill\":\"white\",\"stroke\":\"rgba(47, 84, 235,0.45)\",\"strokeWidth\":\"1\"}],[\"$\",\"g\",null,{\"transform\":\"translate(8 4)\",\"stroke\":\"#2f54eb\",\"strokeWidth\":1.4,\"fill\":\"none\",\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\",\"children\":[[\"$\",\"rect\",null,{\"x\":\"1\",\"y\":\"3\",\"width\":\"12\",\"height\":\"10\",\"rx\":\"1.5\"}],[\"$\",\"path\",null,{\"d\":\"M1 4 L7 9 L13 4\"}]]}],[\"$\",\"text\",null,{\"x\":\"55\",\"y\":\"14.5\",\"fontSize\":\"8\",\"fontFamily\":\"var(--eak-font-mono, monospace)\",\"fontWeight\":\"800\",\"fill\":\"rgba(58, 58, 60,0.92)\",\"letterSpacing\":\"0.1em\",\"textAnchor\":\"middle\",\"children\":\"EMAIL\"}]]}]\n5a:[\"$\",\"g\",\"TRIGGER\",{\"transform\":\"translate(220 152)\",\"children\":[[\"$\",\"rect\",null,{\"width\":\"86\",\"height\":\"22\",\"rx\":\"2\",\"fill\":\"white\",\"stroke\":\"rgba(47, 84, 235,0.45)\",\"strokeWidth\":\"1\"}],[\"$\",\"g\",null,{\"transform\":\"translate(8 4)\",\"stroke\":\"#2f54eb\",\"strokeWidth\":1.4,\"fill\":\"rgba(47, 84, 235,0.18)\",\"strokeLinejoin\":\"round\",\"children\":[\"$\",\"path\",null,{\"d\":\"M8 1 L3 9 L7 9 L6 14 L11 6 L7 6 Z\"}]}],[\"$\",\"text\",null,{\"x\":\"55\",\"y\":\"14.5\",\"fontSize\":\"8\",\"fontFamily\":\"var(--eak-font-mono, monospace)\",\"fontWeight\":\"800\",\"fill\":\"rgba(58, 58, 60,0.92)\",\"letterSpacing\":\"0.1em\",\"textAnchor\":\"middle\",\"children\":\"TRIGGER\"}]]}]\n5b:[\"$\",\"text\",null,{\"x\":\"160\",\"y\":\"194\",\"fontSize\":\"8.5\",\"fontFamily\":\"var(--eak-font-mono, monospace)\",\"fontWeight\":\"700\",\"fill\":\"rgba(28, 28, 30,0.85)\",\"textAnchor\":\"middle\",\"letterSpacing\":\"0.18em\",\"children\":\"ONE BROWSER · ANY TASK\"}]\n5c:[\"$\",\"span\",null,{\"className\":\"ps-stage__art-label\",\"children\":[\"web agent\",\".eazo\"]}]\n"])</script><script>self.__next_f.push([1,"26:[[\"$\",\"meta\",\"0\",{\"charSet\":\"utf-8\"}],[\"$\",\"meta\",\"1\",{\"name\":\"viewport\",\"content\":\"width=device-width, initial-scale=1\"}]]\n"])</script><script>self.__next_f.push([1,"5d:I[27201,[\"https://cdn.eazo.ai/eak/website/0.1.51/_next/static/chunks/01xlw8hd842-c.js\",\"https://cdn.eazo.ai/eak/website/0.1.51/_next/static/chunks/0d3shmwh5_nmn.js\"],\"IconMark\"]\n"])</script><script>self.__next_f.push([1,"29:[[\"$\",\"title\",\"0\",{\"children\":\"Eazo Agent Kit — Managed infrastructure for AI agents\"}],[\"$\",\"meta\",\"1\",{\"name\":\"description\",\"content\":\"Managed infrastructure for AI agents that remember, act, and stay governed. Run agents with identity, memory, web execution, email, and audit trails.\"}],[\"$\",\"meta\",\"2\",{\"property\":\"og:title\",\"content\":\"Eazo Agent Kit\"}],[\"$\",\"meta\",\"3\",{\"property\":\"og:description\",\"content\":\"Managed infrastructure for AI agents that remember, act, and stay governed.\"}],[\"$\",\"meta\",\"4\",{\"property\":\"og:url\",\"content\":\"https://eazo.ai\"}],[\"$\",\"meta\",\"5\",{\"property\":\"og:site_name\",\"content\":\"Eazo Agent Kit\"}],[\"$\",\"meta\",\"6\",{\"property\":\"og:image\",\"content\":\"https://eazo.ai/opengraph-image?6793a5bca40ea953\"}],[\"$\",\"meta\",\"7\",{\"property\":\"og:image:type\",\"content\":\"image/png\"}],[\"$\",\"meta\",\"8\",{\"property\":\"og:image:width\",\"content\":\"1200\"}],[\"$\",\"meta\",\"9\",{\"property\":\"og:image:height\",\"content\":\"630\"}],[\"$\",\"meta\",\"10\",{\"property\":\"og:image:alt\",\"content\":\"The inspiration for EAK's mission to enable all developers to utilize hosted proxy infrastructure stems from\"}],[\"$\",\"meta\",\"11\",{\"property\":\"og:type\",\"content\":\"website\"}],[\"$\",\"meta\",\"12\",{\"name\":\"twitter:card\",\"content\":\"summary_large_image\"}],[\"$\",\"meta\",\"13\",{\"name\":\"twitter:title\",\"content\":\"Eazo Agent Kit\"}],[\"$\",\"meta\",\"14\",{\"name\":\"twitter:description\",\"content\":\"Managed infrastructure for AI agents that remember, act, and stay governed.\"}],[\"$\",\"meta\",\"15\",{\"name\":\"twitter:image\",\"content\":\"https://eazo.ai/opengraph-image?6793a5bca40ea953\"}],[\"$\",\"meta\",\"16\",{\"name\":\"twitter:image:alt\",\"content\":\"The inspiration for EAK's mission to enable all developers to utilize hosted proxy infrastructure stems from\"}],[\"$\",\"meta\",\"17\",{\"name\":\"twitter:image:type\",\"content\":\"image/png\"}],[\"$\",\"meta\",\"18\",{\"name\":\"twitter:image:width\",\"content\":\"1200\"}],[\"$\",\"meta\",\"19\",{\"name\":\"twitter:image:height\",\"content\":\"630\"}],[\"$\",\"link\",\"20\",{\"rel\":\"icon\",\"href\":\"https://cdn.eazo.ai/eak/website/0.1.51/images/brand/eazo-agent-kit-icon-transparent/logo-512x512.png\",\"sizes\":\"512x512\",\"type\":\"image/png\"}],[\"$\",\"link\",\"21\",{\"rel\":\"icon\",\"href\":\"/favicon.ico\",\"sizes\":\"any\"}],[\"$\",\"link\",\"22\",{\"rel\":\"apple-touch-icon\",\"href\":\"https://cdn.eazo.ai/eak/website/0.1.51/images/brand/eazo-agent-kit-icon-transparent/logo-512x512.png\"}],[\"$\",\"$L5d\",\"23\",{}]]\n"])</script><script>self.__next_f.push([1,"35:null\n"])</script><next-route-announcer style="position: absolute;"><template shadowrootmode="open"><div aria-live="assertive" id="__next-route-announcer__" role="alert" style="position: absolute; border: 0px; height: 1px; margin: -1px; padding: 0px; width: 1px; clip: rect(0px, 0px, 0px, 0px); overflow: hidden; white-space: nowrap; overflow-wrap: normal;"></div></template></next-route-announcer></body>
