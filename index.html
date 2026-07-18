@@ -625,6 +625,86 @@ body { font-family: 'Inter', sans-serif; color: #1c1c1e; background: #f5f5f7; -w
       </div>
     </div>
   </section>
+
+  <!-- STAGE 2: Fetch -->
+  <section class="ps-stage ps-stage--2 ps-stage--reverse">
+    <div class="ps-container">
+      <div class="ps-stage__grid">
+        <div class="ps-stage__copy">
+          <div class="ps-stage__numeral-row">
+            <span class="ps-stage__numeral">02</span>
+            <span class="ps-stage__layer-tag">Fetch</span>
+          </div>
+          <h3 class="ps-stage__headline">Live jobs from every board,<br><em class="ps-accent">instantly.</em></h3>
+          <p class="ps-stage__lede">JobFetch pulls current openings from Adzuna, Remotive, RemoteOK, and USAJobs — all via official APIs, ToS-safe, with 10s timeouts and zero scraping.</p>
+          <ul class="ps-stage__bullets" role="list">
+            <li><span class="ps-stage__bullet-mark" aria-hidden="true"></span><span>Multi-source aggregation — 4 boards at once.</span></li>
+            <li><span class="ps-stage__bullet-mark" aria-hidden="true"></span><span>API-only, no scraping — ToS compliant.</span></li>
+            <li><span class="ps-stage__bullet-mark" aria-hidden="true"></span><span>Silent failures logged, never silently skipped.</span></li>
+          </ul>
+          <span class="ps-stage__proof-link">Common schema across all sources</span>
+        </div>
+        <div class="ps-stage__art">
+          <div class="ps-stage__art-frame">
+            <svg viewBox="0 0 360 340" class="ps-illustration">
+              <defs>
+                <marker id="arr2" markerWidth="5" markerHeight="5" refX="4.5" refY="2.5" orient="auto">
+                  <path d="M 0 0 L 5 2.5 L 0 5 Z" fill="#2f54eb"/>
+                </marker>
+                <radialGradient id="fetchGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="rgba(47,84,235,0.13)"/>
+                  <stop offset="60%" stop-color="rgba(47,84,235,0.04)"/>
+                  <stop offset="100%" stop-color="rgba(47,84,235,0)"/>
+                </radialGradient>
+                <linearGradient id="fetchCore" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="rgba(255,255,255,0.98)"/>
+                  <stop offset="100%" stop-color="rgba(231,238,255,0.92)"/>
+                </linearGradient>
+                <filter id="elev2" x="-20%" y="-20%" width="140%" height="160%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="#1c1c1e" flood-opacity="0.09"/>
+                  <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1c1c1e" flood-opacity="0.05"/>
+                </filter>
+              </defs>
+              <circle cx="180" cy="170" r="135" fill="url(#fetchGlow)"/>
+              <text x="180" y="94" text-anchor="middle" font-size="11" font-family="JetBrains Mono,monospace" font-weight="850" fill="#1f3fbb" letter-spacing="0.18em">JOB SOURCES</text>
+              <g transform="translate(180 170)">
+                <circle cx="0" cy="0" r="66" fill="url(#fetchCore)" stroke="rgba(47,84,235,0.34)" stroke-width="1.6"/>
+                <circle cx="0" cy="0" r="42" fill="none" stroke="rgba(47,84,235,0.2)" stroke-dasharray="4 8" stroke-width="1.2"/>
+                <g stroke="rgba(47,84,235,0.28)" stroke-width="1.4" stroke-linecap="round">
+                  <line x1="0" y1="-37" x2="-41" y2="0"/>
+                  <line x1="0" y1="-37" x2="41" y2="0"/>
+                  <line x1="-41" y1="0" x2="0" y2="37"/>
+                  <line x1="41" y1="0" x2="0" y2="37"/>
+                </g>
+                <rect x="-28" y="-10" width="56" height="20" rx="4" fill="#2f54eb"/>
+                <text x="0" y="4" text-anchor="middle" font-size="8" font-family="JetBrains Mono" font-weight="800" fill="white" letter-spacing="0.04em">AGGREGATE</text>
+                <g><circle cx="0" cy="-37" r="18" fill="#2f54eb" stroke="#2f54eb" stroke-width="1.2"/><text x="0" y="-33.5" text-anchor="middle" font-size="7" font-family="JetBrains Mono" font-weight="700" fill="#fff">Adzuna</text></g>
+                <g><circle cx="-41" cy="0" r="18" fill="rgba(255,255,255,0.96)" stroke="#2f54eb" stroke-width="1.4"/><text x="-41" y="2.5" text-anchor="middle" font-size="7" font-family="JetBrains Mono" font-weight="700" fill="rgba(28,28,30,0.82)">Remotive</text></g>
+                <g><circle cx="41" cy="0" r="18" fill="rgba(255,255,255,0.96)" stroke="#2f54eb" stroke-width="1.4"/><text x="41" y="2.5" text-anchor="middle" font-size="7" font-family="JetBrains Mono" font-weight="700" fill="rgba(28,28,30,0.82)">RemoteOK</text></g>
+                <g><circle cx="0" cy="37" r="18" fill="rgba(255,255,255,0.96)" stroke="#2f54eb" stroke-width="1.4"/><text x="0" y="39.5" text-anchor="middle" font-size="7" font-family="JetBrains Mono" font-weight="700" fill="rgba(28,28,30,0.82)">USAJobs</text></g>
+              </g>
+              <text x="180" y="252" text-anchor="middle" font-size="7.5" font-family="JetBrains Mono" font-weight="750" fill="rgba(28,28,30,0.52)" letter-spacing="0.14em">COMMON SCHEMA</text>
+              <g transform="translate(6 30)" filter="url(#elev2)"><rect width="86" height="40" rx="4" fill="rgba(255,255,255,0.94)" stroke="rgba(47,84,235,0.24)" stroke-width="1.2"/><circle cx="14" cy="20" r="4" fill="#2f54eb"/><text x="24" y="23.5" font-size="9" font-family="JetBrains Mono" font-weight="800" fill="rgba(28,28,30,0.82)">title</text></g>
+              <g transform="translate(6 150)" filter="url(#elev2)"><rect width="86" height="40" rx="4" fill="rgba(255,255,255,0.94)" stroke="rgba(47,84,235,0.24)" stroke-width="1.2"/><circle cx="14" cy="20" r="4" fill="#2f54eb"/><text x="24" y="23.5" font-size="9" font-family="JetBrains Mono" font-weight="800" fill="rgba(28,28,30,0.82)">company</text></g>
+              <g transform="translate(6 270)" filter="url(#elev2)"><rect width="86" height="40" rx="4" fill="rgba(255,255,255,0.94)" stroke="rgba(47,84,235,0.24)" stroke-width="1.2"/><circle cx="14" cy="20" r="4" fill="#2f54eb"/><text x="24" y="23.5" font-size="9" font-family="JetBrains Mono" font-weight="800" fill="rgba(28,28,30,0.82)">location</text></g>
+              <g transform="translate(268 30)" filter="url(#elev2)"><rect width="86" height="40" rx="4" fill="rgba(255,255,255,0.94)" stroke="rgba(47,84,235,0.24)" stroke-width="1.2"/><circle cx="14" cy="20" r="4" fill="rgba(255,255,255,0.95)" stroke="#2f54eb" stroke-width="1.4"/><text x="24" y="23.5" font-size="9" font-family="JetBrains Mono" font-weight="800" fill="rgba(28,28,30,0.82)">description</text></g>
+              <g transform="translate(268 150)" filter="url(#elev2)"><rect width="86" height="40" rx="4" fill="rgba(255,255,255,0.94)" stroke="rgba(47,84,235,0.24)" stroke-width="1.2"/><circle cx="14" cy="20" r="4" fill="rgba(255,255,255,0.95)" stroke="#2f54eb" stroke-width="1.4"/><text x="24" y="23.5" font-size="9" font-family="JetBrains Mono" font-weight="800" fill="rgba(28,28,30,0.82)">url</text></g>
+              <g transform="translate(268 270)" filter="url(#elev2)"><rect width="86" height="40" rx="4" fill="rgba(255,255,255,0.94)" stroke="rgba(47,84,235,0.24)" stroke-width="1.2"/><circle cx="14" cy="20" r="4" fill="rgba(255,255,255,0.95)" stroke="#2f54eb" stroke-width="1.4"/><text x="24" y="23.5" font-size="9" font-family="JetBrains Mono" font-weight="800" fill="rgba(28,28,30,0.82)">posted_date</text></g>
+              <g fill="none" stroke="#2f54eb" stroke-width="1.5" stroke-linecap="round">
+                <path d="M 92 50 L 139 116" marker-end="url(#arr2)" opacity="0.7"/>
+                <path d="M 92 170 L 114 170" marker-end="url(#arr2)" opacity="0.7"/>
+                <path d="M 92 290 L 139 224" marker-end="url(#arr2)" opacity="0.7"/>
+                <path d="M 221 116 L 268 50" marker-end="url(#arr2)" opacity="0.6"/>
+                <path d="M 246 170 L 268 170" marker-end="url(#arr2)" opacity="0.6"/>
+                <path d="M 221 224 L 268 290" marker-end="url(#arr2)" opacity="0.6"/>
+              </g>
+            </svg>
+          </div>
+          <span class="ps-stage__art-label">job_sources/</span>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
 </main>
 
