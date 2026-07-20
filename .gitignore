@@ -1,2 +1,6 @@
 node_modules/
 .DS_Store
+.env
+resumes/*.pdf
+__pycache__/
+*.pyc
