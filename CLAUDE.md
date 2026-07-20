@@ -1,3 +1,7 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
 # JobMatch — Resume-Based Job Fetcher & Ranker
 
 ## What this project does
@@ -5,72 +9,80 @@ Parses a user's resume, extracts skills/experience/role-level, fetches currently
 live job postings from public job-board APIs, and ranks them by match quality
 against the resume so the highest-probability-of-selection jobs surface first.
 
-## Tech stack
-- Python 3.11+
-- `pdfplumber` or `pypdf` — resume text extraction (PDF input)
-- `spacy` (en_core_web_sm) — skill/entity extraction from resume text
-- `requests` — API calls to job boards
-- `scikit-learn` (TF-IDF + cosine similarity) — resume-to-job-description match scoring
-- `python-dotenv` — API keys / secrets
-- `rich` or plain CLI output — results display (v1 is CLI, not a web app)
-
-## Job sources (use free/no-scraping APIs only — ToS-safe)
-- Adzuna API (https://developer.adzuna.com) — needs free API key
-- Remotive API (https://remotive.com/api/remote-jobs) — no key needed
-- RemoteOK API (https://remoteok.com/api) — no key needed
-- USAJobs API (if targeting US gov roles) — needs free key
-Do NOT scrape LinkedIn, Indeed, or Glassdoor directly — against ToS and fragile.
-If a source requires an API key, read it from `.env`, never hardcode it.
-
-## Project structure
-```
-jobmatch/
-├── CLAUDE.md
-├── .env                      # API keys (gitignored)
-├── .env.example               # documents required keys, committed
-├── requirements.txt
-├── resumes/                   # sample input resumes (gitignored except sample)
-├── src/
-│   ├── resume_parser.py       # extract text + structured skills from resume
-│   ├── job_sources/
-│   │   ├── adzuna.py
-│   │   ├── remotive.py
-│   │   └── remoteok.py
-│   ├── matcher.py             # scoring: resume vector vs job description vector
-│   ├── rank.py                # combine + sort results across sources
-│   └── main.py                # CLI entrypoint
-└── tests/
-    └── test_matcher.py
-```
+## Current state
+- `index.html` — complete static marketing landing page (no build step)
+- `src/` — Python backend, ~half implemented:
+  - ✅ `resume_parser.py` — pdfplumber + spaCy NER, keyword fallback
+  - ✅ `job_sources/remotive.py` + `remoteok.py` — two keyless sources
+  - ✅ `job_sources/__init__.py` — concurrent multi-source fetch
+  - ✅ `matcher.py` — TF-IDF cosine + skill overlap + seniority fit
+  - ✅ `rank.py` — sort + dedup by URL
+  - ✅ `main.py` — CLI with rich table output
+  - ❌ `job_sources/adzuna.py` — not yet (needs API key)
+  - ❌ `job_sources/usajobs.py` — not yet (needs API key)
 
 ## Commands
+
+### Landing page
+- Open in browser: `open index.html`
+- Chrome headless screenshot (full page): `node screenshot.js`
+- Chrome headless screenshots (per section): `node screenshot_sections.js`
+- Install screenshot deps: `npm install`
+
+### Planned Python backend
 - Install deps: `pip install -r requirements.txt`
 - Run: `python src/main.py --resume resumes/sample.pdf --role "backend engineer" --location remote`
 - Run tests: `pytest tests/`
 - Lint: `ruff check src/`
 
-## Conventions
-- Every job-source module exposes one function: `fetch_jobs(query: str, location: str) -> list[dict]`,
-  returning a common schema: `{title, company, location, description, url, posted_date, source}`.
-  New sources must conform to this schema — don't leak source-specific fields upstream.
-- Match scoring lives ONLY in `matcher.py`. Don't compute similarity scores inline elsewhere.
-- Never call a job-source API without a timeout (`requests` calls: `timeout=10`).
-- All API keys go through `.env` via `python-dotenv` — never commit real keys. Keep `.env.example` in sync
-  whenever a new key is introduced.
-- Log which sources returned 0 results vs errored — silent failures make debugging matches impossible.
-- Resume parsing should degrade gracefully: if `spacy` NER misses a skill, fall back to simple keyword
-  matching against a curated skills list rather than failing the whole run.
+## Landing page architecture (`index.html`)
 
-## Match scoring notes
-"High chance of selection" is approximated (not guaranteed) via:
-1. Skill overlap (resume skills intersect job description keywords) — weighted highest
-2. Title/role similarity (TF-IDF cosine between resume summary and job title+description)
-3. Seniority alignment (avoid ranking senior roles highly for entry-level resumes, and vice versa)
-Keep these three factors as separate, inspectable sub-scores in the output — don't collapse into
-one opaque number. The user should be able to see why a job ranked high.
+Single self-contained file — all CSS, SVG, and HTML inline. No build step. Loads Tailwind CSS from CDN, Inter/Manrope/JetBrains Mono from Google Fonts.
 
-## What NOT to do
-- Don't scrape sites without a public API — this breaks ToS and the results are unreliable anyway.
-- Don't hardcode a single job source; the whole point is aggregating across several.
-- Don't over-promise in output text — phrase results as "match score" or "estimated fit," never
-  as a guarantee of getting hired or an interview.
+**Section order:**
+1. Nav — fixed, blur backdrop
+2. Hero — full-viewport with floating SVG info cards (Resume, Live Jobs, Match Score, Top matches) around a central "MATCHING ENGINE" orb. SVG positioned `right: 0; width: 64%` inside `overflow: hidden` hero.
+3. Pipeline intro — isometric 4-layer stack diagram (Job Sources → Web/APIs → JobMatch Pipeline → Ranked Results)
+4. Stage 1 Parse — resume_parser.py flow: PDF → spaCy NER → skill vector
+5. Stage 2 Fetch — job_sources/ aggregation hub: Adzuna, Remotive, RemoteOK, USAJobs → common schema
+6. Stage 3 Rank — matcher.py/rank.py: SKILLS + TF-IDF + SENIORITY + COSINE → scorer
+7. Foundation strip — pipeline wordmark + animated pulse line
+8. Mission — dark panel with ranked results bar chart
+9. Final CTA — open beta call to action
+10. Footer — product/sources/developers/legal nav columns
+
+**SVG approach:** All illustrations are inline SVG with `<defs>` filters (feDropShadow elevation, blueGlow, stackShadow), radial/linear gradients, and `<clipPath>` for avatar circles. Hero cards use `filter="url(#cardShadow)"` with two-layer feDropShadow for depth.
+
+**Design tokens (Tailwind extend):**
+- `primary: #2f54eb`, `primary-dark: #1f3fbb`, `primary-soft: #e7eeff`
+- `text-main: #1c1c1e`, `text-secondary: #6b7280`
+- Fonts: `display` = Manrope (headings), `mono` = JetBrains Mono (labels/code), `sans` = Inter (body)
+
+## Planned Python backend structure
+```
+src/
+├── resume_parser.py       # pdfplumber + spaCy NER → skills, seniority, role
+├── job_sources/
+│   ├── adzuna.py          # needs ADZUNA_APP_ID + ADZUNA_API_KEY in .env
+│   ├── remotive.py        # no key needed
+│   └── remoteok.py        # no key needed
+├── matcher.py             # TF-IDF cosine similarity — all scoring lives here only
+├── rank.py                # combine + sort across sources
+└── main.py                # CLI entrypoint
+```
+
+## Job sources (ToS-safe APIs only)
+- Adzuna API — needs free key from https://developer.adzuna.com
+- Remotive API — no key needed
+- RemoteOK API — no key needed
+- USAJobs API — needs free key
+Do NOT scrape LinkedIn, Indeed, or Glassdoor.
+
+## Conventions (for when backend is built)
+- Every job-source module exposes exactly: `fetch_jobs(query: str, location: str) -> list[dict]`
+- Common schema: `{title, company, location, description, url, posted_date, source}` — no source-specific fields upstream
+- All scoring lives in `matcher.py` only — never inline elsewhere
+- `requests` calls must use `timeout=10`
+- API keys via `.env` / `python-dotenv` — keep `.env.example` in sync
+- Match output shows three separate sub-scores (skill overlap, role similarity, seniority alignment) — never collapse into one opaque number
+- Log sources that return 0 results vs errored — silent failures hide match quality issues
