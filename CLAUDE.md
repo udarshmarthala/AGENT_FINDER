@@ -10,18 +10,63 @@ live job postings from public job-board APIs, and ranks them by match quality
 against the resume so the highest-probability-of-selection jobs surface first.
 
 ## Current state
-- `index.html` — complete static marketing landing page (no build step)
-- `src/` — Python backend, ~half implemented:
-  - ✅ `resume_parser.py` — pdfplumber + spaCy NER, keyword fallback
-  - ✅ `job_sources/remotive.py` + `remoteok.py` — two keyless sources
-  - ✅ `job_sources/__init__.py` — concurrent multi-source fetch
-  - ✅ `matcher.py` — TF-IDF cosine + skill overlap + seniority fit
-  - ✅ `rank.py` — sort + dedup by URL
-  - ✅ `main.py` — CLI with rich table output
-  - ✅ `job_sources/adzuna.py` — skips gracefully if `ADZUNA_APP_ID`/`ADZUNA_API_KEY` unset
-  - ✅ `job_sources/usajobs.py` — skips gracefully if `USAJOBS_API_KEY`/`USAJOBS_USER_AGENT` unset
+- `index.html` — static marketing landing page (no build step)
+- `src/` — Python core (resume parser, matcher, ranker, 4 job sources)
+- `backend/` — FastAPI web server wrapping `src/`
+- `frontend/` — Vite + React SPA (TypeScript)
 
 ## Commands
+
+### Web app (primary)
+```bash
+# Install Python deps
+pip install -r requirements.txt
+
+# Install frontend deps
+cd frontend && npm install
+
+# Run both together (backend :8000, frontend :5173)
+./dev.sh
+
+# Or separately:
+uvicorn backend.main:app --reload --port 8000
+cd frontend && npm run dev
+
+# Production build (React → backend/static)
+cd frontend && npm run build
+```
+
+### CLI (alternative)
+```bash
+python -m src.main --resume resumes/sample.pdf --role "backend engineer" --location remote
+```
+
+### Tests + lint
+```bash
+pytest tests/
+ruff check src/ backend/
+```
+
+## Web app architecture
+- `backend/main.py` — FastAPI app, mounts `/api` router, serves `frontend/dist/` at `/` in prod
+- `backend/routers/jobs.py` — `POST /api/match` (multipart PDF upload → JSON ranked results), `GET /api/health`
+- `frontend/src/api.ts` — typed fetch wrapper, all API types exported here
+- `frontend/src/App.tsx` — state machine: idle → loading → results | error
+- `frontend/src/components/` — `ResumeUpload` (drag-drop), `JobCard`, `ScoreBar`, `ResultsView`
+- Vite dev proxy: `/api/*` → `http://localhost:8000`
+
+## /api/match response shape
+```json
+{
+  "resume": { "skills": [], "seniority": "mid", "years_experience": 5, "role_hints": [] },
+  "results": [{
+    "title": "", "company": "", "location": "", "url": "", "source": "", "posted_date": "",
+    "scores": { "skill_overlap": 0.0, "role_similarity": 0.0, "seniority_fit": 0.0, "total": 0.0 }
+  }]
+}
+```
+
+## Original commands
 
 ### Landing page
 - Open in browser: `open index.html`
