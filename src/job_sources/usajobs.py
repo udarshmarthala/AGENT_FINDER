@@ -52,3 +52,35 @@ def _get_raw(api_key: str, user_agent: str, query: str, location: str) -> list:
     if not items:
         logger.warning("usajobs returned 0 results for query=%r", query)
     return items
+
+
+def _parse(items: list, location: str) -> list[dict]:
+    jobs = []
+    for item in items:
+        mv = item.get("MatchedObjectDescriptor", {})
+        locs = mv.get("PositionLocation", [{}])
+        loc_str = locs[0].get("CityName", "") if locs else ""
+        jobs.append({
+            "title": mv.get("PositionTitle", ""),
+            "company": mv.get("OrganizationName", ""),
+            "location": loc_str or location,
+            "description": mv.get("QualificationSummary", ""),
+            "url": mv.get("PositionURI", ""),
+            "posted_date": mv.get("PublicationStartDate", ""),
+            "source": "usajobs",
+        })
+    return jobs
+
+
+def fetch_jobs(query: str, location: str = "remote") -> list[dict]:
+    """Return jobs matching *query* from USAJobs.
+
+    Reads USAJOBS_API_KEY and USAJOBS_USER_AGENT from environment.
+    Schema: {title, company, location, description, url, posted_date, source}
+    """
+    api_key, user_agent = _get_credentials()
+    if not api_key or not user_agent:
+        logger.warning("usajobs: USAJOBS_API_KEY or USAJOBS_USER_AGENT not set — skipping")
+        return []
+    raw = _get_raw(api_key, user_agent, query, location)
+    return _parse(raw, location)
