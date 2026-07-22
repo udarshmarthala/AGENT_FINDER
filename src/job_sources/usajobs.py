@@ -21,3 +21,14 @@ def _build_headers(api_key: str, user_agent: str) -> dict:
         "User-Agent": user_agent,
         "Host": "data.usajobs.gov",
     }
+
+
+def _build_params(query: str, location: str) -> dict:
+    params: dict = {
+        "Keyword": query,
+        "ResultsPerPage": 50,
+        "RemoteIndicator": "True" if location.lower() == "remote" else "False",
+    }
+    if location.lower() not in ("remote", ""):
+        params["LocationName"] = location
+    return params
