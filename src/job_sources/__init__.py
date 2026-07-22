@@ -6,7 +6,7 @@ import logging
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import Callable
 
-from . import adzuna, remoteok, remotive
+from . import adzuna, remoteok, remotive, usajobs
 
 logger = logging.getLogger(__name__)
 
@@ -14,6 +14,7 @@ _ALL_SOURCES: list[tuple[str, Callable[..., list[dict]]]] = [
     ("remotive", remotive.fetch_jobs),
     ("remoteok", remoteok.fetch_jobs),
     ("adzuna", adzuna.fetch_jobs),
+    ("usajobs", usajobs.fetch_jobs),
 ]
 
 
