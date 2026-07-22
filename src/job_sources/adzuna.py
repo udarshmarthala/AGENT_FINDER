@@ -43,3 +43,39 @@ def _get_raw(app_id: str, api_key: str, query: str, location: str) -> list:
     if not raw:
         logger.warning("adzuna returned 0 results for query=%r", query)
     return raw
+
+
+def _parse(raw: list, location: str) -> list[dict]:
+    jobs = []
+    for job in raw:
+        company = ""
+        if isinstance(job.get("company"), dict):
+            company = job["company"].get("display_name", "")
+        loc = ""
+        if isinstance(job.get("location"), dict):
+            areas = job["location"].get("area", [])
+            loc = ", ".join(areas) if areas else ""
+        jobs.append({
+            "title": job.get("title", ""),
+            "company": company,
+            "location": loc or location,
+            "description": job.get("description", ""),
+            "url": job.get("redirect_url", ""),
+            "posted_date": job.get("created", ""),
+            "source": "adzuna",
+        })
+    return jobs
+
+
+def fetch_jobs(query: str, location: str = "remote") -> list[dict]:
+    """Return jobs matching *query* from Adzuna.
+
+    Reads ADZUNA_APP_ID and ADZUNA_API_KEY from environment.
+    Schema: {title, company, location, description, url, posted_date, source}
+    """
+    app_id, api_key = _get_credentials()
+    if not app_id or not api_key:
+        logger.warning("adzuna: ADZUNA_APP_ID or ADZUNA_API_KEY not set — skipping")
+        return []
+    raw = _get_raw(app_id, api_key, query, location)
+    return _parse(raw, location)
