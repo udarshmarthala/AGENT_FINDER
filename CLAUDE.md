@@ -78,6 +78,13 @@ src/
 - USAJobs API — needs free key
 Do NOT scrape LinkedIn, Indeed, or Glassdoor.
 
+## Adding a new job source
+Drop a `.py` file in `src/job_sources/` that exposes:
+```python
+def fetch_jobs(query: str, location: str) -> list[dict]: ...
+```
+The aggregator auto-discovers it via `pkgutil.iter_modules` — no registration, no import, no list to update. If the module returns `[]` (e.g. missing API key), it is silently skipped.
+
 ## Conventions (for when backend is built)
 - Every job-source module exposes exactly: `fetch_jobs(query: str, location: str) -> list[dict]`
 - Common schema: `{title, company, location, description, url, posted_date, source}` — no source-specific fields upstream
