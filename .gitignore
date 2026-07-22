@@ -4,3 +4,5 @@ node_modules/
 resumes/*.pdf
 __pycache__/
 *.pyc
+frontend/node_modules/
+frontend/dist/
