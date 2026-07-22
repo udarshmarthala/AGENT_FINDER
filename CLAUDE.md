@@ -18,8 +18,8 @@ against the resume so the highest-probability-of-selection jobs surface first.
   - ✅ `matcher.py` — TF-IDF cosine + skill overlap + seniority fit
   - ✅ `rank.py` — sort + dedup by URL
   - ✅ `main.py` — CLI with rich table output
-  - ❌ `job_sources/adzuna.py` — not yet (needs API key)
-  - ❌ `job_sources/usajobs.py` — not yet (needs API key)
+  - ✅ `job_sources/adzuna.py` — skips gracefully if `ADZUNA_APP_ID`/`ADZUNA_API_KEY` unset
+  - ✅ `job_sources/usajobs.py` — skips gracefully if `USAJOBS_API_KEY`/`USAJOBS_USER_AGENT` unset
 
 ## Commands
 
