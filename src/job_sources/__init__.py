@@ -6,14 +6,14 @@ import logging
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import Callable
 
-from . import remoteok, remotive
+from . import adzuna, remoteok, remotive
 
 logger = logging.getLogger(__name__)
 
-# Sources that don't need API keys — always enabled
-_FREE_SOURCES: list[tuple[str, Callable[..., list[dict]]]] = [
+_ALL_SOURCES: list[tuple[str, Callable[..., list[dict]]]] = [
     ("remotive", remotive.fetch_jobs),
     ("remoteok", remoteok.fetch_jobs),
+    ("adzuna", adzuna.fetch_jobs),
 ]
 
 
@@ -22,10 +22,10 @@ def fetch_all(query: str, location: str = "remote") -> list[dict]:
     results: list[dict] = []
     errors: list[str] = []
 
-    with ThreadPoolExecutor(max_workers=len(_FREE_SOURCES)) as pool:
+    with ThreadPoolExecutor(max_workers=len(_ALL_SOURCES)) as pool:
         future_to_name = {
             pool.submit(fn, query, location): name
-            for name, fn in _FREE_SOURCES
+            for name, fn in _ALL_SOURCES
         }
         for future in as_completed(future_to_name):
             name = future_to_name[future]
