@@ -9,7 +9,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from .routers import jobs
+from .routers import ai, jobs
 
 load_dotenv()
 
@@ -23,6 +23,7 @@ app.add_middleware(
 )
 
 app.include_router(jobs.router, prefix="/api")
+app.include_router(ai.router, prefix="/api")
 
 # Serve React build in production (frontend/dist must exist)
 _dist = Path(__file__).parent.parent / "frontend" / "dist"
