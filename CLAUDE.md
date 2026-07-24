@@ -55,6 +55,19 @@ ruff check src/ backend/
 - `frontend/src/components/` — `ResumeUpload` (drag-drop), `JobCard`, `ScoreBar`, `ResultsView`
 - Vite dev proxy: `/api/*` → `http://localhost:8000`
 
+## AI features (`src/ai_assistant.py`)
+
+Two Claude-powered features, both requiring `ANTHROPIC_API_KEY` in `.env`:
+
+| Feature | Endpoint | How it works |
+|---------|----------|--------------|
+| **Fit explanation** | `POST /api/explain` | Sends resume + job to `claude-opus-4-7` with adaptive thinking. Resume text is prompt-cached — repeated calls for the same resume (different jobs) hit the cache after the first request. |
+| **Cover letter** | `POST /api/cover-letter` | Streams a 3-paragraph cover letter as Server-Sent Events. Same prompt-caching on resume. Frontend reads SSE chunks and renders text progressively in `CoverLetterModal`. |
+
+Both features live in `src/ai_assistant.py` — `explain_fit()` (sync, returns str) and `stream_cover_letter()` (generator, yields str chunks).
+
+Frontend: `useExplainFit` and `useCoverLetter` hooks in `frontend/src/useAI.ts` manage state and fetch. `FitExplanation` and `CoverLetterModal` components render results inside `JobCard`.
+
 ## /api/match response shape
 ```json
 {
