@@ -43,7 +43,7 @@ export function ResultsView({ data, onReset }: Props) {
           </p>
         ) : (
           results.map((job, i) => (
-            <JobCard key={job.url || i} job={job} rank={i + 1} />
+            <JobCard key={job.url || i} job={job} rank={i + 1} resumeText={data.resume.resume_text} />
           ))
         )}
       </div>

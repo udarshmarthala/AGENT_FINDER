@@ -3,6 +3,7 @@ export interface ResumeInfo {
   seniority: string
   years_experience: number | null
   role_hints: string[]
+  resume_text: string
 }
 
 export interface JobScores {
@@ -19,6 +20,7 @@ export interface JobResult {
   url: string
   source: string
   posted_date: string
+  description: string
   scores: JobScores
 }
 

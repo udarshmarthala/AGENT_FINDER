@@ -55,6 +55,7 @@ async def match(
                 "seniority": resume_data["seniority"],
                 "years_experience": resume_data["years_experience"],
                 "role_hints": resume_data["role_hints"],
+                "resume_text": resume_data["text"],
             },
             "results": [
                 {
@@ -64,6 +65,7 @@ async def match(
                     "url": s.job["url"],
                     "source": s.job["source"],
                     "posted_date": s.job["posted_date"],
+                    "description": s.job.get("description", ""),
                     "scores": {
                         "skill_overlap": s.skill_overlap,
                         "role_similarity": s.role_similarity,

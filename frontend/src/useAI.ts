@@ -105,9 +105,3 @@ export function useCoverLetter(resumeText: string) {
   return { ...state, generate, reset }
 }
 
-// Extend JobResult to optionally carry description for AI features
-declare module './api' {
-  interface JobResult {
-    description?: string
-  }
-}
