@@ -37,3 +37,36 @@ async def explain(req: ExplainRequest) -> dict:
         return {"explanation": text}
     except Exception as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
+
+
+class CoverLetterRequest(BaseModel):
+    resume_text: str
+    job_title: str
+    job_company: str
+    job_description: str
+
+
+@router.post("/cover-letter")
+async def cover_letter(req: CoverLetterRequest) -> StreamingResponse:
+    """Stream a cover letter as Server-Sent Events."""
+
+    def _sse_generator():
+        try:
+            for chunk in ai_assistant.stream_cover_letter(
+                resume_text=req.resume_text,
+                job_title=req.job_title,
+                job_company=req.job_company,
+                job_description=req.job_description,
+            ):
+                # SSE format: data: <chunk>\n\n
+                safe = chunk.replace("\n", "\\n")
+                yield f"data: {safe}\n\n"
+        except Exception as exc:
+            yield f"event: error\ndata: {exc}\n\n"
+        yield "event: done\ndata: [DONE]\n\n"
+
+    return StreamingResponse(
+        _sse_generator(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
