@@ -76,3 +76,55 @@ def explain_fit(
     return next(
         (block.text for block in response.content if block.type == "text"), ""
     )
+
+
+def stream_cover_letter(
+    resume_text: str,
+    job_title: str,
+    job_company: str,
+    job_description: str,
+):
+    """Stream a cover letter as text chunks.
+
+    Yields str chunks. Caller wraps in SSE or collects into string.
+    Uses prompt caching on resume, streaming for long output.
+    """
+    client = _get_client()
+
+    system = [
+        {
+            "type": "text",
+            "text": (
+                "You are an expert career coach and professional writer. "
+                "Write compelling, personalized cover letters that highlight "
+                "genuine alignment between the candidate's background and the role. "
+                "Be specific — reference real skills and experience from the resume. "
+                "Never use generic filler phrases like 'I am excited to apply' or "
+                "'I would be a great fit'. Write 3 tight paragraphs: hook, evidence, close."
+            ),
+        },
+        {
+            "type": "text",
+            "text": f"RESUME:\n{resume_text}",
+            "cache_control": {"type": "ephemeral"},
+        },
+    ]
+
+    user_msg = (
+        f"Write a cover letter for this job:\n\n"
+        f"Title: {job_title}\n"
+        f"Company: {job_company}\n"
+        f"Description: {job_description[:2000]}\n\n"
+        "Write exactly 3 paragraphs. Use first person. Do not include date, address, "
+        "or 'Dear Hiring Manager' — start directly with the opening paragraph."
+    )
+
+    with client.messages.stream(
+        model=_MODEL,
+        max_tokens=1024,
+        thinking={"type": "adaptive"},
+        system=system,
+        messages=[{"role": "user", "content": user_msg}],
+    ) as stream:
+        for text in stream.text_stream:
+            yield text
